@@ -7,7 +7,6 @@ import {
   calculateObjectiveScoreFromData,
   ProficiencyLevel,
 } from "@/lib/scoring";
-import { SectionType } from "@prisma/client";
 
 describe("Scoring System Tests", () => {
   it("should have section weights totaling exactly 1.0 (100%)", () => {

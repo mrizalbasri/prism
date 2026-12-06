@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Menu, X, ChevronRight, CirclePlay } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -163,30 +164,36 @@ export default function Hero() {
                   <p className="text-muted-foreground">Trusted by teams at :</p>
                   <div className="mt-6 grid max-w-sm grid-cols-3 gap-6">
                     <div className="flex">
-                      <img
+                      <Image
                         className="h-4 w-fit"
                         src="https://html.tailus.io/blocks/customers/column.svg"
                         alt="Column Logo"
-                        height="16"
-                        width="auto"
+                        height={16}
+                        width={64}
+                        unoptimized
+                        loading="eager"
                       />
                     </div>
                     <div className="flex">
-                      <img
+                      <Image
                         className="h-5 w-fit"
                         src="https://html.tailus.io/blocks/customers/nvidia.svg"
                         alt="Nvidia Logo"
-                        height="20"
-                        width="auto"
+                        height={20}
+                        width={80}
+                        unoptimized
+                        loading="eager"
                       />
                     </div>
                     <div className="flex">
-                      <img
+                      <Image
                         className="h-4 w-fit"
                         src="https://html.tailus.io/blocks/customers/github.svg"
                         alt="GitHub Logo"
-                        height="16"
-                        width="auto"
+                        height={16}
+                        width={64}
+                        unoptimized
+                        loading="eager"
                       />
                     </div>
                   </div>
@@ -200,11 +207,14 @@ export default function Hero() {
             )}>
               <div className="before:border-foreground/5 before:bg-foreground/5 relative h-full before:absolute before:-inset-x-4 before:bottom-7 before:top-0 before:skew-x-6 before:rounded-[calc(var(--radius)+1rem)] before:border">
                 <div className="bg-background rounded-(--radius) shadow-foreground/10 ring-foreground/5 relative h-full skew-x-6 overflow-hidden border border-transparent shadow-md ring-1">
-                  <img
+                  <Image
                     src="https://tailark.com/_next/image?url=%2Fmist%2Ftailark.png&w=3840&q=75"
                     alt="app screen"
+                    width={1920}
+                    height={1080}
                     className="object-top-left size-full object-cover"
                     loading="lazy"
+                    unoptimized
                   />
                 </div>
               </div>
