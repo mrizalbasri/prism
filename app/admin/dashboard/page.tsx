@@ -135,13 +135,18 @@ export default function AdminDashboardPage() {
       major: majorFilter,
       search: debouncedSearch,
     });
-    window.location.href = `/api/admin/export?${params.toString()}`;
+    const link = document.createElement("a");
+    link.href = `/api/admin/export?${params.toString()}`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   }
 
   async function handleLogout() {
     const res = await fetch("/api/auth/logout", { method: "POST" });
     if (res.ok) {
-      window.location.href = "/login";
+      router.replace("/login");
+      router.refresh();
     }
   }
 
