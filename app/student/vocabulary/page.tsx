@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Logo from "@/components/ui/Logo";
@@ -19,6 +19,8 @@ export default function VocabularyPage() {
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isSubmittingReview, setIsSubmittingReview] = useState(false);
+  const reviewLockRef = useRef(false);
   const [sessionStarted, setSessionStarted] = useState(false);
   const [category, setCategory] = useState<string>("ALL");
   const [sessionStats, setSessionStats] = useState<SessionStats>({
@@ -77,7 +79,9 @@ export default function VocabularyPage() {
   const progress = cards.length > 0 ? Math.round(((currentCardIndex + 1) / cards.length) * 100) : 0;
 
   async function handleReview(quality: 1 | 2 | 3 | 4 | 5) {
-    if (!currentCard) return;
+    if (!currentCard || reviewLockRef.current) return;
+    reviewLockRef.current = true;
+    setIsSubmittingReview(true);
 
     try {
       const res = await fetch("/api/vocabulary/review", {
@@ -107,6 +111,9 @@ export default function VocabularyPage() {
       }
     } catch (err) {
       console.error("Review submission error:", err);
+    } finally {
+      reviewLockRef.current = false;
+      setIsSubmittingReview(false);
     }
   }
 
@@ -245,6 +252,7 @@ export default function VocabularyPage() {
             isFlipped={isFlipped}
             onFlip={() => setIsFlipped((previous) => !previous)}
             onReview={handleReview}
+            isSubmitting={isSubmittingReview}
           />
         )}
 
