@@ -45,6 +45,11 @@ export function PracticeAudioPlayer({
   const audioElRef = useRef<HTMLAudioElement | null>(null);
   const blobUrlRef = useRef<string | null>(null);
   const loadGenRef = useRef(0);
+  const unlockedTranscriptRef = useRef(unlockedTranscript);
+
+  useEffect(() => {
+    unlockedTranscriptRef.current = unlockedTranscript;
+  }, [unlockedTranscript]);
 
   useEffect(() => {
     loadGenRef.current += 1;
@@ -112,9 +117,10 @@ export function PracticeAudioPlayer({
         typeof SpeechSynthesisUtterance !== "undefined";
 
       if (canUseSpeech) {
-        if (unlockedTranscript) {
+        const knownTranscript = unlockedTranscriptRef.current;
+        if (knownTranscript) {
           if (loadGenRef.current !== gen) return;
-          setSpeechText(unlockedTranscript);
+          setSpeechText(knownTranscript);
           setMode("speech");
           return;
         }
@@ -152,7 +158,7 @@ export function PracticeAudioPlayer({
       controller.abort();
       cleanupMedia();
     };
-  }, [trackId, audioUrl, unlockedTranscript, reloadNonce]);
+  }, [trackId, audioUrl, reloadNonce]);
 
   useEffect(() => {
     if (audioElRef.current) {
