@@ -52,6 +52,8 @@ export default function StudentDashboardPage() {
     vocabLearned: 0,
     writingCount: 0,
     speakingCount: 0,
+    readingCount: 0,
+    listeningCount: 0,
     streak: 0,
   });
 
@@ -317,6 +319,8 @@ export default function StudentDashboardPage() {
               vocabLearned={learningStats.vocabLearned}
               writingCount={learningStats.writingCount}
               speakingCount={learningStats.speakingCount}
+              readingCount={learningStats.readingCount}
+              listeningCount={learningStats.listeningCount}
               streak={learningStats.streak}
             />
           </>
