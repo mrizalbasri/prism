@@ -26,6 +26,8 @@ export default function AdminMobileNav({
 
   const studyItems = [
     { id: "vocabulary", label: "Kosa Kata (Vocab)", icon: "style" },
+    { id: "reading", label: "Bacaan (Reading)", icon: "menu_book" },
+    { id: "listening", label: "Audio (Listening)", icon: "headphones" },
     { id: "writing", label: "Topik Menulis (Writing)", icon: "draw" },
     { id: "speaking", label: "Skenario Bicara (Speaking)", icon: "record_voice_over" },
   ];

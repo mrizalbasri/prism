@@ -46,6 +46,8 @@ model User {
   speakingResponses  SpeakingResponse[]
   writingSubmissions WritingSubmission[]
   speakingSessions   SpeakingSession[]
+  readingSessions    ReadingSession[]
+  listeningSessions  ListeningSession[]
   reminderPreference ReminderPreference?
   reminderLogs       ReminderLog[]
   learningSessions   LearningSession[]
@@ -533,4 +535,139 @@ model SystemSetting {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("system_settings")
+}
+
+// ============================================
+// READING & LISTENING PRACTICE MODULES
+// ============================================
+
+enum ReadingCategory {
+  ACADEMIC
+  CAMPUS
+  SCIENCE
+  TECHNOLOGY
+  BUSINESS
+}
+
+enum ListeningCategory {
+  LECTURE
+  DIALOGUE
+  CAMPUS_ANNOUNCEMENT
+  INTERVIEW
+}
+
+model ReadingPassage {
+  id               String           @id @default(cuid())
+  title            String
+  description      String
+  category         ReadingCategory  @default(ACADEMIC)
+  level            ProficiencyLevel @default(INTERMEDIATE)
+  passageText      String           @map("passage_text")
+  estimatedMinutes Int              @default(5) @map("estimated_minutes")
+  keyVocabulary    Json?            @map("key_vocabulary")
+  isActive         Boolean          @default(true) @map("is_active")
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+
+  questions ReadingQuestion[]
+  sessions  ReadingSession[]
+
+  @@index([level, category, isActive])
+  @@map("reading_passages")
+}
+
+model ReadingQuestion {
+  id            String         @id @default(cuid())
+  passageId     String         @map("passage_id")
+  orderIndex    Int            @default(0) @map("order_index")
+  questionText  String         @map("question_text")
+  options       String[]       @default([])
+  correctAnswer String         @map("correct_answer")
+  explanation   String
+  evidenceQuote String?        @map("evidence_quote")
+  skillTag      String?        @map("skill_tag")
+
+  passage ReadingPassage @relation(fields: [passageId], references: [id], onDelete: Cascade)
+
+  @@index([passageId, orderIndex])
+  @@map("reading_questions")
+}
+
+model ReadingSession {
+  id                  String   @id @default(cuid())
+  userId              String   @map("user_id")
+  passageId           String   @map("passage_id")
+  answers             Json
+  reviewSnapshot      Json     @map("review_snapshot")
+  passageTextSnapshot String   @map("passage_text_snapshot")
+  score               Float
+  correctCount        Int      @map("correct_count")
+  totalQuestions      Int      @map("total_questions")
+  durationSec         Int      @default(0) @map("duration_sec")
+  completedAt         DateTime @default(now()) @map("completed_at")
+
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  passage ReadingPassage @relation(fields: [passageId], references: [id], onDelete: Cascade)
+
+  @@index([userId, completedAt])
+  @@index([passageId])
+  @@map("reading_sessions")
+}
+
+model ListeningTrack {
+  id               String            @id @default(cuid())
+  title            String
+  description      String
+  category         ListeningCategory @default(DIALOGUE)
+  level            ProficiencyLevel  @default(INTERMEDIATE)
+  audioUrl         String?           @map("audio_url")
+  transcript       String
+  speakerVoice     String            @default("en_US-lessac-medium") @map("speaker_voice")
+  estimatedMinutes Int               @default(5) @map("estimated_minutes")
+  isActive         Boolean           @default(true) @map("is_active")
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+
+  questions ListeningQuestion[]
+  sessions  ListeningSession[]
+
+  @@index([level, category, isActive])
+  @@map("listening_tracks")
+}
+
+model ListeningQuestion {
+  id            String         @id @default(cuid())
+  trackId       String         @map("track_id")
+  orderIndex    Int            @default(0) @map("order_index")
+  questionText  String         @map("question_text")
+  options       String[]       @default([])
+  correctAnswer String         @map("correct_answer")
+  explanation   String
+  skillTag      String?        @map("skill_tag")
+
+  track ListeningTrack @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@index([trackId, orderIndex])
+  @@map("listening_questions")
+}
+
+model ListeningSession {
+  id                 String   @id @default(cuid())
+  userId             String   @map("user_id")
+  trackId            String   @map("track_id")
+  answers            Json
+  reviewSnapshot     Json     @map("review_snapshot")
+  transcriptSnapshot String   @map("transcript_snapshot")
+  score              Float
+  correctCount       Int      @map("correct_count")
+  totalQuestions     Int      @map("total_questions")
+  durationSec        Int      @default(0) @map("duration_sec")
+  completedAt        DateTime @default(now()) @map("completed_at")
+
+  user  User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  track ListeningTrack @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@index([userId, completedAt])
+  @@index([trackId])
+  @@map("listening_sessions")
 }

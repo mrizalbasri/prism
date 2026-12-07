@@ -1,6 +1,8 @@
 import 'dotenv/config';
+import { Prisma } from '@prisma/client';
 import prisma from '../lib/prisma';
 import { academicVocabularyCards } from '../lib/vocabulary';
+import { seedListeningTracks, seedReadingPassages } from '../lib/comprehension-seed-data';
 
 async function main() {
   console.log('🌱 Starting Phase 2 database seed...');
@@ -296,6 +298,77 @@ Your paragraph should:
     });
   }
   console.log(`✅ Created ${speakingScenarios.length} speaking scenarios`);
+
+  // ============================================
+  // READING PRACTICE PASSAGES
+  // ============================================
+  console.log('📖 Seeding reading practice passages...');
+  // Skip existing titles so re-seeding never cascades away student session history.
+  let createdReading = 0;
+  for (const passage of seedReadingPassages) {
+    const exists = await prisma.readingPassage.findFirst({ where: { title: passage.title }, select: { id: true } });
+    if (exists) continue;
+    createdReading++;
+    await prisma.readingPassage.create({
+      data: {
+        title: passage.title,
+        description: passage.description,
+        category: passage.category,
+        level: passage.level,
+        passageText: passage.passageText,
+        estimatedMinutes: passage.estimatedMinutes,
+        keyVocabulary: passage.keyVocabulary as unknown as Prisma.InputJsonValue,
+        isActive: true,
+        questions: {
+          create: passage.questions.map((q, index) => ({
+            orderIndex: index,
+            questionText: q.questionText,
+            options: q.options,
+            correctAnswer: q.correctAnswer,
+            explanation: q.explanation,
+            evidenceQuote: q.evidenceQuote,
+            skillTag: q.skillTag,
+          })),
+        },
+      },
+    });
+  }
+  console.log(`✅ Created ${createdReading} reading passages`);
+
+  // ============================================
+  // LISTENING PRACTICE TRACKS
+  // ============================================
+  console.log('🎧 Seeding listening practice tracks...');
+  let createdListening = 0;
+  for (const track of seedListeningTracks) {
+    const exists = await prisma.listeningTrack.findFirst({ where: { title: track.title }, select: { id: true } });
+    if (exists) continue;
+    createdListening++;
+    await prisma.listeningTrack.create({
+      data: {
+        title: track.title,
+        description: track.description,
+        category: track.category,
+        level: track.level,
+        audioUrl: track.audioUrl,
+        transcript: track.transcript,
+        speakerVoice: track.speakerVoice,
+        estimatedMinutes: track.estimatedMinutes,
+        isActive: true,
+        questions: {
+          create: track.questions.map((q, index) => ({
+            orderIndex: index,
+            questionText: q.questionText,
+            options: q.options,
+            correctAnswer: q.correctAnswer,
+            explanation: q.explanation,
+            skillTag: q.skillTag,
+          })),
+        },
+      },
+    });
+  }
+  console.log(`✅ Created ${createdListening} listening tracks`);
 
   console.log('✨ Phase 2 database seed completed successfully!');
 }

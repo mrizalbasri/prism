@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import AdminMobileNav from "@/components/admin/AdminMobileNav";
 import VocabularyTab from "@/components/admin/VocabularyTab";
+import ReadingTab from "@/components/admin/reading/ReadingTab";
+import ListeningTab from "@/components/admin/listening/ListeningTab";
 import WritingTab from "@/components/admin/WritingTab";
 import SpeakingTab from "@/components/admin/SpeakingTab";
 import QuestionsTab from "@/components/admin/QuestionsTab";
@@ -256,6 +258,10 @@ export default function AdminDashboardPage() {
 
         {/* TAB 2: VOCABULARY */}
         {activeTab === "vocabulary" && <VocabularyTab />}
+
+        {/* TAB 2.5: READING & LISTENING */}
+        {activeTab === "reading" && <ReadingTab />}
+        {activeTab === "listening" && <ListeningTab />}
 
         {/* TAB 3: WRITING */}
         {activeTab === "writing" && <WritingTab />}

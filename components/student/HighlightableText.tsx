@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type HighlightRange = {
   start: number;
@@ -9,14 +9,30 @@ type HighlightRange = {
 
 type HighlightableTextProps = {
   text: string;
+  evidenceQuote?: string | null;
 };
 
-export default function HighlightableText({ text }: HighlightableTextProps) {
+export default function HighlightableText({ text, evidenceQuote }: HighlightableTextProps) {
   const [highlights, setHighlights] = useState<HighlightRange[]>([]);
   const [showTooltip, setShowTooltip] = useState(false);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const [pendingRange, setPendingRange] = useState<HighlightRange | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const evidenceRef = useRef<HTMLElement>(null);
+
+  const evidenceRange = useMemo<HighlightRange | null>(() => {
+    const quote = evidenceQuote?.trim();
+    if (!quote || !text) return null;
+    const idx = text.toLowerCase().indexOf(quote.toLowerCase());
+    if (idx === -1) return null;
+    return { start: idx, end: idx + quote.length };
+  }, [evidenceQuote, text]);
+
+  useEffect(() => {
+    if (evidenceRange && evidenceRef.current) {
+      evidenceRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [evidenceRange]);
 
   // Helper to find the plain text offset of the selection
   const getSelectionOffsets = (element: HTMLElement) => {
@@ -102,35 +118,67 @@ export default function HighlightableText({ text }: HighlightableTextProps) {
 
   if (!text) return null;
 
-  // Render text with highlight spans
+  // Render text with highlight spans and optional evidence quote highlight
   const renderContent = () => {
-    if (highlights.length === 0) return text;
+    type Segment = { start: number; end: number; kind: "user" | "evidence"; userIdx?: number };
+    const segments: Segment[] = highlights.map((r, userIdx) => ({
+      start: r.start,
+      end: r.end,
+      kind: "user",
+      userIdx,
+    }));
+
+    if (evidenceRange) {
+      const nonOverlappingUser = segments.filter(
+        (s) => s.end <= evidenceRange.start || s.start >= evidenceRange.end
+      );
+      nonOverlappingUser.push({
+        start: evidenceRange.start,
+        end: evidenceRange.end,
+        kind: "evidence",
+      });
+      nonOverlappingUser.sort((a, b) => a.start - b.start);
+      segments.length = 0;
+      segments.push(...nonOverlappingUser);
+    }
+
+    if (segments.length === 0) return text;
 
     const nodes: React.ReactNode[] = [];
     let lastIndex = 0;
 
-    highlights.forEach((range, idx) => {
-      // Non-highlighted text before the highlight
-      if (range.start > lastIndex) {
-        nodes.push(text.substring(lastIndex, range.start));
+    segments.forEach((seg, idx) => {
+      if (seg.start > lastIndex) {
+        nodes.push(text.substring(lastIndex, seg.start));
       }
 
-      // Highlighted text
-      nodes.push(
-        <mark
-          key={idx}
-          onClick={() => removeHighlight(idx)}
-          className="bg-yellow-200 dark:bg-yellow-500/40 text-gray-900 dark:text-white rounded px-0.5 cursor-pointer hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors select-text"
-          title="Klik untuk menghapus highlight"
-        >
-          {text.substring(range.start, range.end)}
-        </mark>
-      );
+      if (seg.kind === "evidence") {
+        nodes.push(
+          <mark
+            key={`ev-${idx}`}
+            ref={evidenceRef}
+            className="bg-emerald-200 dark:bg-emerald-500/40 text-emerald-950 dark:text-white rounded px-1 py-0.5 ring-2 ring-emerald-400/70 transition-all select-text"
+            title="Kalimat bukti jawaban"
+          >
+            {text.substring(seg.start, seg.end)}
+          </mark>
+        );
+      } else {
+        nodes.push(
+          <mark
+            key={`hl-${idx}`}
+            onClick={() => seg.userIdx !== undefined && removeHighlight(seg.userIdx)}
+            className="bg-yellow-200 dark:bg-yellow-500/40 text-gray-900 dark:text-white rounded px-0.5 cursor-pointer hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors select-text"
+            title="Klik untuk menghapus highlight"
+          >
+            {text.substring(seg.start, seg.end)}
+          </mark>
+        );
+      }
 
-      lastIndex = range.end;
+      lastIndex = seg.end;
     });
 
-    // Remainder of text
     if (lastIndex < text.length) {
       nodes.push(text.substring(lastIndex));
     }

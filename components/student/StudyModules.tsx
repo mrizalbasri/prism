@@ -42,6 +42,24 @@ export function StudyModules({ levelNameFormatted }: StudyModulesProps) {
       bg: "bg-purple-50 dark:bg-purple-500/10",
       border: "hover:border-purple-500/40",
       href: "/student/grammar"
+    },
+    {
+      title: "Reading Practice",
+      description: "Asah pemahaman teks akademik dengan fitur highlight bacaan, kosakata kunci, dan pembahasan lengkap.",
+      icon: "menu_book",
+      color: "text-emerald-600 dark:text-emerald-400",
+      bg: "bg-emerald-50 dark:bg-emerald-500/10",
+      border: "hover:border-emerald-500/40",
+      href: "/student/reading"
+    },
+    {
+      title: "Listening Practice",
+      description: "Latih pemahaman percakapan dan kuliah kampus dengan pemutar audio adaptif, kontrol kecepatan, dan transkrip.",
+      icon: "headphones",
+      color: "text-teal-600 dark:text-teal-400",
+      bg: "bg-teal-50 dark:bg-teal-500/10",
+      border: "hover:border-teal-500/40",
+      href: "/student/listening"
     }
   ];
 
