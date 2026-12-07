@@ -5,6 +5,7 @@ type VocabularyFlashcardProps = {
   isFlipped: boolean;
   onFlip: () => void;
   onReview: (quality: 1 | 2 | 3 | 4 | 5) => void;
+  isSubmitting?: boolean;
 };
 
 const reviewOptions = [
@@ -15,7 +16,7 @@ const reviewOptions = [
   { quality: 5 as const, label: "Mudah", color: "bg-blue-500 hover:bg-blue-600 shadow-blue-200/50 hover:shadow-blue-500/20", icon: "sentiment_very_satisfied" },
 ];
 
-export default function VocabularyFlashcard({ card, isFlipped, onFlip, onReview }: VocabularyFlashcardProps) {
+export default function VocabularyFlashcard({ card, isFlipped, onFlip, onReview, isSubmitting = false }: VocabularyFlashcardProps) {
   const levelColor = card.level === "Advanced" ? "bg-green-500/20 text-green-600 dark:text-green-400" : card.level === "Intermediate" ? "bg-yellow-500/20 text-yellow-600 dark:text-yellow-400" : "bg-red-500/20 text-red-600 dark:text-red-400";
   return (
     <div className="space-y-8">
@@ -33,7 +34,7 @@ export default function VocabularyFlashcard({ card, isFlipped, onFlip, onReview 
           </div>
         </div>
       </button>
-      {isFlipped && <div className="space-y-4 animate-fadeIn"><p className="text-center font-hanken text-sm font-bold text-gray-700 dark:text-gray-300">Seberapa baik Anda mengingat kata ini?</p><div className="grid grid-cols-5 gap-1.5 sm:gap-4">{reviewOptions.map((option) => <button key={option.quality} onClick={() => onReview(option.quality)} className={`${option.color} text-white rounded-xl p-2 sm:p-4 transition-all shadow-md hover:shadow-lg flex flex-col items-center gap-1 group cursor-pointer hover:-translate-y-0.5`}><span className="material-symbols-outlined text-xl sm:text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>{option.icon}</span><span className="font-hanken text-[9px] sm:text-xs font-bold">{option.label}</span></button>)}</div></div>}
+      {isFlipped && <div className="space-y-4 animate-fadeIn"><p className="text-center font-hanken text-sm font-bold text-gray-700 dark:text-gray-300">Seberapa baik Anda mengingat kata ini?</p><div className="grid grid-cols-5 gap-1.5 sm:gap-4">{reviewOptions.map((option) => <button key={option.quality} onClick={() => onReview(option.quality)} disabled={isSubmitting} className={`${option.color} disabled:opacity-60 disabled:cursor-not-allowed text-white rounded-xl p-2 sm:p-4 transition-all shadow-md hover:shadow-lg flex flex-col items-center gap-1 group cursor-pointer hover:-translate-y-0.5`}><span className="material-symbols-outlined text-xl sm:text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>{option.icon}</span><span className="font-hanken text-[9px] sm:text-xs font-bold">{option.label}</span></button>)}</div></div>}
     </div>
   );
 }
