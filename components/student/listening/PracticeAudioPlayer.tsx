@@ -45,6 +45,7 @@ export function PracticeAudioPlayer({
   const audioElRef = useRef<HTMLAudioElement | null>(null);
   const blobUrlRef = useRef<string | null>(null);
   const loadGenRef = useRef(0);
+  const failedFileUrlRef = useRef<string | null>(null);
   const unlockedTranscriptRef = useRef(unlockedTranscript);
 
   useEffect(() => {
@@ -82,7 +83,7 @@ export function PracticeAudioPlayer({
       setDuration(0);
 
       // Tier 1: Direct stored audioUrl
-      if (audioUrl) {
+      if (audioUrl && failedFileUrlRef.current !== audioUrl) {
         if (loadGenRef.current !== gen) return;
         setResolvedUrl(audioUrl);
         setMode("file");
@@ -103,6 +104,18 @@ export function PracticeAudioPlayer({
           blobUrlRef.current = objectUrl;
           setResolvedUrl(objectUrl);
           setMode("piper");
+          return;
+        }
+
+        // Only a Piper outage (503) falls back to browser speech. Auth or
+        // not-found errors are real failures and must not be masked.
+        if (res.status !== 503) {
+          setMode("error");
+          setErrorMessage(
+            res.status === 401 || res.status === 403
+              ? "Sesi atau akses modul tidak valid. Muat ulang halaman atau login kembali."
+              : "Audio untuk track ini tidak ditemukan."
+          );
           return;
         }
       } catch (err) {
@@ -283,8 +296,9 @@ export function PracticeAudioPlayer({
           onEnded={() => setIsPlaying(false)}
           onError={() => {
             if (mode === "file") {
-              setMode("error");
-              setErrorMessage("Berkas audio gagal diputar. Coba muat ulang.");
+              // Recorded file is broken: retry through Piper, then browser speech.
+              failedFileUrlRef.current = audioUrl;
+              setReloadNonce((n) => n + 1);
             }
           }}
         />
