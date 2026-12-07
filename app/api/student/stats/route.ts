@@ -11,32 +11,45 @@ export async function GET(request: NextRequest) {
     }
 
     // Run all queries in parallel for performance
-    const [vocabLearned, writingCount, speakingCount, learningSessions] =
-      await Promise.all([
-        // Vocab cards that have been reviewed at least once (state != NEW)
-        prisma.vocabularyProgress.count({
-          where: {
-            userId: user.id,
-            state: { not: 'NEW' },
-          },
-        }),
+    const [
+      vocabLearned,
+      writingCount,
+      speakingCount,
+      readingCount,
+      listeningCount,
+      learningSessions,
+    ] = await Promise.all([
+      // Vocab cards that have been reviewed at least once (state != NEW)
+      prisma.vocabularyProgress.count({
+        where: {
+          userId: user.id,
+          state: { not: 'NEW' },
+        },
+      }),
 
-        // ponytail: Count self-practice writing submissions and speaking sessions
-        prisma.writingSubmission.count({
-          where: { userId: user.id },
-        }),
+      prisma.writingSubmission.count({
+        where: { userId: user.id },
+      }),
 
-        prisma.speakingSession.count({
-          where: { userId: user.id },
-        }),
+      prisma.speakingSession.count({
+        where: { userId: user.id },
+      }),
 
-        // All learning sessions ordered by date for streak calculation
-        prisma.learningSession.findMany({
-          where: { userId: user.id },
-          select: { completedAt: true },
-          orderBy: { completedAt: 'desc' },
-        }),
-      ]);
+      prisma.readingSession.count({
+        where: { userId: user.id },
+      }),
+
+      prisma.listeningSession.count({
+        where: { userId: user.id },
+      }),
+
+      // All learning sessions ordered by date for streak calculation
+      prisma.learningSession.findMany({
+        where: { userId: user.id },
+        select: { completedAt: true },
+        orderBy: { completedAt: 'desc' },
+      }),
+    ]);
 
     // Calculate learning streak (consecutive days)
     const streak = calculateStreak(learningSessions.map((s) => s.completedAt));
@@ -45,6 +58,8 @@ export async function GET(request: NextRequest) {
       vocabLearned,
       writingCount,
       speakingCount,
+      readingCount,
+      listeningCount,
       streak,
     });
   } catch (error) {
