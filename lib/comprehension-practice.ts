@@ -197,13 +197,13 @@ export const listeningTrackAdminSchema = z.object({
 
 export const readingSubmitSchema = z.object({
   passageId: z.string().trim().min(1, "passageId wajib diisi"),
-  answers: z.record(z.string().min(1), z.string().min(1)),
+  answers: z.record(z.string().min(1).max(100), z.string().min(1).max(500)),
   durationSec: z.coerce.number().int().min(0).max(7200).default(0),
 });
 
 export const listeningSubmitSchema = z.object({
   trackId: z.string().trim().min(1, "trackId wajib diisi"),
-  answers: z.record(z.string().min(1), z.string().min(1)),
+  answers: z.record(z.string().min(1).max(100), z.string().min(1).max(500)),
   durationSec: z.coerce.number().int().min(0).max(7200).default(0),
 });
 
