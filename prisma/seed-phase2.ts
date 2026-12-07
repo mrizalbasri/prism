@@ -14,8 +14,6 @@ async function main() {
   await prisma.vocabularyCard.deleteMany({});
   await prisma.writingPrompt.deleteMany({});
   await prisma.speakingScenario.deleteMany({});
-  await prisma.readingPassage.deleteMany({});
-  await prisma.listeningTrack.deleteMany({});
 
   console.log('📚 Seeding vocabulary cards...');
   
@@ -305,7 +303,12 @@ Your paragraph should:
   // READING PRACTICE PASSAGES
   // ============================================
   console.log('📖 Seeding reading practice passages...');
+  // Skip existing titles so re-seeding never cascades away student session history.
+  let createdReading = 0;
   for (const passage of seedReadingPassages) {
+    const exists = await prisma.readingPassage.findFirst({ where: { title: passage.title }, select: { id: true } });
+    if (exists) continue;
+    createdReading++;
     await prisma.readingPassage.create({
       data: {
         title: passage.title,
@@ -330,13 +333,17 @@ Your paragraph should:
       },
     });
   }
-  console.log(`✅ Created ${seedReadingPassages.length} reading passages`);
+  console.log(`✅ Created ${createdReading} reading passages`);
 
   // ============================================
   // LISTENING PRACTICE TRACKS
   // ============================================
   console.log('🎧 Seeding listening practice tracks...');
+  let createdListening = 0;
   for (const track of seedListeningTracks) {
+    const exists = await prisma.listeningTrack.findFirst({ where: { title: track.title }, select: { id: true } });
+    if (exists) continue;
+    createdListening++;
     await prisma.listeningTrack.create({
       data: {
         title: track.title,
@@ -361,7 +368,7 @@ Your paragraph should:
       },
     });
   }
-  console.log(`✅ Created ${seedListeningTracks.length} listening tracks`);
+  console.log(`✅ Created ${createdListening} listening tracks`);
 
   console.log('✨ Phase 2 database seed completed successfully!');
 }
