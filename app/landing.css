@@ -36,46 +36,11 @@
 .prism-landing .header-row { display: flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 80px; }
 .prism-landing .header-row > a { flex-shrink: 0; }
 .prism-landing .desktop-navigation, .prism-landing .desktop-auth { display: flex; align-items: center; gap: 28px; }
+.prism-landing .landing-header .desktop-navigation { margin-right: auto; }
 .prism-landing .desktop-navigation a, .prism-landing .desktop-auth > a:not(.landing-button) { font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--landing-muted); }
 .prism-landing .desktop-navigation a:hover, .prism-landing .desktop-auth > a:not(.landing-button):hover { color: var(--landing-accent); }
 .prism-landing .desktop-auth .landing-button { min-height: 42px; padding: 10px 17px; font-size: 13px; }
 .prism-landing .mobile-menu-toggle, .prism-landing .mobile-navigation { display: none; }
-.prism-landing .landing-hero { padding-block: 80px 72px; background: var(--landing-paper); }
-.prism-landing .hero-layout { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 72px; align-items: center; }
-.prism-landing .hero-copy { min-width: 0; }
-.prism-landing .hero-copy .landing-eyebrow { display: flex; align-items: center; gap: 9px; letter-spacing: .08em; }
-.prism-landing .hero-dot { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: var(--color-secondary); }
-.prism-landing .hero-copy h1 { margin-block: 24px; font-size: clamp(40px,4.1vw,57px); line-height: 1.08; font-weight: 750; letter-spacing: -.045em; }
-.prism-landing .hero-copy h1 > span { color: var(--landing-accent); }
-.prism-landing .hero-description { max-width: 490px; font-size: 16px; line-height: 1.85; color: var(--landing-muted); }
-.prism-landing .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.prism-landing .hero-footnote { display: flex; align-items: flex-start; gap: 7px; margin-top: 18px; color: var(--landing-muted); font-size: 11px; line-height: 1.6; }
-.prism-landing .hero-footnote svg { color: var(--landing-accent); flex-shrink: 0; }
-.prism-landing .hero-steps { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 25px; margin-top: 34px; border-top: 1px solid var(--landing-line); color: var(--landing-muted); font-size: 10px; }
-.prism-landing .hero-steps span { display: flex; flex-direction: column; gap: 5px; }
-.prism-landing .hero-steps b { font-family: var(--font-hanken); color: var(--landing-ink); font-size: 14px; }
-.prism-landing .hero-steps > svg { color: var(--color-slate-400); flex-shrink: 0; }
-.prism-landing .hero-report { background: var(--landing-surface); border: 1px solid var(--landing-line); border-radius: 20px; padding: 26px; box-shadow: 0 18px 44px -28px var(--color-slate-400); min-width: 0; }
-.prism-landing .report-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 10px; font-weight: 700; letter-spacing: .08em; }
-.prism-landing .report-example { color: var(--landing-muted); font-weight: 500; letter-spacing: 0; background: var(--landing-paper); border: 1px solid var(--landing-line); padding: 5px 9px; border-radius: 5px; white-space: nowrap; }
-.prism-landing .report-summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 26px; border-bottom: 1px solid var(--landing-line); }
-.prism-landing .report-summary p { font-size: 11px; color: var(--landing-muted); }
-.prism-landing .report-summary h2 { font-size: 28px; font-weight: 700; margin-block: 4px; letter-spacing: -.025em; }
-.prism-landing .report-summary > div > span { font-size: 11px; color: var(--landing-accent); }
-.prism-landing .report-score { display: flex; flex-direction: column; align-items: flex-end; }
-.prism-landing .report-score strong { font-family: var(--font-hanken); font-size: 52px; font-weight: 650; line-height: 1; letter-spacing: -.045em; }
-.prism-landing .report-score > span { margin-top: 7px; color: var(--landing-muted) !important; }
-.prism-landing .report-skills { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 24px; margin-block: 24px; }
-.prism-landing .report-skill > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; font-size: 11px; }
-.prism-landing .report-skill strong { font-size: 11px; white-space: nowrap; }
-.prism-landing .report-skill strong span { display: none; }
-.prism-landing .report-track { height: 5px; border-radius: 8px; background: var(--landing-line); overflow: clip; }
-.prism-landing .report-track > span { display: block; height: 100%; background: var(--color-secondary); border-radius: inherit; }
-.prism-landing .report-next { display: flex; gap: 12px; align-items: flex-start; background: var(--landing-soft); border-radius: 10px; padding: 16px; }
-.prism-landing .report-next svg { flex-shrink: 0; color: var(--landing-accent); }
-.prism-landing .report-next strong { display: block; font-size: 11px; line-height: 1.6; }
-.prism-landing .report-next p { margin-top: 4px; font-size: 10px; line-height: 1.7; color: var(--landing-muted); }
-.prism-landing .report-disclaimer { font-size: 10px; color: var(--landing-muted); line-height: 1.6; margin-top: 16px; }
 .prism-landing .landing-campus { border-block: 1px solid var(--landing-line); }
 .prism-landing .landing-campus > div { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 25px; }
 .prism-landing .landing-campus span { font-size: 10px; line-height: 1.6; color: var(--landing-muted); }
@@ -148,9 +113,7 @@
 .prism-landing .footer-top nav a:hover { color: var(--landing-accent); }
 .prism-landing .footer-bottom { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--landing-line); padding-top: 22px; color: var(--landing-muted); font-size: 10px; line-height: 1.8; }
 @media (max-width: 1100px) {
-  .prism-landing .hero-layout { gap: 36px; }
   .prism-landing .desktop-navigation, .prism-landing .desktop-auth { gap: 18px; }
-  .prism-landing .hero-copy h1 { font-size: 45px; }
   .prism-landing .assessment-layout, .prism-landing .demo-layout, .prism-landing .faq-layout { gap: 40px; }
 }
 @media (max-width: 1023px) {
@@ -160,13 +123,6 @@
   .prism-landing .mobile-navigation > a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding-block: 12px; border-bottom: 1px solid var(--landing-line); font-size: 14px; font-weight: 600; }
   .prism-landing .mobile-auth { display: flex; gap: 12px; margin-top: 20px; }
   .prism-landing .mobile-auth > a { flex: 1; }
-  .prism-landing .landing-hero { padding-block: 56px; }
-  .prism-landing .hero-layout { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; }
-  .prism-landing .hero-copy h1 { font-size: 40px; }
-  .prism-landing .hero-description { font-size: 14px; }
-  .prism-landing .hero-report { padding: 20px; }
-  .prism-landing .report-summary h2 { font-size: 24px; }
-  .prism-landing .report-score strong { font-size: 44px; }
   .prism-landing .landing-campus > div { flex-wrap: wrap; justify-content: center; gap: 12px 28px; }
   .prism-landing .landing-campus span:last-child { display: none; }
   .prism-landing .landing-section { padding-block: 72px; }
@@ -176,18 +132,6 @@
 @media (max-width: 767px) {
   .prism-landing .landing-container { padding-inline: 22px; }
   .prism-landing .header-row { min-height: 72px; }
-  .prism-landing .hero-layout, .prism-landing .assessment-layout, .prism-landing .demo-layout, .prism-landing .faq-layout, .prism-landing .section-heading { grid-template-columns: minmax(0,1fr); gap: 36px; }
-  .prism-landing .landing-hero { padding-block: 40px; }
-  .prism-landing .hero-copy h1 { font-size: clamp(36px,8.6vw,52px); margin-block: 20px; }
-  .prism-landing .hero-copy .landing-eyebrow { font-size: 9px; letter-spacing: .06em; }
-  .prism-landing .hero-description { max-width: 100%; line-height: 1.85; }
-  .prism-landing .hero-actions { margin-top: 24px; }
-  .prism-landing .hero-footnote { font-size: 10px; }
-  .prism-landing .hero-steps { margin-top: 26px; padding-top: 20px; }
-  .prism-landing .hero-report { padding: 22px; }
-  .prism-landing .report-summary { padding-block: 22px; }
-  .prism-landing .report-summary h2 { font-size: 26px; }
-  .prism-landing .report-score strong { font-size: 48px; }
   .prism-landing .landing-campus > div { flex-direction: column; gap: 7px; padding-block: 22px; text-align: center; }
   .prism-landing .landing-campus p { font-size: 17px; }
   .prism-landing .landing-section { padding-block: 56px; scroll-margin-top: 90px; }
@@ -226,11 +170,6 @@
 }
 @media (max-width: 359px) {
   .prism-landing .landing-container { padding-inline: 18px; }
-  .prism-landing .hero-actions { gap: 8px; }
-  .prism-landing .hero-actions .landing-button { padding-inline: 16px; font-size: 13px; }
-  .prism-landing .hero-report { padding: 18px; }
-  .prism-landing .report-summary h2 { font-size: 23px; }
-  .prism-landing .report-skills { gap: 18px; }
   .prism-landing .demo-signup a { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
