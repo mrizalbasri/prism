@@ -132,6 +132,7 @@
 @media (max-width: 767px) {
   .prism-landing .landing-container { padding-inline: 22px; }
   .prism-landing .header-row { min-height: 72px; }
+  .prism-landing .assessment-layout, .prism-landing .demo-layout, .prism-landing .faq-layout, .prism-landing .section-heading { grid-template-columns: minmax(0,1fr); gap: 36px; }
   .prism-landing .landing-campus > div { flex-direction: column; gap: 7px; padding-block: 22px; text-align: center; }
   .prism-landing .landing-campus p { font-size: 17px; }
   .prism-landing .landing-section { padding-block: 56px; scroll-margin-top: 90px; }
