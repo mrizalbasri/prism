@@ -107,14 +107,16 @@ export function PracticeAudioPlayer({
           return;
         }
 
-        // Only a Piper outage (503) falls back to browser speech. Auth or
-        // not-found errors are real failures and must not be masked.
+        // Only a Piper outage (503) falls back to browser speech. Auth,
+        // not-found, or unexpected server errors are real failures and must not be masked.
         if (res.status !== 503) {
           setMode("error");
           setErrorMessage(
             res.status === 401 || res.status === 403
               ? "Sesi atau akses modul tidak valid. Muat ulang halaman atau login kembali."
-              : "Audio untuk track ini tidak ditemukan."
+              : res.status === 404
+              ? "Audio untuk track ini tidak ditemukan."
+              : "Gagal memuat audio dari server. Coba muat ulang halaman."
           );
           return;
         }
@@ -359,7 +361,10 @@ export function PracticeAudioPlayer({
           <p className="font-inter text-xs text-red-200">{errorMessage}</p>
           <button
             type="button"
-            onClick={() => setReloadNonce((n) => n + 1)}
+            onClick={() => {
+              failedFileUrlRef.current = null;
+              setReloadNonce((n) => n + 1);
+            }}
             className="px-4 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs font-bold transition-colors cursor-pointer self-start sm:self-center"
           >
             Coba Muat Ulang Audio
