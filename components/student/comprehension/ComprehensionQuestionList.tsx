@@ -55,13 +55,39 @@ export function ComprehensionQuestionList({
         </span>
       </div>
 
+      <div
+        data-testid="comprehension-number-nav"
+        className="flex flex-wrap items-center gap-2 px-1"
+        aria-label="Navigasi nomor soal"
+      >
+        {questions.map((question, idx) => {
+          const done = Boolean(answers[question.id]);
+          return (
+            <a
+              key={question.id}
+              href={`#comprehension-question-${idx + 1}`}
+              data-answered={done}
+              aria-label={`Soal ${idx + 1}, ${done ? "sudah dijawab" : "belum dijawab"}`}
+              className={`w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-bold border-2 transition-colors ${
+                done
+                  ? `border-transparent ${badgeClass}`
+                  : "border-amber-400 bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300"
+              }`}
+            >
+              {idx + 1}
+            </a>
+          );
+        })}
+      </div>
+
       {questions.map((question, idx) => {
         const selected = answers[question.id];
         return (
           <div
             key={question.id}
+            id={`comprehension-question-${idx + 1}`}
             data-testid={`comprehension-question-${idx + 1}`}
-            className="bg-white dark:bg-gray-850 rounded-3xl border border-gray-150 dark:border-gray-700 p-6 shadow-sm space-y-4"
+            className={`bg-white dark:bg-gray-850 rounded-3xl border p-6 shadow-sm space-y-4 scroll-mt-24 ${selected ? "border-gray-150 dark:border-gray-700" : "border-amber-200 dark:border-amber-500/30"}`}
           >
             <div className="flex items-start gap-3.5">
               <span

@@ -45,6 +45,7 @@ export function PracticeAudioPlayer({
   const audioElRef = useRef<HTMLAudioElement | null>(null);
   const blobUrlRef = useRef<string | null>(null);
   const loadGenRef = useRef(0);
+  const failedFileUrlRef = useRef<string | null>(null);
   const unlockedTranscriptRef = useRef(unlockedTranscript);
 
   useEffect(() => {
@@ -82,7 +83,7 @@ export function PracticeAudioPlayer({
       setDuration(0);
 
       // Tier 1: Direct stored audioUrl
-      if (audioUrl) {
+      if (audioUrl && failedFileUrlRef.current !== audioUrl) {
         if (loadGenRef.current !== gen) return;
         setResolvedUrl(audioUrl);
         setMode("file");
@@ -103,6 +104,20 @@ export function PracticeAudioPlayer({
           blobUrlRef.current = objectUrl;
           setResolvedUrl(objectUrl);
           setMode("piper");
+          return;
+        }
+
+        // Only a Piper outage (503) falls back to browser speech. Auth,
+        // not-found, or unexpected server errors are real failures and must not be masked.
+        if (res.status !== 503) {
+          setMode("error");
+          setErrorMessage(
+            res.status === 401 || res.status === 403
+              ? "Sesi atau akses modul tidak valid. Muat ulang halaman atau login kembali."
+              : res.status === 404
+              ? "Audio untuk track ini tidak ditemukan."
+              : "Gagal memuat audio dari server. Coba muat ulang halaman."
+          );
           return;
         }
       } catch (err) {
@@ -283,8 +298,9 @@ export function PracticeAudioPlayer({
           onEnded={() => setIsPlaying(false)}
           onError={() => {
             if (mode === "file") {
-              setMode("error");
-              setErrorMessage("Berkas audio gagal diputar. Coba muat ulang.");
+              // Recorded file is broken: retry through Piper, then browser speech.
+              failedFileUrlRef.current = audioUrl;
+              setReloadNonce((n) => n + 1);
             }
           }}
         />
@@ -345,7 +361,10 @@ export function PracticeAudioPlayer({
           <p className="font-inter text-xs text-red-200">{errorMessage}</p>
           <button
             type="button"
-            onClick={() => setReloadNonce((n) => n + 1)}
+            onClick={() => {
+              failedFileUrlRef.current = null;
+              setReloadNonce((n) => n + 1);
+            }}
             className="px-4 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs font-bold transition-colors cursor-pointer self-start sm:self-center"
           >
             Coba Muat Ulang Audio
