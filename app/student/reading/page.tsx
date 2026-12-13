@@ -1,5 +1,6 @@
 "use client";
 
+import { PracticeIcon } from '@/components/student/PracticeIcon';
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -26,6 +27,7 @@ export default function ReadingPracticePage() {
   const [passages, setPassages] = useState<ReadingPassageSummary[]>([]);
   const [sessions, setSessions] = useState<ComprehensionHistoryItem[]>([]);
   const [levelFilter, setLevelFilter] = useState<PracticeLevel | "">("");
+  const [onlyNew, setOnlyNew] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState<ReadingCategoryValue | "">("");
 
   const [selectedPassage, setSelectedPassage] = useState<ReadingPassageDetail | null>(null);
@@ -210,7 +212,7 @@ export default function ReadingPracticePage() {
               Kembali ke Dashboard
             </Link>
             <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
-              <span className="material-symbols-outlined">menu_book</span>
+              <PracticeIcon name="reading" size={32} />
               <span className="font-hanken font-bold text-xs uppercase tracking-widest">
                 Reading Practice
               </span>
@@ -289,6 +291,8 @@ export default function ReadingPracticePage() {
         ) : activeTab === "browse" ? (
           <ReadingPassageList
             passages={passages}
+            onlyNew={onlyNew}
+            onOnlyNewChange={setOnlyNew}
             levelFilter={levelFilter}
             categoryFilter={categoryFilter}
             onLevelChange={setLevelFilter}
