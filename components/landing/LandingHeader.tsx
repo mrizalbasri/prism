@@ -4,29 +4,69 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Logo from "@/components/ui/Logo";
+import "./header.css";
 
 type LandingHeaderProps = { user: { fullName: string; role: string } | null };
+
 const LINKS = [
   { name: "Tes Penempatan", href: "#placement-test" },
   { name: "Modul Belajar", href: "#ai-learning" },
   { name: "Demo", href: "#demo-section" },
   { name: "FAQ", href: "#faq" },
-];
+] as const;
 
 export default function LandingHeader({ user }: LandingHeaderProps) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [current, setCurrent] = useState("");
   const toggleRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      if (y < 160) setCurrent("");
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = LINKS
+      .map((link) => document.getElementById(link.href.slice(1)))
+      .filter((section): section is HTMLElement => section !== null);
+    if (sections.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (window.scrollY < 160) return;
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setCurrent(visible.target.id);
+      },
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0.15, 0.4, 0.75] },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setOpen(false); toggleRef.current?.focus(); }
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
     };
     const closeOutside = (event: PointerEvent) => {
       if (!headerRef.current?.contains(event.target as Node)) setOpen(false);
     };
     const desktop = window.matchMedia("(min-width: 1024px)");
-    const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
     document.addEventListener("keydown", closeOnEscape);
     document.addEventListener("pointerdown", closeOutside);
     desktop.addEventListener("change", closeOnDesktop);
@@ -36,25 +76,120 @@ export default function LandingHeader({ user }: LandingHeaderProps) {
       desktop.removeEventListener("change", closeOnDesktop);
     };
   }, [open]);
+
   const dashboard = user?.role === "ADMIN" ? "/admin/dashboard" : "/student";
+
   return (
-    <header className="landing-header" ref={headerRef}>
-      <div className="landing-container header-row">
-        <Link href="/" aria-label="PRISM, beranda" onClick={() => setOpen(false)}><Logo className="h-11 w-36" priority /></Link>
-        <nav className="desktop-navigation" aria-label="Navigasi utama">
-          {LINKS.map((link) => <a key={link.href} href={link.href}>{link.name}</a>)}
+    <header
+      className={`landing-header${scrolled ? " is-scrolled" : ""}${open ? " is-menu-open" : ""}`}
+      ref={headerRef}
+    >
+      <div className="landing-container">
+        <div className="header-shell">
+          <div className="header-row">
+            <Link
+              href="/"
+              className="header-brand"
+              aria-label="PRISM, beranda"
+              onClick={() => setOpen(false)}
+            >
+              <Logo className="h-10 w-32" priority />
+            </Link>
+
+            <nav className="desktop-navigation" aria-label="Navigasi utama">
+              {LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={current === link.href.slice(1) ? "true" : undefined}
+                >
+                  {link.name}
+                </a>
+              ))}
+            </nav>
+
+            <div className="desktop-auth">
+              {user ? (
+                <Link href={dashboard} className="landing-button primary header-cta">
+                  Dashboard
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+              ) : (
+                <>
+                  <Link href="/login" className="header-login">
+                    Masuk
+                  </Link>
+                  <Link href="/register" className="landing-button primary header-cta">
+                    Mulai Tes
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
+                </>
+              )}
+            </div>
+
+            <button
+              ref={toggleRef}
+              type="button"
+              className="mobile-menu-toggle"
+              aria-label={open ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              aria-expanded={open}
+              aria-controls="landing-mobile-menu"
+              onClick={() => setOpen((prev) => !prev)}
+            >
+              {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            </button>
+          </div>
+        </div>
+
+        <nav
+          id="landing-mobile-menu"
+          className={`mobile-navigation${open ? " is-open" : ""}`}
+          aria-label="Navigasi mobile"
+          inert={!open}
+        >
+          <div className="mobile-navigation-panel">
+            {LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={current === link.href.slice(1) ? "true" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {link.name}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            ))}
+            <div className="mobile-auth">
+              {user ? (
+                <Link
+                  href={dashboard}
+                  className="landing-button primary"
+                  onClick={() => setOpen(false)}
+                >
+                  Dashboard
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    className="landing-button secondary"
+                    onClick={() => setOpen(false)}
+                  >
+                    Masuk
+                  </Link>
+                  <Link
+                    href="/register"
+                    className="landing-button primary"
+                    onClick={() => setOpen(false)}
+                  >
+                    Mulai Tes
+                  </Link>
+                </>
+              )}
+            </div>
+          </div>
         </nav>
-        <div className="desktop-auth">
-          {user ? <Link href={dashboard} className="landing-button primary">Dashboard<ArrowUpRight size={16} aria-hidden="true" /></Link> : <><Link href="/login">Masuk</Link><Link href="/register" className="landing-button primary">Mulai Tes<ArrowUpRight size={16} aria-hidden="true" /></Link></>}
-        </div>
-        <button ref={toggleRef} type="button" className="mobile-menu-toggle" aria-label={open ? "Tutup menu navigasi" : "Buka menu navigasi"} aria-expanded={open} aria-controls="landing-mobile-menu" onClick={() => setOpen(!open)}>{open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
       </div>
-      <nav id="landing-mobile-menu" className="mobile-navigation" aria-label="Navigasi mobile" hidden={!open}>
-        {LINKS.map((link) => <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.name}<ArrowUpRight size={16} aria-hidden="true" /></a>)}
-        <div className="mobile-auth">
-          {user ? <Link href={dashboard} className="landing-button primary" onClick={() => setOpen(false)}>Dashboard</Link> : <><Link href="/login" className="landing-button secondary" onClick={() => setOpen(false)}>Masuk</Link><Link href="/register" className="landing-button primary" onClick={() => setOpen(false)}>Mulai Tes</Link></>}
-        </div>
-      </nav>
     </header>
   );
 }

@@ -1,0 +1,186 @@
+.prism-landing .learning-section {
+  background: linear-gradient(180deg, #f3f7fb 0%, #f7fbfc 100%);
+  border-block: 1px solid var(--landing-line);
+}
+
+.prism-landing .section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.95fr);
+  gap: 2rem 4rem;
+  align-items: end;
+  margin-bottom: 2.75rem;
+}
+
+.prism-landing .section-heading h2 {
+  margin-bottom: 0;
+}
+
+.prism-landing .learning-modules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.prism-landing .learning-module {
+  display: flex;
+  flex-direction: column;
+  padding: 1.65rem;
+  border-radius: 1.35rem;
+  background: var(--landing-surface);
+  border: 1px solid var(--landing-line);
+  box-shadow: 0 12px 30px -26px rgb(13 61 74 / 0.24);
+  transition:
+    transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+.prism-landing .learning-module.is-ai {
+  background: linear-gradient(180deg, #ffffff 0%, #f3fbf9 100%);
+  border-color: rgb(12 122 110 / 0.18);
+}
+
+.prism-landing .learning-module:hover {
+  transform: translateY(-4px);
+  border-color: rgb(12 122 110 / 0.32);
+  box-shadow: var(--landing-shadow-soft);
+}
+
+.prism-landing .module-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.prism-landing .module-art {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 1rem;
+  background: var(--landing-paper);
+  border: 1px solid var(--landing-line);
+}
+
+.prism-landing .module-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.prism-landing .module-tag {
+  font-size: 0.7rem;
+  font-weight: 650;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: var(--landing-paper);
+  color: var(--landing-muted);
+}
+
+.prism-landing .module-tag.is-ai {
+  background: var(--landing-soft);
+  color: var(--landing-accent);
+}
+
+.prism-landing .module-index {
+  font-family: var(--font-jetbrains);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--landing-subtle);
+}
+
+.prism-landing .module-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--landing-accent);
+  margin-bottom: 0.4rem;
+}
+
+.prism-landing .learning-module h3 {
+  font-size: 1.38rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--landing-ink);
+  margin-bottom: 0.65rem;
+}
+
+.prism-landing .module-desc {
+  font-size: 0.89rem;
+  line-height: 1.68;
+  color: var(--landing-muted);
+}
+
+.prism-landing .learning-flow {
+  list-style: none;
+  padding: 1.15rem 1.4rem;
+  margin: 1.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  border-radius: 1.2rem;
+  background: var(--landing-surface);
+  border: 1px solid var(--landing-line);
+}
+
+.prism-landing .learning-flow li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.prism-landing .learning-flow li + li {
+  padding-left: 1rem;
+  border-left: 1px solid var(--landing-line);
+}
+
+.prism-landing .learning-flow li span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--landing-soft);
+  color: var(--landing-accent);
+  font-family: var(--font-jetbrains);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.prism-landing .learning-flow li p {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--landing-ink);
+}
+
+@media (max-width: 1023px) {
+  .prism-landing .learning-modules,
+  .prism-landing .learning-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prism-landing .learning-flow li + li {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .prism-landing .section-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  .prism-landing .learning-modules,
+  .prism-landing .learning-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

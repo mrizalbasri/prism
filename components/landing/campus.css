@@ -1,0 +1,45 @@
+.prism-landing .landing-campus {
+  border-bottom: 1px solid var(--landing-line);
+  background: var(--landing-surface);
+}
+
+.prism-landing .campus-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 1.25rem;
+}
+
+.prism-landing .campus-name {
+  font-family: var(--font-hanken);
+  font-size: 0.96rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--landing-ink);
+  white-space: nowrap;
+}
+
+.prism-landing .campus-skills {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.35rem;
+}
+
+.prism-landing .campus-skills li {
+  font-size: 0.82rem;
+  font-weight: 550;
+  color: var(--landing-subtle);
+}
+
+@media (max-width: 900px) {
+  .prism-landing .campus-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+}
