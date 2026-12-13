@@ -1,0 +1,273 @@
+.prism-landing .hero-showcase-frame {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(1.9rem, 3.6vw, 2.75rem);
+  padding: clamp(0.55rem, 1.2vw, 0.8rem);
+  border-radius: clamp(1.35rem, 2.5vw, 1.85rem);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.84) 0%, rgb(238 244 250 / 0.8) 100%);
+  border: 1px solid rgb(23 52 84 / 0.11);
+  box-shadow:
+    0 40px 90px -48px rgb(23 52 84 / 0.42),
+    0 8px 24px -14px rgb(23 52 84 / 0.12),
+    inset 0 1px 0 rgb(255 255 255 / 0.95);
+}
+
+.prism-landing .hero-showcase-frame::before {
+  content: "";
+  position: absolute;
+  inset: -16px 8% auto;
+  height: 120px;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 50%, rgb(0 184 163 / 0.26) 0%, transparent 72%);
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.prism-landing .hero-app-window {
+  overflow: clip;
+  border-radius: clamp(0.95rem, 1.8vw, 1.3rem);
+  background: var(--landing-surface);
+  border: 1px solid rgb(23 52 84 / 0.09);
+}
+
+.prism-landing .hero-window-chrome {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  background: #f5f8fc;
+  border-bottom: 1px solid rgb(23 52 84 / 0.08);
+}
+
+.prism-landing .hero-window-dots {
+  display: inline-flex;
+  gap: 0.38rem;
+}
+
+.prism-landing .hero-window-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgb(23 52 84 / 0.18);
+}
+
+.prism-landing .hero-window-dots span:first-child {
+  background: rgb(23 52 84 / 0.34);
+}
+
+.prism-landing .hero-window-dots span:nth-child(2) {
+  background: rgb(0 184 163 / 0.55);
+}
+
+.prism-landing .hero-window-url {
+  justify-self: center;
+  padding: 0.24rem 0.9rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgb(23 52 84 / 0.08);
+  font-family: var(--font-jetbrains);
+  font-size: 0.7rem;
+  color: var(--landing-subtle);
+  white-space: nowrap;
+}
+
+.prism-landing .hero-window-pill {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  background: var(--landing-soft);
+  color: var(--landing-accent-deep);
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.prism-landing .hero-window-body {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr) 264px;
+  min-height: 368px;
+}
+
+.prism-landing .hero-app-sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem 1rem;
+  color: #ffffff;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(0 184 163 / 0.28) 0%, transparent 56%),
+    linear-gradient(170deg, #173454 0%, #132a44 65%, #0e2034 100%);
+}
+
+.prism-landing .hero-app-sidebar button:focus-visible {
+  outline-color: #62fae3;
+}
+
+.prism-landing .hero-sidebar-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0 0.45rem 0.95rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.prism-landing .hero-sidebar-eyebrow {
+  font-family: var(--font-jetbrains);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #89ddd5;
+}
+
+.prism-landing .hero-sidebar-head strong {
+  font-family: var(--font-hanken);
+  font-size: 0.98rem;
+  font-weight: 650;
+  color: #ffffff;
+}
+
+.prism-landing .hero-sidebar-nav {
+  display: grid;
+  gap: 0.28rem;
+  margin-top: 0.85rem;
+}
+
+.prism-landing .hero-sidebar-nav button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 36px;
+  padding: 0.42rem 0.7rem;
+  border: 0;
+  border-radius: 0.68rem;
+  background: transparent;
+  color: #cfe0f1;
+  font-size: 0.82rem;
+  font-weight: 550;
+  text-align: left;
+  transition: background-color 140ms ease-out, color 140ms ease-out, scale 140ms ease-out;
+}
+
+.prism-landing .hero-sidebar-nav button:hover {
+  background: rgb(255 255 255 / 0.1);
+  color: #ffffff;
+}
+
+.prism-landing .hero-sidebar-nav button[aria-pressed="true"] {
+  background: #ffffff;
+  color: #173454;
+  font-weight: 700;
+  box-shadow: 0 8px 18px -12px rgb(0 0 0 / 0.45);
+}
+
+.prism-landing .hero-sidebar-nav button:active {
+  scale: 0.98;
+}
+
+.prism-landing .hero-nav-score {
+  font-family: var(--font-jetbrains);
+  font-size: 0.72rem;
+  opacity: 0.82;
+}
+
+.prism-landing .hero-sidebar-nav button[aria-pressed="true"] .hero-nav-score {
+  color: var(--landing-accent-deep);
+  opacity: 1;
+}
+
+.prism-landing .hero-sidebar-summary {
+  margin-top: auto;
+  padding: 0.85rem 0.75rem;
+  border-radius: 0.85rem;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.prism-landing .hero-sidebar-summary > span {
+  display: block;
+  font-size: 0.68rem;
+  color: #b7cde4;
+}
+
+.prism-landing .hero-summary-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+}
+
+.prism-landing .hero-summary-row strong {
+  font-family: var(--font-hanken);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #62fae3;
+}
+
+.prism-landing .hero-summary-row small {
+  font-size: 0.74rem;
+  color: #dce7f3;
+}
+
+@media (max-width: 1080px) {
+  .prism-landing .hero-window-body {
+    grid-template-columns: 204px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .prism-landing .hero-window-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prism-landing .hero-app-sidebar {
+    padding: 1rem;
+  }
+
+  .prism-landing .hero-sidebar-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 0.75rem;
+  }
+
+  .prism-landing .hero-sidebar-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+
+  .prism-landing .hero-sidebar-nav button {
+    width: auto;
+    min-height: 36px;
+    border-radius: 999px;
+    gap: 0.45rem;
+    padding: 0.3rem 0.75rem;
+    background: rgb(255 255 255 / 0.09);
+  }
+
+  .prism-landing .hero-sidebar-summary {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .prism-landing .hero-window-chrome {
+    grid-template-columns: auto 1fr;
+  }
+
+  .prism-landing .hero-window-url {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prism-landing .hero-showcase-frame {
+    animation: hero-enter 520ms cubic-bezier(0.23, 1, 0.32, 1) 90ms both;
+  }
+}

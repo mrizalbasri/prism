@@ -6,7 +6,10 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import "./header.css";
 
-type LandingHeaderProps = { user: { fullName: string; role: string } | null };
+type LandingHeaderProps = {
+  isAuthenticated: boolean;
+  destination: string;
+};
 
 const LINKS = [
   { name: "Tes Penempatan", href: "#placement-test" },
@@ -15,7 +18,7 @@ const LINKS = [
   { name: "FAQ", href: "#faq" },
 ] as const;
 
-export default function LandingHeader({ user }: LandingHeaderProps) {
+export default function LandingHeader({ isAuthenticated, destination }: LandingHeaderProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState("");
@@ -34,19 +37,32 @@ export default function LandingHeader({ user }: LandingHeaderProps) {
   }, []);
 
   useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
     const sections = LINKS
       .map((link) => document.getElementById(link.href.slice(1)))
       .filter((section): section is HTMLElement => section !== null);
     if (sections.length === 0) return;
+
+    const visibleMap = new Map<string, IntersectionObserverEntry>();
     const observer = new IntersectionObserver(
       (entries) => {
-        if (window.scrollY < 160) return;
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setCurrent(visible.target.id);
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visibleMap.set(entry.target.id, entry);
+          } else {
+            visibleMap.delete(entry.target.id);
+          }
+        }
+        if (window.scrollY < 160 || visibleMap.size === 0) {
+          setCurrent("");
+          return;
+        }
+        const active = Array.from(visibleMap.values()).sort(
+          (a, b) => b.intersectionRect.height - a.intersectionRect.height,
+        )[0];
+        if (active) setCurrent(active.target.id);
       },
-      { rootMargin: "-20% 0px -55% 0px", threshold: [0.15, 0.4, 0.75] },
+      { rootMargin: "-15% 0px -45% 0px", threshold: [0, 0.05, 0.15, 0.35, 0.6] },
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
@@ -77,14 +93,12 @@ export default function LandingHeader({ user }: LandingHeaderProps) {
     };
   }, [open]);
 
-  const dashboard = user?.role === "ADMIN" ? "/admin/dashboard" : "/student";
-
   return (
     <header
       className={`landing-header${scrolled ? " is-scrolled" : ""}${open ? " is-menu-open" : ""}`}
       ref={headerRef}
     >
-      <div className="landing-container">
+      <div className="landing-container header-container">
         <div className="header-shell">
           <div className="header-row">
             <Link
@@ -93,7 +107,7 @@ export default function LandingHeader({ user }: LandingHeaderProps) {
               aria-label="PRISM, beranda"
               onClick={() => setOpen(false)}
             >
-              <Logo className="h-10 w-32" priority />
+              <Logo className="h-10 w-32" />
             </Link>
 
             <nav className="desktop-navigation" aria-label="Navigasi utama">
@@ -101,7 +115,7 @@ export default function LandingHeader({ user }: LandingHeaderProps) {
                 <a
                   key={link.href}
                   href={link.href}
-                  aria-current={current === link.href.slice(1) ? "true" : undefined}
+                  aria-current={current === link.href.slice(1) ? "location" : undefined}
                 >
                   {link.name}
                 </a>
@@ -109,8 +123,8 @@ export default function LandingHeader({ user }: LandingHeaderProps) {
             </nav>
 
             <div className="desktop-auth">
-              {user ? (
-                <Link href={dashboard} className="landing-button primary header-cta">
+              {isAuthenticated ? (
+                <Link href={destination} className="landing-button primary header-cta">
                   Dashboard
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </Link>
@@ -152,7 +166,7 @@ export default function LandingHeader({ user }: LandingHeaderProps) {
               <a
                 key={link.href}
                 href={link.href}
-                aria-current={current === link.href.slice(1) ? "true" : undefined}
+                aria-current={current === link.href.slice(1) ? "location" : undefined}
                 onClick={() => setOpen(false)}
               >
                 {link.name}
@@ -160,9 +174,9 @@ export default function LandingHeader({ user }: LandingHeaderProps) {
               </a>
             ))}
             <div className="mobile-auth">
-              {user ? (
+              {isAuthenticated ? (
                 <Link
-                  href={dashboard}
+                  href={destination}
                   className="landing-button primary"
                   onClick={() => setOpen(false)}
                 >

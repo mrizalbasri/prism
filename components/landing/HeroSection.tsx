@@ -3,15 +3,12 @@ import { ArrowRight, Play } from "lucide-react";
 import HeroAppPreview from "./HeroAppPreview";
 import "./hero.css";
 
-type HeroSectionProps = { user: { fullName: string; role: string } | null };
+type HeroSectionProps = {
+  isAuthenticated: boolean;
+  destination: string;
+};
 
-export default function HeroSection({ user }: HeroSectionProps) {
-  const destination = user
-    ? user.role === "ADMIN"
-      ? "/admin/dashboard"
-      : "/student"
-    : "/register";
-
+export default function HeroSection({ isAuthenticated, destination }: HeroSectionProps) {
   return (
     <section id="landing-hero" className="landing-hero" aria-labelledby="hero-title">
       <div className="hero-grid-bg" aria-hidden="true" />
@@ -26,7 +23,7 @@ export default function HeroSection({ user }: HeroSectionProps) {
           </p>
           <div className="hero-actions">
             <Link href={destination} className="landing-button primary hero-primary-cta">
-              {user ? "Buka Dashboard" : "Mulai Tes"}
+              {isAuthenticated ? "Buka Dashboard" : "Mulai Tes"}
               <ArrowRight size={17} aria-hidden="true" />
             </Link>
             <a href="#demo-section" className="landing-button secondary">

@@ -14,6 +14,7 @@ import LandingFooter from "@/components/landing/LandingFooter";
 
 export default async function HomePage() {
   const user = await getCurrentUser();
+  const isAuthenticated = Boolean(user);
   const destination = user
     ? user.role === "ADMIN"
       ? "/admin/dashboard"
@@ -25,17 +26,17 @@ export default async function HomePage() {
       <a href="#landing-main" className="landing-skip">
         Langsung ke konten
       </a>
-      <LandingHeader user={user} />
+      <LandingHeader isAuthenticated={isAuthenticated} destination={destination} />
       <main id="landing-main" tabIndex={-1}>
-        <HeroSection user={user} />
+        <HeroSection isAuthenticated={isAuthenticated} destination={destination} />
         <CampusStrip />
         <AssessmentSection />
         <LearningModulesSection />
         <DemoSection />
         <FaqSection />
-        <FinalCtaSection user={user} destination={destination} />
+        <FinalCtaSection isAuthenticated={isAuthenticated} destination={destination} />
       </main>
-      <LandingFooter user={user} destination={destination} />
+      <LandingFooter isAuthenticated={isAuthenticated} destination={destination} />
     </div>
   );
 }

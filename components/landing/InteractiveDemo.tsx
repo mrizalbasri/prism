@@ -200,6 +200,8 @@ export default function InteractiveDemo() {
         <button
           type="button"
           className="landing-button primary demo-reveal"
+          aria-expanded={revealed}
+          aria-controls="writing-demo-result"
           onClick={() => setRevealed((prev) => !prev)}
         >
           {revealed ? "Tutup Koreksi" : "Lihat Koreksi AI"}
@@ -210,7 +212,7 @@ export default function InteractiveDemo() {
           )}
         </button>
 
-        <div aria-live="polite" aria-atomic="true">
+        <div id="writing-demo-result" aria-live="polite" aria-atomic="true">
           {revealed && (
             <div className="demo-result" key={`${sample.id}-result`}>
               <div className="demo-corrected-box">
@@ -231,9 +233,13 @@ export default function InteractiveDemo() {
                   <li key={correction.original}>
                     <div className="demo-diff-row">
                       <div className="demo-diff-pair" lang="en">
-                        <span className="demo-diff-old">{correction.original}</span>
+                        <del className="demo-diff-old">{correction.original}</del>
+                        <span className="sr-only" lang="id">
+                          {" "}
+                          diubah menjadi{" "}
+                        </span>
                         <ArrowRight size={13} aria-hidden="true" />
-                        <span className="demo-diff-new">{correction.corrected}</span>
+                        <ins className="demo-diff-new">{correction.corrected}</ins>
                       </div>
                       <span className="demo-type-chip">{TYPE_LABELS[correction.type]}</span>
                     </div>

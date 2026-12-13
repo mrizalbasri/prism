@@ -1,4 +1,4 @@
-/* PRISM Landing — shared design tokens, typography, header, campus strip & motion
+/* PRISM Landing — shared design tokens, typography, buttons, and motion.
  * Section-specific rules live alongside each component in components/landing/*.css. */
 
 .prism-landing {
@@ -7,7 +7,7 @@
   --landing-ink-deep: #0e2034;
   --landing-navy-soft: #eef4fa;
   --landing-muted: #465b73;
-  --landing-subtle: #667c94;
+  --landing-subtle: #536980;
   --landing-paper: #f4f8fb;
   --landing-surface: #ffffff;
   --landing-line: rgb(23 52 84 / 0.1);
@@ -22,6 +22,7 @@
   --landing-shadow: 0 28px 64px -40px rgb(23 52 84 / 0.34);
   --landing-shadow-soft: 0 18px 42px -30px rgb(23 52 84 / 0.24);
 
+  min-height: 100dvh;
   color: var(--landing-ink);
   background:
     radial-gradient(ellipse 52% 420px at 86% 0%, #d8f3f0 0%, transparent 70%),
@@ -63,10 +64,6 @@
   cursor: pointer;
 }
 
-.prism-landing [hidden] {
-  display: none !important;
-}
-
 .prism-landing .landing-container {
   width: min(100%, 1248px);
   margin-inline: auto;
@@ -85,7 +82,7 @@
   padding: 0.38rem 0.85rem;
   border-radius: 999px;
   background: var(--landing-soft);
-  color: var(--landing-accent);
+  color: var(--landing-accent-deep);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.11em;
@@ -201,29 +198,26 @@
   transform: none;
 }
 
-/* Shared responsive rules */
 @media (max-width: 767px) {
   .prism-landing .landing-container {
     padding-inline: 20px;
   }
 }
 
-/* Scroll-driven reveals & reduced motion */
+@keyframes landing-enter {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes landing-enter {
-      from {
-        opacity: 0;
-        translate: 0 14px;
-      }
-      to {
-        opacity: 1;
-        translate: 0 0;
-      }
-    }
-
-    .prism-landing .campus-bar,
-    .prism-landing .section-copy,
+    .prism-landing .section-copy:not(.faq-intro),
     .prism-landing .section-heading,
     .prism-landing .assessment-preview,
     .prism-landing .learning-module,

@@ -3,19 +3,19 @@ import Logo from "@/components/ui/Logo";
 import "./closing.css";
 
 type LandingFooterProps = {
-  user: { fullName: string; role: string } | null;
+  isAuthenticated: boolean;
   destination: string;
 };
 
-export default function LandingFooter({ user, destination }: LandingFooterProps) {
+export default function LandingFooter({ isAuthenticated, destination }: LandingFooterProps) {
   return (
     <footer className="landing-footer">
       <div className="landing-container">
         <div className="footer-top">
           <div className="footer-brand">
-            <Link href="#top" aria-label="PRISM, kembali ke atas">
+            <a href="#top" aria-label="PRISM, kembali ke atas">
               <Logo className="h-11 w-36" />
-            </Link>
+            </a>
             <p>
               Tes penempatan dan latihan bahasa Inggris
               <br />
@@ -27,7 +27,9 @@ export default function LandingFooter({ user, destination }: LandingFooterProps)
             <a href="#ai-learning">Modul Belajar</a>
             <a href="#demo-section">Demo</a>
             <a href="#faq">FAQ</a>
-            <Link href={user ? destination : "/login"}>{user ? "Dashboard" : "Masuk"}</Link>
+            <Link href={isAuthenticated ? destination : "/login"}>
+              {isAuthenticated ? "Dashboard" : "Masuk"}
+            </Link>
           </nav>
         </div>
         <div className="footer-bottom">

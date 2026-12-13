@@ -4,7 +4,7 @@ const SKILLS = ["Vocabulary", "Grammar", "Listening", "Reading", "Writing", "Spe
 
 export default function CampusStrip() {
   return (
-    <div className="landing-campus" aria-label="Cakupan program PRISM">
+    <section className="landing-campus" aria-label="Cakupan program PRISM">
       <div className="landing-container campus-bar">
         <p className="campus-name">President University Pekanbaru</p>
         <ul className="campus-skills" aria-label="Enam skill yang diukur">
@@ -13,6 +13,6 @@ export default function CampusStrip() {
           ))}
         </ul>
       </div>
-    </div>
+    </section>
   );
 }

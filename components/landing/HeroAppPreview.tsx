@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Check, Sparkles, Volume2 } from "lucide-react";
 import { PracticeIcon, type PracticeArt } from "@/components/student/PracticeIcon";
+import "./hero-preview.css";
+import "./hero-preview-workspace.css";
 
 type HeroSkillId = "vocabulary" | "grammar" | "listening" | "reading" | "writing" | "speaking";
 
@@ -131,7 +133,7 @@ export default function HeroAppPreview() {
         </div>
 
         <div className="hero-window-body">
-          <aside className="hero-app-sidebar" aria-label="Pilih enam skill PRISM">
+          <div className="hero-app-sidebar">
             <div className="hero-sidebar-head">
               <span className="hero-sidebar-eyebrow">ENAM SKILL</span>
               <strong>Peta Kemampuan</strong>
@@ -158,9 +160,9 @@ export default function HeroAppPreview() {
                 <small>/ 100 · B1+</small>
               </div>
             </div>
-          </aside>
+          </div>
 
-          <div className="hero-app-main" key={skill.id} aria-live="polite">
+          <div className="hero-app-main">
             <div className="hero-main-header">
               <div className="hero-main-title">
                 <span className="hero-main-icon" aria-hidden="true">
@@ -168,7 +170,7 @@ export default function HeroAppPreview() {
                 </span>
                 <div>
                   <span className="hero-main-category">{skill.category}</span>
-                  <h2>{skill.name}</h2>
+                  <p className="hero-main-heading">{skill.name}</p>
                 </div>
               </div>
               <div className="hero-main-score">
@@ -181,23 +183,25 @@ export default function HeroAppPreview() {
               <span style={{ width: `${skill.score}%` }} />
             </div>
 
-            <div className="hero-main-card">
-              <div className="hero-main-card-meta">
-                <span>{skill.promptLabel}</span>
-                <span className="hero-mode-chip">
-                  {(skill.id === "listening" || skill.id === "speaking") && (
-                    <Volume2 size={12} aria-hidden="true" />
-                  )}
-                  {skill.modeLabel}
-                </span>
+            <div aria-live="polite">
+              <div className="hero-main-card" key={skill.id}>
+                <div className="hero-main-card-meta">
+                  <span>{skill.promptLabel}</span>
+                  <span className="hero-mode-chip">
+                    {(skill.id === "listening" || skill.id === "speaking") && (
+                      <Volume2 size={12} aria-hidden="true" />
+                    )}
+                    {skill.modeLabel}
+                  </span>
+                </div>
+
+                <p className="hero-live-lead" lang="en">
+                  {skill.lead}
+                </p>
+
+                {skill.correction && <p className="hero-live-correction">{skill.correction}</p>}
+                <p className="hero-live-note">{skill.note}</p>
               </div>
-
-              <p className="hero-live-lead" lang="en">
-                {skill.lead}
-              </p>
-
-              {skill.correction && <p className="hero-live-correction">{skill.correction}</p>}
-              <p className="hero-live-note">{skill.note}</p>
             </div>
 
             <div className="hero-mini-bars" role="group" aria-label="Ringkasan skor enam skill">

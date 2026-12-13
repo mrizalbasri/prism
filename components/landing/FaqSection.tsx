@@ -4,11 +4,11 @@ import "./faq.css";
 
 export default function FaqSection() {
   return (
-    <section id="faq" className="landing-section faq-section">
+    <section id="faq" className="landing-section faq-section" aria-labelledby="faq-heading">
       <div className="landing-container faq-layout">
         <div className="section-copy faq-intro">
           <p className="landing-eyebrow">04 / SEBELUM MULAI</p>
-          <h2>
+          <h2 id="faq-heading">
             Ada yang ingin
             <span className="heading-accent">kamu ketahui?</span>
           </h2>

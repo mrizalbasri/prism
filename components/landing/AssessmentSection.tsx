@@ -22,11 +22,15 @@ const PILLARS = [
 
 export default function AssessmentSection() {
   return (
-    <section id="placement-test" className="landing-section assessment-section">
+    <section
+      id="placement-test"
+      className="landing-section assessment-section"
+      aria-labelledby="assessment-heading"
+    >
       <div className="landing-container assessment-layout">
         <div className="section-copy">
           <p className="landing-eyebrow">01 / KENALI TITIK AWALMU</p>
-          <h2>
+          <h2 id="assessment-heading">
             Satu tes.
             <span className="heading-accent">Enam sudut pandang.</span>
           </h2>

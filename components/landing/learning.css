@@ -11,7 +11,7 @@
   margin-bottom: 2.75rem;
 }
 
-.prism-landing .section-heading h2 {
+.prism-landing .learning-section .section-heading h2 {
   margin-bottom: 0;
 }
 
@@ -28,7 +28,7 @@
   border-radius: 1.35rem;
   background: var(--landing-surface);
   border: 1px solid var(--landing-line);
-  box-shadow: 0 12px 30px -26px rgb(13 61 74 / 0.24);
+  box-shadow: 0 12px 30px -26px rgb(23 52 84 / 0.24);
   transition:
     transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
     border-color 200ms ease-out,
@@ -37,12 +37,12 @@
 
 .prism-landing .learning-module.is-ai {
   background: linear-gradient(180deg, #ffffff 0%, #f3fbf9 100%);
-  border-color: rgb(12 122 110 / 0.18);
+  border-color: rgb(0 132 117 / 0.2);
 }
 
 .prism-landing .learning-module:hover {
   transform: translateY(-4px);
-  border-color: rgb(12 122 110 / 0.32);
+  border-color: rgb(0 132 117 / 0.34);
   box-shadow: var(--landing-shadow-soft);
 }
 
@@ -82,7 +82,7 @@
 
 .prism-landing .module-tag.is-ai {
   background: var(--landing-soft);
-  color: var(--landing-accent);
+  color: var(--landing-accent-deep);
 }
 
 .prism-landing .module-index {
@@ -97,7 +97,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--landing-accent);
+  color: var(--landing-accent-deep);
   margin-bottom: 0.4rem;
 }
 
@@ -148,7 +148,7 @@
   flex-shrink: 0;
   border-radius: 999px;
   background: var(--landing-soft);
-  color: var(--landing-accent);
+  color: var(--landing-accent-deep);
   font-family: var(--font-jetbrains);
   font-size: 0.72rem;
   font-weight: 700;

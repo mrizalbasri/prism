@@ -33,7 +33,7 @@
   border-radius: 0.85rem;
   background: var(--landing-surface);
   color: var(--landing-accent);
-  border: 1px solid rgb(12 122 110 / 0.14);
+  border: 1px solid rgb(0 132 117 / 0.16);
 }
 
 .prism-landing .assessment-features h3 {
@@ -127,7 +127,7 @@
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.11em;
-  color: var(--landing-accent);
+  color: var(--landing-accent-deep);
   background: var(--landing-soft);
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
@@ -269,7 +269,7 @@
 }
 
 .prism-landing .preview-feedback.is-correct {
-  border-color: rgb(12 122 110 / 0.25);
+  border-color: rgb(0 132 117 / 0.25);
   background: #edf9f6;
 }
 
@@ -350,18 +350,18 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @starting-style {
-    .prism-landing .placement-preview,
-    .prism-landing .preview-feedback {
-      opacity: 0;
-      translate: 0 8px;
-    }
-  }
-
-  .prism-landing .placement-preview,
+  .prism-landing .preview-question-body,
   .prism-landing .preview-feedback {
     opacity: 1;
     translate: 0 0;
     transition: opacity 200ms ease-out, translate 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @starting-style {
+    .prism-landing .preview-question-body,
+    .prism-landing .preview-feedback {
+      opacity: 0;
+      translate: 0 8px;
+    }
   }
 }

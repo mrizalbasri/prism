@@ -6,11 +6,15 @@ const FOCUS_AREAS = ["Tense", "Article", "Preposition", "Struktur Kalimat"] as c
 
 export default function DemoSection() {
   return (
-    <section id="demo-section" className="landing-section demo-section">
+    <section
+      id="demo-section"
+      className="landing-section demo-section"
+      aria-labelledby="demo-heading"
+    >
       <div className="landing-container demo-layout">
         <div className="section-copy">
           <p className="landing-eyebrow">03 / LIHAT CARA KERJANYA</p>
-          <h2>
+          <h2 id="demo-heading">
             Bukan hanya koreksi.
             <span className="heading-accent">Pahami alasannya.</span>
           </h2>
@@ -18,11 +22,11 @@ export default function DemoSection() {
             Umpan balik yang berguna menjelaskan apa yang perlu diperbaiki dan mengapa. Jelajahi
             contoh koreksi writing lengkap dengan penjelasan dalam Bahasa Indonesia.
           </p>
-          <div className="demo-tags" aria-label="Aspek yang dianalisis">
+          <ul className="demo-tags" aria-label="Aspek yang dianalisis">
             {FOCUS_AREAS.map((area) => (
-              <span key={area}>{area}</span>
+              <li key={area}>{area}</li>
             ))}
-          </div>
+          </ul>
           <div className="demo-note">
             <span className="demo-note-icon" aria-hidden="true">
               <PenLine size={18} />

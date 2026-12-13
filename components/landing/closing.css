@@ -110,7 +110,7 @@
 
 .prism-landing .footer-top nav a:hover {
   background: var(--landing-paper);
-  color: var(--landing-accent);
+  color: var(--landing-accent-deep);
 }
 
 .prism-landing .footer-bottom {
@@ -141,5 +141,16 @@
   .prism-landing .footer-bottom {
     flex-direction: column;
     gap: 0.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .prism-landing .final-actions {
+    width: 100%;
+  }
+
+  .prism-landing .final-actions .landing-button {
+    white-space: normal;
+    text-align: center;
   }
 }

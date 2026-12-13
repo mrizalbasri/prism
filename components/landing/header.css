@@ -6,6 +6,10 @@
   pointer-events: none;
 }
 
+.prism-landing .header-container {
+  position: relative;
+}
+
 .prism-landing .header-shell {
   pointer-events: auto;
   border-radius: 999px;
@@ -69,7 +73,7 @@
   color: var(--landing-ink);
 }
 
-.prism-landing .desktop-navigation a[aria-current="true"] {
+.prism-landing .desktop-navigation a[aria-current="location"] {
   background: var(--landing-soft);
   color: var(--landing-ink);
   font-weight: 650;
@@ -98,17 +102,17 @@
   color: var(--landing-ink-hover);
 }
 
-.prism-landing .header-cta {
+.prism-landing .landing-button.header-cta {
   min-height: 40px;
   padding: 0.5rem 1.05rem 0.5rem 1.18rem;
   font-size: 0.84rem;
 }
 
-.prism-landing .header-cta svg {
+.prism-landing .landing-button.header-cta svg {
   transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.prism-landing .header-cta:hover svg {
+.prism-landing .landing-button.header-cta:hover svg {
   transform: translate(2px, -2px);
 }
 
@@ -160,13 +164,16 @@
   }
 
   .prism-landing .mobile-navigation {
-    pointer-events: auto;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    inset-inline: 32px;
+    pointer-events: none;
+    visibility: hidden;
     display: grid;
     grid-template-rows: 0fr;
-    margin-top: 0.55rem;
     border-radius: 1.25rem;
     border: 1px solid transparent;
-    background: rgb(255 255 255 / 0.95);
+    background: rgb(255 255 255 / 0.96);
     backdrop-filter: blur(18px);
     overflow: hidden;
     opacity: 0;
@@ -174,10 +181,13 @@
       grid-template-rows 220ms cubic-bezier(0.23, 1, 0.32, 1),
       opacity 180ms ease-out,
       border-color 180ms ease-out,
-      box-shadow 220ms ease-out;
+      box-shadow 220ms ease-out,
+      visibility 220ms;
   }
 
   .prism-landing .mobile-navigation.is-open {
+    pointer-events: auto;
+    visibility: visible;
     grid-template-rows: 1fr;
     border-color: var(--landing-line);
     box-shadow: var(--landing-shadow);
@@ -194,7 +204,7 @@
     padding: 0.75rem 0.9rem 1rem;
   }
 
-  .prism-landing .mobile-navigation a {
+  .prism-landing .mobile-navigation-panel > a {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -208,10 +218,10 @@
     transition: background-color 150ms ease-out, color 150ms ease-out;
   }
 
-  .prism-landing .mobile-navigation a:hover,
-  .prism-landing .mobile-navigation a[aria-current="true"] {
+  .prism-landing .mobile-navigation-panel > a:hover,
+  .prism-landing .mobile-navigation-panel > a[aria-current="location"] {
     background: var(--landing-soft);
-    color: var(--landing-accent);
+    color: var(--landing-accent-deep);
   }
 
   .prism-landing .mobile-auth {
@@ -224,12 +234,15 @@
 
   .prism-landing .mobile-auth > a {
     flex: 1;
-    justify-content: center;
   }
 }
 
 @media (max-width: 767px) {
   .prism-landing .landing-header {
     padding-block: 0.6rem 0.2rem;
+  }
+
+  .prism-landing .mobile-navigation {
+    inset-inline: 20px;
   }
 }

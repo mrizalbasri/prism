@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowRight, Check, RotateCcw, X } from "lucide-react";
 
 type SampleQuestion = {
@@ -52,22 +52,36 @@ const QUESTIONS: readonly SampleQuestion[] = [
 export default function PlacementTestPreview() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string | null>>({});
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const firstOptionRef = useRef<HTMLButtonElement>(null);
 
   const question = QUESTIONS[activeIndex];
   const selected = answers[question.id] ?? null;
   const isCorrect = selected === question.answer;
 
+  const focusLater = (target: () => HTMLElement | null) => {
+    window.requestAnimationFrame(() => target()?.focus());
+  };
+
   const handleSelect = (option: string) => {
     setAnswers((prev) => ({ ...prev, [question.id]: option }));
+    focusLater(() => feedbackRef.current);
   };
 
   const handleReset = () => {
     setAnswers((prev) => ({ ...prev, [question.id]: null }));
+    focusLater(() => firstOptionRef.current);
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % QUESTIONS.length);
+    const nextIdx = (activeIndex + 1) % QUESTIONS.length;
+    setActiveIndex(nextIdx);
+    const nextQuestion = QUESTIONS[nextIdx];
+    const nextAnswered = answers[nextQuestion.id] !== undefined && answers[nextQuestion.id] !== null;
+    focusLater(() => (nextAnswered ? feedbackRef.current : firstOptionRef.current));
   };
+
+  const counterText = `${String(activeIndex + 1).padStart(2, "0")} / ${String(QUESTIONS.length).padStart(2, "0")}`;
 
   return (
     <div className="placement-stage">
@@ -91,22 +105,22 @@ export default function PlacementTestPreview() {
         </div>
       </div>
 
-      <div className="placement-preview" key={question.id}>
+      <div className="placement-preview">
         <div className="preview-heading">
           <span className="preview-chip">{question.tag}</span>
-          <span className="preview-counter">
-            0{activeIndex + 1} / 0{QUESTIONS.length}
-          </span>
+          <span className="preview-counter">{counterText}</span>
         </div>
 
-        {question.excerpt && (
-          <blockquote className="preview-excerpt" lang="en">
-            “{question.excerpt}”
-          </blockquote>
-        )}
+        <div className="preview-question-body" key={question.id}>
+          {question.excerpt && (
+            <blockquote className="preview-excerpt" lang="en">
+              “{question.excerpt}”
+            </blockquote>
+          )}
 
-        <h3 lang="en">{question.prompt}</h3>
-        <p className="preview-instruction">Pilih satu jawaban untuk melihat pembahasannya.</p>
+          <h3 lang="en">{question.prompt}</h3>
+          <p className="preview-instruction">Pilih satu jawaban untuk melihat pembahasannya.</p>
+        </div>
 
         <div className="preview-options" role="group" aria-label="Pilihan jawaban">
           {question.options.map((option, index) => {
@@ -124,6 +138,7 @@ export default function PlacementTestPreview() {
             return (
               <button
                 key={option}
+                ref={index === 0 ? firstOptionRef : undefined}
                 type="button"
                 aria-pressed={isPicked}
                 disabled={selected !== null}
@@ -151,7 +166,11 @@ export default function PlacementTestPreview() {
 
         <div aria-live="polite" aria-atomic="true">
           {selected !== null && (
-            <div className={`preview-feedback ${isCorrect ? "is-correct" : "is-wrong"}`}>
+            <div
+              ref={feedbackRef}
+              tabIndex={-1}
+              className={`preview-feedback ${isCorrect ? "is-correct" : "is-wrong"}`}
+            >
               <strong>
                 {isCorrect
                   ? `Tepat! Jawabannya "${question.answer}".`

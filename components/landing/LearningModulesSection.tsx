@@ -79,12 +79,16 @@ const JOURNEY_STEPS = [
 
 export default function LearningModulesSection() {
   return (
-    <section id="ai-learning" className="landing-section learning-section">
+    <section
+      id="ai-learning"
+      className="landing-section learning-section"
+      aria-labelledby="learning-heading"
+    >
       <div className="landing-container">
         <div className="section-heading">
           <div>
             <p className="landing-eyebrow">02 / LANJUTKAN DENGAN LATIHAN</p>
-            <h2>
+            <h2 id="learning-heading">
               Hasil tes adalah awal.
               <span className="heading-accent">Belajar jadi langkah berikutnya.</span>
             </h2>

@@ -6,13 +6,15 @@
 }
 
 .prism-landing .demo-tags {
+  list-style: none;
+  padding: 0;
+  margin: 1.65rem 0 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-top: 1.65rem;
 }
 
-.prism-landing .demo-tags span {
+.prism-landing .demo-tags li {
   padding: 0.38rem 0.8rem;
   border-radius: 999px;
   background: var(--landing-paper);
@@ -43,7 +45,7 @@
   border-radius: 0.8rem;
   background: var(--landing-surface);
   color: var(--landing-accent);
-  border: 1px solid rgb(12 122 110 / 0.14);
+  border: 1px solid rgb(0 132 117 / 0.16);
 }
 
 .prism-landing .demo-note p {
@@ -99,7 +101,7 @@
   gap: 0.35rem;
   font-size: 0.7rem;
   font-weight: 700;
-  color: var(--landing-accent);
+  color: var(--landing-accent-deep);
   background: var(--landing-soft);
   padding: 0.3rem 0.65rem;
   border-radius: 999px;
@@ -197,7 +199,7 @@
   text-underline-offset: 3px;
 }
 
-.prism-landing .demo-reveal {
+.prism-landing .landing-button.demo-reveal {
   width: 100%;
 }
 
@@ -211,7 +213,7 @@
   padding: 1.15rem 1.25rem;
   border-radius: 1rem;
   background: #ecf9f6;
-  border: 1px solid rgb(12 122 110 / 0.22);
+  border: 1px solid rgb(0 132 117 / 0.24);
 }
 
 .prism-landing .demo-corrected-head {
@@ -228,7 +230,7 @@
   gap: 0.45rem;
   font-size: 0.84rem;
   font-weight: 700;
-  color: var(--landing-accent);
+  color: var(--landing-accent-deep);
 }
 
 .prism-landing .demo-score-badge {
@@ -296,6 +298,7 @@
   border-radius: 0.45rem;
   background: var(--landing-soft);
   color: var(--landing-accent-deep);
+  text-decoration: none;
 }
 
 .prism-landing .demo-type-chip {
@@ -355,27 +358,31 @@
   .prism-landing .demo-sample-rail {
     width: 100%;
     justify-content: space-between;
+    gap: 0.2rem;
   }
 
   .prism-landing .demo-sample-rail button {
     flex: 1;
+    padding: 0.3rem 0.45rem;
+    font-size: 0.72rem;
+    white-space: nowrap;
     text-align: center;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .prism-landing .demo-draft-card,
+  .prism-landing .demo-result {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 200ms ease-out, translate 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
   @starting-style {
     .prism-landing .demo-draft-card,
     .prism-landing .demo-result {
       opacity: 0;
       translate: 0 8px;
     }
-  }
-
-  .prism-landing .demo-draft-card,
-  .prism-landing .demo-result {
-    opacity: 1;
-    translate: 0 0;
-    transition: opacity 200ms ease-out, translate 220ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 }

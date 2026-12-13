@@ -70,8 +70,8 @@
 
 .prism-landing .landing-faq-item.is-open {
   background: var(--landing-surface);
-  border-color: rgb(12 122 110 / 0.25);
-  box-shadow: 0 14px 34px -26px rgb(13 61 74 / 0.28);
+  border-color: rgb(0 132 117 / 0.26);
+  box-shadow: 0 14px 34px -26px rgb(23 52 84 / 0.28);
 }
 
 .prism-landing .landing-faq-item h3 button {
@@ -81,6 +81,7 @@
   gap: 1.25rem;
   width: 100%;
   padding: 1.25rem 1.4rem;
+  border-radius: 1.15rem;
   text-align: left;
   font-family: var(--font-hanken);
   font-size: 1.02rem;
@@ -120,14 +121,17 @@
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
+  visibility: hidden;
   transition:
     grid-template-rows 240ms cubic-bezier(0.23, 1, 0.32, 1),
-    opacity 180ms ease-out;
+    opacity 180ms ease-out,
+    visibility 240ms;
 }
 
 .prism-landing .landing-faq-item.is-open .faq-answer-wrap {
   grid-template-rows: 1fr;
   opacity: 1;
+  visibility: visible;
 }
 
 .prism-landing .faq-answer-inner {

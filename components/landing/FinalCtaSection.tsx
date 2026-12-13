@@ -3,11 +3,11 @@ import { ArrowUpRight } from "lucide-react";
 import "./closing.css";
 
 type FinalCtaSectionProps = {
-  user: { fullName: string; role: string } | null;
+  isAuthenticated: boolean;
   destination: string;
 };
 
-export default function FinalCtaSection({ user, destination }: FinalCtaSectionProps) {
+export default function FinalCtaSection({ isAuthenticated, destination }: FinalCtaSectionProps) {
   return (
     <section className="landing-final-section" aria-labelledby="final-cta-title">
       <div className="landing-container">
@@ -25,10 +25,10 @@ export default function FinalCtaSection({ user, destination }: FinalCtaSectionPr
           </div>
           <div className="final-actions">
             <Link href={destination} className="landing-button light">
-              {user ? "Buka Dashboard" : "Mulai Tes"}
+              {isAuthenticated ? "Buka Dashboard" : "Mulai Tes"}
               <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
-            {user ? (
+            {isAuthenticated ? (
               <a href="#ai-learning" className="landing-button ghost-light">
                 Lihat Modul
               </a>
