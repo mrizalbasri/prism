@@ -1,3 +1,4 @@
+import { PracticeIcon } from "../PracticeIcon";
 import type { SpeakingScenario } from "./types";
 
 type SpeakingScenarioListProps = {
@@ -32,18 +33,20 @@ export default function SpeakingScenarioList({
         </p>
       </div>
 
-      <div className="flex border-b border-gray-200 dark:border-gray-800 gap-6 overflow-x-auto whitespace-nowrap scrollbar-none">
+      <div className="flex border-b border-gray-200 dark:border-gray-800 gap-4 sm:gap-6">
         {[
           { key: "conversation" as const, label: "Simulasi Percakapan" },
           { key: "read-along" as const, label: "Membaca Teks Berjalan" },
         ].map((tab) => (
           <button
             key={tab.key}
+            type="button"
+            aria-pressed={subTab === tab.key}
             onClick={() => onSubTabChange(tab.key)}
-            className={`pb-3 font-hanken text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer border-b-2 transition-all flex-shrink-0 ${
+            className={`pb-3 font-hanken text-xs sm:text-sm font-bold cursor-pointer border-b-2 transition-colors ${
               subTab === tab.key
                 ? "border-red-600 text-red-600 dark:text-red-400"
-                : "border-transparent text-gray-450 hover:text-gray-700 dark:hover:text-gray-300"
+                : "border-transparent text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
             }`}
           >
             {tab.label}
@@ -53,9 +56,7 @@ export default function SpeakingScenarioList({
 
       {visibleScenarios.length === 0 ? (
         <div className="bg-white dark:bg-gray-850 rounded-3xl border-2 border-dashed border-gray-150 dark:border-gray-700 p-12 text-center space-y-4">
-          <span className="material-symbols-outlined text-6xl text-gray-300 dark:text-gray-600">
-            mic
-          </span>
+          <PracticeIcon name="kingfisher-review" size={60} className="mx-auto" />
           <h2 className="font-hanken text-lg font-bold text-gray-850 dark:text-white">
             {subTab === "read-along" ? "Belum Ada Teks Berjalan" : "Belum Ada Skenario"}
           </h2>
@@ -70,7 +71,7 @@ export default function SpeakingScenarioList({
           {visibleScenarios.map((scenario) => (
             <div
               key={scenario.id}
-              className="bg-white dark:bg-gray-850 rounded-2xl border border-gray-150 dark:border-gray-700 p-6 hover:shadow-xl hover:border-red-500/40 transition-all flex flex-col justify-between group"
+              className="bg-white dark:bg-gray-850 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 hover:shadow-md hover:border-red-500/40 transition-colors flex flex-col justify-between group"
             >
               <div className="space-y-4">
                 <div className="flex items-start justify-between">
@@ -85,7 +86,7 @@ export default function SpeakingScenarioList({
                   >
                     {scenario.level}
                   </span>
-                  <span className="material-symbols-outlined text-red-600">mic</span>
+                  <PracticeIcon name={scenario.isReadAlong ? "reading" : "dialogue"} size={40} />
                 </div>
 
                 <h3 className="font-hanken text-lg font-bold text-gray-900 dark:text-white group-hover:text-red-600 transition-colors">
@@ -96,7 +97,7 @@ export default function SpeakingScenarioList({
                 </p>
               </div>
 
-              <div className="flex items-center justify-between pt-6 border-t border-gray-100 dark:border-gray-800 mt-6">
+              <div className="flex flex-wrap gap-3 items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800 mt-5">
                 <span className="font-inter text-xs text-gray-400 dark:text-gray-500 flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-sm">timer</span>
                   Maks. {scenario.duration} detik

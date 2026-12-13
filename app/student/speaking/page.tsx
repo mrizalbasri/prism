@@ -1,5 +1,6 @@
 "use client";
 
+import { PracticeIcon } from '@/components/student/PracticeIcon';
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -122,8 +123,9 @@ export default function SpeakingPage() {
             <Link href="/student" className="flex items-center">
               <Logo className="h-8 w-24" />
             </Link>
-            <span className="bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider border border-red-200/50 dark:border-red-800/20">
-              Speaking Practice
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+              <PracticeIcon name="speaking" size={32} />
+              <span className="sr-only sm:not-sr-only">Speaking Practice</span>
             </span>
           </div>
 

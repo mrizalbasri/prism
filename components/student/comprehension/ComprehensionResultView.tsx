@@ -1,5 +1,7 @@
 "use client";
 
+import { PracticeIcon } from "../PracticeIcon";
+import { sessionReward } from "../sessionReward";
 import type { ComprehensionReviewItem } from "@/lib/comprehension-practice";
 
 interface ComprehensionResultViewProps {
@@ -46,7 +48,7 @@ export function ComprehensionResultView({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-              <span className="material-symbols-outlined text-base">emoji_events</span>
+              <PracticeIcon name={sessionReward(correctCount, totalQuestions).icon} size={36} />
               Hasil Latihan
             </span>
             <h2 className="font-hanken text-2xl font-bold text-gray-900 dark:text-white">
@@ -94,7 +96,7 @@ export function ComprehensionResultView({
 
       <div className="space-y-4">
         <h3 className="font-hanken text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
-          <span className="material-symbols-outlined text-blue-600">fact_check</span>
+          <PracticeIcon name="assessment" size={28} />
           Pembahasan Per Nomor
         </h3>
 
@@ -165,7 +167,7 @@ export function ComprehensionResultView({
 
               <div className="rounded-2xl bg-blue-50/60 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 p-4 space-y-2">
                 <div className="text-xs font-bold text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-base">lightbulb</span>
+                  <PracticeIcon name="hint" size={20} />
                   Pembahasan
                 </div>
                 <p className="font-inter text-sm text-gray-700 dark:text-gray-200 leading-relaxed">

@@ -1,5 +1,6 @@
 'use client';
 
+import { PracticeIcon } from '@/components/student/PracticeIcon';
 import React from 'react';
 import { type GrammarExercise, type ExerciseType } from '@/lib/grammar-exercises';
 
@@ -118,9 +119,7 @@ export function GrammarExerciseCard({ exercise, index, total, onAnswer, result, 
           }`}
         >
           <div className="flex items-center gap-2 mb-2">
-            <span className={`material-symbols-outlined text-lg ${result.isCorrect ? 'text-green-600' : 'text-amber-600'}`}>
-              {result.isCorrect ? 'check_circle' : 'lightbulb'}
-            </span>
+            <PracticeIcon name={result.isCorrect ? "kingfisher-cheer" : "kingfisher-review"} size={44} />
             <span className={`font-hanken font-bold text-sm ${result.isCorrect ? 'text-green-700 dark:text-green-400' : 'text-amber-700 dark:text-amber-400'}`}>
               {result.isCorrect ? 'Jawaban Benar!' : `Jawaban Salah — Yang benar: ${result.correctAnswer}`}
             </span>

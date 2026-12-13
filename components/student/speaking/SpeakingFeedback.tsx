@@ -1,3 +1,4 @@
+import { PracticeIcon } from "../PracticeIcon";
 import type { FeedbackObject } from "./types";
 
 type SpeakingFeedbackProps = {
@@ -83,7 +84,7 @@ export default function SpeakingFeedback({ feedback }: SpeakingFeedbackProps) {
       {feedback.suggestions && feedback.suggestions.length > 0 && (
         <div className="bg-amber-50/50 dark:bg-amber-500/5 border border-amber-200/50 rounded-2xl p-6 space-y-3 text-left">
           <h4 className="font-hanken text-sm font-bold text-amber-700 dark:text-amber-400 flex items-center gap-2">
-            <span className="material-symbols-outlined">lightbulb</span>
+            <PracticeIcon name="hint" size={24} />
             Rekomendasi Perbaikan
           </h4>
           <ul className="space-y-2">

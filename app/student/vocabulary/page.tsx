@@ -1,5 +1,6 @@
 "use client";
 
+import { PracticeIcon } from '@/components/student/PracticeIcon';
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -7,8 +8,8 @@ import Logo from "@/components/ui/Logo";
 import VocabularyFlashcard from "@/components/student/vocabulary/VocabularyFlashcard";
 import VocabularySessionResults from "@/components/student/vocabulary/VocabularySessionResults";
 import VocabularySessionStart from "@/components/student/vocabulary/VocabularySessionStart";
+import { initialStats, recordReview } from "@/components/student/vocabulary/sessionStats";
 import type {
-  SessionStats,
   VocabularyCard,
   VocabularyCardApi,
 } from "@/components/student/vocabulary/types";
@@ -23,11 +24,7 @@ export default function VocabularyPage() {
   const reviewLockRef = useRef(false);
   const [sessionStarted, setSessionStarted] = useState(false);
   const [category, setCategory] = useState<string>("ALL");
-  const [sessionStats, setSessionStats] = useState<SessionStats>({
-    cardsReviewed: 0,
-    correctAnswers: 0,
-    streak: 0
-  });
+  const [sessionStats, setSessionStats] = useState(initialStats);
   const [showResults, setShowResults] = useState(false);
 
   useEffect(() => {
@@ -96,12 +93,7 @@ export default function VocabularyPage() {
 
       if (!res.ok) return;
 
-      const isCorrect = quality >= 3;
-      setSessionStats(prev => ({
-        cardsReviewed: prev.cardsReviewed + 1,
-        correctAnswers: prev.correctAnswers + (isCorrect ? 1 : 0),
-        streak: isCorrect ? prev.streak + 1 : 0
-      }));
+      setSessionStats(prev => recordReview(prev, quality >= 3));
 
       if (currentCardIndex + 1 >= cards.length) {
         setShowResults(true);
@@ -122,11 +114,7 @@ export default function VocabularyPage() {
     setIsFlipped(false);
     setShowResults(false);
     setSessionStarted(false);
-    setSessionStats({
-      cardsReviewed: 0,
-      correctAnswers: 0,
-      streak: 0
-    });
+    setSessionStats(initialStats);
   }
 
   if (isLoading) {
@@ -185,9 +173,7 @@ export default function VocabularyPage() {
 
         <main className="flex-1 max-w-2xl w-full mx-auto px-6 py-12 flex flex-col justify-center">
           <div className="bg-white dark:bg-gray-850 rounded-3xl border border-gray-150 dark:border-gray-700 p-12 text-center space-y-4 shadow-sm">
-            <span className="material-symbols-outlined text-6xl text-gray-300 dark:text-gray-600" style={{ fontVariationSettings: "'FILL' 1" }}>
-              style
-            </span>
+            <PracticeIcon name="kingfisher-review" size={64} className="mx-auto" />
             <h2 className="font-hanken text-xl font-bold text-gray-800 dark:text-white">Belum Ada Kartu Vocabulary</h2>
             <p className="font-inter text-sm text-gray-500 dark:text-gray-400 max-w-xs mx-auto">
               Kartu kosakata belum tersedia di database. Mintalah admin kampus untuk memuat bank soal/kata terlebih dahulu.
@@ -207,14 +193,15 @@ export default function VocabularyPage() {
             <Link href="/student" className="flex items-center">
               <Logo className="h-8 w-24" />
             </Link>
-            <span className="bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider border border-blue-200/50 dark:border-blue-800/20">
-              Vocabulary Flashcards
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+              <PracticeIcon name="vocabulary" size={32} />
+              <span className="sr-only sm:not-sr-only">Vocabulary Flashcards</span>
             </span>
           </div>
           
           <div className="flex items-center gap-4">
             <div className="hidden sm:flex items-center gap-2 bg-orange-50 dark:bg-orange-500/10 px-4 py-2 rounded-xl border border-orange-100 dark:border-orange-900/30">
-              <span className="material-symbols-outlined text-orange-600">local_fire_department</span>
+              <PracticeIcon name="streak" size={24} /><span className="sr-only">Beruntun</span>
               <span className="font-mono font-bold text-gray-900 dark:text-white text-sm">{sessionStats.streak}</span>
             </div>
             <Link href="/student" aria-label="Kembali ke dashboard" className="text-gray-400 hover:text-gray-600 dark:hover:text-white transition-colors">

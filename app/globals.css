@@ -3,6 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  --color-gray-850: #242b35;
   --color-secondary-fixed-dim: #3cddc7;
   --color-on-secondary-fixed-variant: #005047;
   --color-status-intermediate: #D69E2E;
@@ -164,7 +165,6 @@
 .dark {
   --color-gray-950: #1e2227;
   --color-gray-900: #21252b;
-  --color-gray-850: #242b35;
   --color-gray-800: #282c34;
   --color-gray-700: #2d3139;
   --color-gray-650: #353b45;
