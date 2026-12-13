@@ -1,5 +1,6 @@
 "use client";
 
+import { PracticeIcon } from "../PracticeIcon";
 import SpeakingFeedback from "./SpeakingFeedback";
 import type { Session } from "./types";
 
@@ -18,12 +19,7 @@ export default function SpeakingResultView({
     <div className="max-w-3xl mx-auto space-y-6 animate-fadeIn">
       <div className="bg-white dark:bg-gray-850 rounded-3xl border border-gray-150 dark:border-gray-700 p-8 md:p-12 shadow-xl space-y-8 text-center">
         <div className="space-y-4">
-          <span
-            className="material-symbols-outlined text-6xl text-red-600 animate-pulse"
-            style={{ fontVariationSettings: "'FILL' 1" }}
-          >
-            grade
-          </span>
+          <PracticeIcon name="assessment" size={60} className="mx-auto" />
           <h2 className="font-hanken text-3xl font-extrabold text-gray-950 dark:text-white">
             Hasil Penilaian Speaking
           </h2>

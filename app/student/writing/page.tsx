@@ -1,5 +1,6 @@
 "use client";
 
+import { PracticeIcon } from '@/components/student/PracticeIcon';
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -217,8 +218,9 @@ export default function WritingPage() {
             <Link href="/student" className="flex items-center">
               <Logo className="h-8 w-24" />
             </Link>
-            <span className="bg-orange-50 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider border border-orange-200/50 dark:border-orange-800/20">
-              Writing Practice
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+              <PracticeIcon name="writing" size={32} />
+              <span className="sr-only sm:not-sr-only">Writing Practice</span>
             </span>
           </div>
           
@@ -395,9 +397,7 @@ export default function WritingPage() {
             <div className="max-w-3xl mx-auto space-y-6 animate-fadeIn">
               <div className="bg-white dark:bg-gray-850 rounded-3xl border border-gray-150 dark:border-gray-700 p-8 md:p-12 shadow-xl space-y-8 text-center">
                 <div className="space-y-4">
-                  <span className="material-symbols-outlined text-6xl text-orange-600 animate-pulse" style={{ fontVariationSettings: "'FILL' 1" }}>
-                    grade
-                  </span>
+                  <PracticeIcon name="assessment" size={60} className="mx-auto" />
                   <h2 className="font-hanken text-3xl font-extrabold text-gray-950 dark:text-white">Hasil Penilaian Writing</h2>
                   <div className="inline-flex items-center gap-3 bg-orange-50 dark:bg-orange-500/10 px-6 py-3 rounded-full border border-orange-200/50 dark:border-orange-900/30">
                     <span className="font-hanken text-5xl font-black text-orange-600 dark:text-orange-400">{result.score}</span>

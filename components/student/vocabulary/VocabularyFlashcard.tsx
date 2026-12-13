@@ -1,3 +1,4 @@
+import { PracticeIcon } from "../PracticeIcon";
 import type { VocabularyCard } from "./types";
 
 type VocabularyFlashcardProps = {
@@ -9,11 +10,11 @@ type VocabularyFlashcardProps = {
 };
 
 const reviewOptions = [
-  { quality: 1 as const, label: "Lupa", color: "bg-red-500 hover:bg-red-600 shadow-red-200/50 hover:shadow-red-500/20", icon: "sentiment_very_dissatisfied" },
-  { quality: 2 as const, label: "Sulit", color: "bg-orange-500 hover:bg-orange-600 shadow-orange-200/50 hover:shadow-orange-500/20", icon: "sentiment_dissatisfied" },
-  { quality: 3 as const, label: "Cukup", color: "bg-yellow-500 hover:bg-yellow-600 shadow-yellow-200/50 hover:shadow-yellow-500/20", icon: "sentiment_neutral" },
-  { quality: 4 as const, label: "Baik", color: "bg-green-500 hover:bg-green-600 shadow-green-200/50 hover:shadow-green-500/20", icon: "sentiment_satisfied" },
-  { quality: 5 as const, label: "Mudah", color: "bg-blue-500 hover:bg-blue-600 shadow-blue-200/50 hover:shadow-blue-500/20", icon: "sentiment_very_satisfied" },
+  { quality: 1 as const, label: "Lupa", color: "text-red-700 dark:text-red-400" },
+  { quality: 2 as const, label: "Sulit", color: "text-orange-700 dark:text-orange-400" },
+  { quality: 3 as const, label: "Cukup", color: "text-yellow-700 dark:text-yellow-400" },
+  { quality: 4 as const, label: "Baik", color: "text-green-700 dark:text-green-400" },
+  { quality: 5 as const, label: "Mudah", color: "text-blue-700 dark:text-blue-400" },
 ];
 
 export default function VocabularyFlashcard({ card, isFlipped, onFlip, onReview, isSubmitting = false }: VocabularyFlashcardProps) {
@@ -23,7 +24,7 @@ export default function VocabularyFlashcard({ card, isFlipped, onFlip, onReview,
       <button type="button" aria-label={isFlipped ? `Sembunyikan definisi ${card.word}` : `Lihat definisi ${card.word}`} className="relative w-full h-[360px] cursor-pointer perspective-1000" onClick={onFlip} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onFlip(); } }}>
         <div className={`relative w-full h-full transition-transform duration-500 transform-style-3d ${isFlipped ? "rotate-y-180" : ""}`}>
           <div className="absolute inset-0 backface-hidden bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-8 md:p-12 flex flex-col items-center justify-center text-center shadow-xl border border-blue-500/30">
-            <div className="w-16 h-16 rounded-2xl bg-white/10 text-white flex items-center justify-center mb-6"><span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>style</span></div>
+            <PracticeIcon name="vocabulary" size={60} className="mb-6" />
             <h2 className="font-hanken text-4xl md:text-5xl font-black text-white tracking-tight mb-4 select-none">{card.word}</h2>
             <span className="bg-white/20 backdrop-blur-sm text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border border-white/20">{card.level}</span>
             <p className="absolute bottom-6 text-white/50 text-xs font-inter uppercase tracking-widest select-none">Klik kartu untuk membalik</p>
@@ -34,7 +35,33 @@ export default function VocabularyFlashcard({ card, isFlipped, onFlip, onReview,
           </div>
         </div>
       </button>
-      {isFlipped && <div className="space-y-4 animate-fadeIn"><p className="text-center font-hanken text-sm font-bold text-gray-700 dark:text-gray-300">Seberapa baik Anda mengingat kata ini?</p><div className="grid grid-cols-5 gap-1.5 sm:gap-4">{reviewOptions.map((option) => <button key={option.quality} onClick={() => onReview(option.quality)} disabled={isSubmitting} className={`${option.color} disabled:opacity-60 disabled:cursor-not-allowed text-white rounded-xl p-2 sm:p-4 transition-all shadow-md hover:shadow-lg flex flex-col items-center gap-1 group cursor-pointer hover:-translate-y-0.5`}><span className="material-symbols-outlined text-xl sm:text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>{option.icon}</span><span className="font-hanken text-[9px] sm:text-xs font-bold">{option.label}</span></button>)}</div></div>}
+      {isFlipped && (
+        <div className="space-y-4 animate-fadeIn">
+          <p className="text-center font-hanken text-sm font-bold text-gray-700 dark:text-gray-300">Seberapa baik Anda mengingat kata ini?</p>
+          <div className="grid grid-cols-5 gap-1.5 sm:gap-4">
+            {reviewOptions.map((option) => (
+              <button
+                type="button"
+                key={option.quality}
+                onClick={() => onReview(option.quality)}
+                disabled={isSubmitting}
+                className="flex flex-col items-center gap-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 py-3 text-gray-800 dark:text-gray-100 hover:border-teal-500 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer motion-safe:transition-transform motion-safe:enabled:hover:-translate-y-0.5"
+              >
+                <span aria-hidden="true" className={"flex items-end gap-0.5 " + option.color}>
+                  {reviewOptions.map(({ quality }) => (
+                    <span
+                      key={quality}
+                      className={quality <= option.quality ? "w-1 rounded-sm bg-current" : "w-1 rounded-sm bg-gray-200 dark:bg-gray-600"}
+                      style={{ height: 4 + quality * 3 }}
+                    />
+                  ))}
+                </span>
+                <span className="font-hanken text-[11px] sm:text-xs font-bold">{option.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

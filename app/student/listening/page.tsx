@@ -1,5 +1,6 @@
 "use client";
 
+import { PracticeIcon } from '@/components/student/PracticeIcon';
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -26,6 +27,7 @@ export default function ListeningPracticePage() {
   const [tracks, setTracks] = useState<ListeningTrackSummary[]>([]);
   const [sessions, setSessions] = useState<ComprehensionHistoryItem[]>([]);
   const [levelFilter, setLevelFilter] = useState<PracticeLevel | "">("");
+  const [onlyNew, setOnlyNew] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState<ListeningCategoryValue | "">("");
 
   const [selectedTrack, setSelectedTrack] = useState<ListeningTrackDetail | null>(null);
@@ -210,7 +212,7 @@ export default function ListeningPracticePage() {
               Kembali ke Dashboard
             </Link>
             <div className="flex items-center gap-2 text-teal-600 dark:text-teal-400">
-              <span className="material-symbols-outlined">headphones</span>
+              <PracticeIcon name="listening" size={32} />
               <span className="font-hanken font-bold text-xs uppercase tracking-widest">
                 Listening Practice
               </span>
@@ -289,6 +291,8 @@ export default function ListeningPracticePage() {
         ) : activeTab === "browse" ? (
           <ListeningTrackList
             tracks={tracks}
+            onlyNew={onlyNew}
+            onOnlyNewChange={setOnlyNew}
             levelFilter={levelFilter}
             categoryFilter={categoryFilter}
             onLevelChange={setLevelFilter}

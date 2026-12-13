@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { PracticeIcon } from "../PracticeIcon";
 import WritingFeedback from "./WritingFeedback";
 import type { FeedbackObject, RevisionResult, Submission, WritingPrompt } from "./types";
 
@@ -89,12 +90,13 @@ export default function WritingRevisionView({
         {/* Score Comparison Banner */}
         <div className="bg-white dark:bg-gray-850 rounded-3xl border border-gray-150 dark:border-gray-700 p-8 shadow-xl text-center space-y-6">
           <div className="space-y-2">
-            <span className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500">
-              Hasil Komparasi Skor Esai
+            <PracticeIcon name={isImproved ? "kingfisher-cheer" : "kingfisher-review"} size={56} className="mx-auto" />
+            <span className="block text-[11px] font-extrabold uppercase tracking-widest text-slate-600 dark:text-slate-300">
+              Perbandingan Skor Esai
             </span>
             <h2 className="font-hanken text-2xl sm:text-3xl font-extrabold text-gray-950 dark:text-white">
               {isImproved
-                ? "Luar Biasa! Skor Anda Meningkat 🚀"
+                ? "Skor Anda meningkat!"
                 : isSame
                 ? "Skor Anda Tetap Stabil"
                 : "Evaluasi Hasil Revisi Anda"}
@@ -377,9 +379,10 @@ export default function WritingRevisionView({
                   placeholder="Sunting dan poles kalimat Anda di sini berdasarkan feedback AI..."
                 />
 
-                <div className="flex items-center justify-between pt-2">
-                  <p className="text-[11px] text-slate-400 dark:text-slate-500">
-                    💡 Perbaiki tata bahasa, tingkatkan diksi formal, dan perjelas ide pokok.
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <p className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+                    <PracticeIcon name="hint" size={22} />
+                    Periksa tata bahasa, pilih kata yang formal, dan perjelas ide pokok.
                   </p>
                   <button
                     onClick={() => void handleRevisionSubmit()}

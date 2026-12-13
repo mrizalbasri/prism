@@ -13,6 +13,7 @@ export type SessionStats = {
   cardsReviewed: number;
   correctAnswers: number;
   streak: number;
+  bestStreak: number;
 };
 
 export type VocabularyCardApi = {

@@ -1,3 +1,4 @@
+import { PracticeIcon } from '@/components/student/PracticeIcon';
 import React from 'react';
 import Link from 'next/link';
 
@@ -10,64 +11,52 @@ export function StudyModules({ levelNameFormatted }: StudyModulesProps) {
     {
       title: "Vocabulary Learning",
       description: "Pelajari kosakata akademik baru dengan sistem flashcard dan spaced repetition.",
-      icon: "style",
-      color: "text-blue-600 dark:text-blue-400",
-      bg: "bg-blue-50 dark:bg-blue-500/10",
+      icon: "vocabulary",
       border: "hover:border-blue-500/40",
       href: "/student/vocabulary"
     },
     {
       title: "Writing Practice",
       description: "Latih kemampuan menulis esai akademik dengan umpan balik dan penilaian dari AI.",
-      icon: "edit_document",
-      color: "text-orange-600 dark:text-orange-400",
-      bg: "bg-orange-50 dark:bg-orange-500/10",
+      icon: "writing",
       border: "hover:border-orange-500/40",
       href: "/student/writing"
     },
     {
       title: "Speaking Practice",
       description: "Praktikkan kelancaran berbicara lisan dengan simulasi skenario real-world dan penilaian AI.",
-      icon: "record_voice_over",
-      color: "text-red-600 dark:text-red-400",
-      bg: "bg-red-50 dark:bg-red-500/10",
+      icon: "speaking",
       border: "hover:border-red-500/40",
       href: "/student/speaking"
     },
     {
       title: "Grammar Practice",
       description: "Kuasai tata bahasa Inggris dengan soal pilihan ganda, koreksi kesalahan, dan transformasi kalimat.",
-      icon: "spellcheck",
-      color: "text-purple-600 dark:text-purple-400",
-      bg: "bg-purple-50 dark:bg-purple-500/10",
+      icon: "grammar",
       border: "hover:border-purple-500/40",
       href: "/student/grammar"
     },
     {
       title: "Reading Practice",
       description: "Asah pemahaman teks akademik dengan fitur highlight bacaan, kosakata kunci, dan pembahasan lengkap.",
-      icon: "menu_book",
-      color: "text-emerald-600 dark:text-emerald-400",
-      bg: "bg-emerald-50 dark:bg-emerald-500/10",
+      icon: "reading",
       border: "hover:border-emerald-500/40",
       href: "/student/reading"
     },
     {
       title: "Listening Practice",
       description: "Latih pemahaman percakapan dan kuliah kampus dengan pemutar audio adaptif, kontrol kecepatan, dan transkrip.",
-      icon: "headphones",
-      color: "text-teal-600 dark:text-teal-400",
-      bg: "bg-teal-50 dark:bg-teal-500/10",
+      icon: "listening",
       border: "hover:border-teal-500/40",
       href: "/student/listening"
     }
-  ];
+  ] as const;
 
   return (
     <div className="space-y-6 animate-fadeIn">
       <div className="flex items-center justify-between">
         <h2 className="font-hanken text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-          <span className="material-symbols-outlined text-blue-600">school</span>
+          <PracticeIcon name="kingfisher" size={44} />
           Modul Pembelajaran Mandiri
         </h2>
         <span className="text-[10px] font-bold text-gray-400 dark:text-gray-550 uppercase tracking-widest bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-full border border-gray-200/20">
@@ -80,10 +69,8 @@ export function StudyModules({ levelNameFormatted }: StudyModulesProps) {
           const cardContent = (
             <>
               <div>
-                <div className={`w-14 h-14 rounded-xl ${module.bg} ${module.color} flex items-center justify-center mb-6 transition-transform border border-current/10 group-hover:scale-110`}>
-                  <span className="material-symbols-outlined text-3xl">{module.icon}</span>
-                </div>
-                
+                <PracticeIcon name={module.icon} size={56} className="mb-5 motion-safe:transition-transform motion-safe:group-hover:-translate-y-1" />
+
                 <h3 className="font-hanken text-lg font-bold text-gray-900 dark:text-white mb-2 transition-colors group-hover:text-blue-600">
                   {module.title}
                 </h3>

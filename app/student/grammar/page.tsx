@@ -1,5 +1,8 @@
 'use client';
 
+import { PracticeIcon } from '@/components/student/PracticeIcon';
+import { sessionReward } from '@/components/student/sessionReward';
+import { currentStreak } from '@/components/student/grammar/grammarRewards';
 import React from 'react';
 import { GrammarExerciseCard } from '@/components/student/grammar/GrammarExerciseCard';
 import { GrammarProgressBar } from '@/components/student/grammar/GrammarProgressBar';
@@ -84,6 +87,9 @@ export default function GrammarPracticePage() {
   const currentExercise = exercises[currentIdx];
   const currentResult = currentExercise ? results[currentExercise.id] ?? null : null;
 
+  const reward = sessionReward(correct, exercises.length);
+  const streak = currentStreak(exercises, currentIdx, results);
+
   // Level counts (all exercises regardless of filter — from initial full load)
   const counts: Record<GrammarLevel, number> = { BEGINNER: 5, INTERMEDIATE: 5, ADVANCED: 5 };
 
@@ -93,7 +99,7 @@ export default function GrammarPracticePage() {
         {/* Page Header */}
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
-            <span className="material-symbols-outlined">spellcheck</span>
+            <PracticeIcon name="grammar" size={32} />
             <span className="font-hanken font-bold text-sm uppercase tracking-widest">Grammar Practice</span>
           </div>
           <h1 className="font-hanken text-3xl font-bold text-gray-900 dark:text-white">
@@ -140,12 +146,10 @@ export default function GrammarPracticePage() {
         {/* Session Complete */}
         {sessionDone && !loading && (
           <div className="bg-white dark:bg-gray-850 rounded-2xl border border-gray-150 dark:border-gray-700 p-8 text-center space-y-4">
-            <div className="w-16 h-16 rounded-full bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center mx-auto">
-              <span className="material-symbols-outlined text-blue-600 text-3xl">emoji_events</span>
-            </div>
+            <PracticeIcon name={reward.icon} size={72} className="mx-auto" />
             <div>
               <h2 className="font-hanken text-xl font-bold text-gray-900 dark:text-white">
-                Sesi Selesai!
+                {reward.title}
               </h2>
               <p className="font-inter text-sm text-gray-500 dark:text-gray-400 mt-1">
                 Kamu menjawab {correct} dari {exercises.length} soal dengan benar
@@ -197,7 +201,13 @@ export default function GrammarPracticePage() {
 
             {/* Next button — only after answer checked */}
             {currentResult && (
-              <div className="flex justify-end">
+              <div className="flex flex-wrap items-center justify-end gap-3">
+                {streak >= 3 && (
+                  <span role="status" className="mr-auto inline-flex items-center gap-2 text-sm font-bold text-teal-800 dark:text-teal-200">
+                    <PracticeIcon name="streak" size={32} />
+                    {streak} benar beruntun!
+                  </span>
+                )}
                 <button
                   onClick={handleNext}
                   className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-xl font-hanken font-semibold text-sm hover:bg-blue-700 transition-colors"
