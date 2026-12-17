@@ -1,6 +1,13 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
+interface DecodedJwtPayload {
+  userId?: string;
+  email?: string;
+  role?: string;
+  exp?: number;
+}
+
 function base64UrlDecode(str: string): Uint8Array {
   let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
   while (base64.length % 4) {
@@ -14,14 +21,18 @@ function base64UrlDecode(str: string): Uint8Array {
   return bytes;
 }
 
-async function verifyJwt(token: string, secret: string) {
+async function verifyJwt(token: string, secret: string): Promise<DecodedJwtPayload | null> {
   try {
     const parts = token.split('.');
     if (parts.length !== 3) return null;
 
     const [header, payload, signature] = parts;
+    const decodedHeader = JSON.parse(new TextDecoder().decode(base64UrlDecode(header))) as {
+      alg?: string;
+    };
+    if (decodedHeader.alg !== 'HS256') return null;
+
     const encoder = new TextEncoder();
-    
     const key = await crypto.subtle.importKey(
       'raw',
       encoder.encode(secret),
@@ -44,21 +55,21 @@ async function verifyJwt(token: string, secret: string) {
     if (!verified) return null;
 
     const decodedPayload = new TextDecoder().decode(base64UrlDecode(payload));
-    const parsed = JSON.parse(decodedPayload);
+    const parsed = JSON.parse(decodedPayload) as DecodedJwtPayload;
 
-    if (parsed.exp && typeof parsed.exp === 'number') {
+    if (typeof parsed.exp === 'number') {
       const now = Math.floor(Date.now() / 1000);
       if (now >= parsed.exp) return null;
     }
 
     return parsed;
   } catch (err) {
-    console.error('JWT Edge verification failed:', err);
+    console.error('JWT proxy verification failed:', err);
     return null;
   }
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const token = request.cookies.get('auth_token')?.value;
   const loginUrl = new URL('/login', request.url);
 
@@ -73,17 +84,26 @@ export async function middleware(request: NextRequest) {
   const jwtSecret = secret || 'dev-secret-key-for-local-testing';
   const payload = await verifyJwt(token, jwtSecret);
 
-  if (!payload || payload.role !== 'ADMIN') {
+  if (!payload || !payload.userId) {
+    return NextResponse.redirect(loginUrl);
+  }
+
+  const pathname = request.nextUrl.pathname;
+  if (pathname.startsWith('/admin') && payload.role !== 'ADMIN') {
+    return NextResponse.redirect(loginUrl);
+  }
+
+  if (
+    pathname.startsWith('/student') &&
+    payload.role !== 'STUDENT' &&
+    payload.role !== 'ADMIN'
+  ) {
     return NextResponse.redirect(loginUrl);
   }
 
   return NextResponse.next();
 }
 
-// ponytail: export proxy alias for forward compatibility with Next.js 16 conventions
-export { middleware as proxy };
-export default middleware;
-
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: ['/admin/:path*', '/student/:path*'],
 };

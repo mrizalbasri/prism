@@ -5,7 +5,7 @@ import prisma from '@/lib/prisma';
 import { getCurrentUserFromRequest, createAuditLog } from '@/lib/auth';
 import { runLocalScoring, markScoringFailed } from '@/lib/ai-scoring-processor';
 import { enqueueAIScoring } from '@/lib/queue';
-import { findExpiredSection, isSubmissionLocked } from '@/lib/test-security';
+import { isSectionOverdue, isSubmissionLocked } from '@/lib/test-security';
 import { getTestSettings } from '@/lib/settings';
 
 interface SubmitTestRequest {
@@ -79,24 +79,6 @@ export async function POST(request: NextRequest) {
     }
 
     const settings = await getTestSettings();
-    const expiredSection = findExpiredSection(
-      testAttempt.sectionAttempts,
-      settings.durations,
-    );
-    if (expiredSection) {
-      await prisma.sectionAttempt.update({
-        where: { id: expiredSection.id },
-        data: {
-          status: SectionStatus.TIMED_OUT,
-          endTime: new Date(),
-        },
-      });
-
-      return NextResponse.json(
-        { error: 'Waktu pengerjaan seksi ini telah habis.', code: 'TIMED_OUT' },
-        { status: 403 },
-      );
-    }
 
     // Claim the attempt atomically so concurrent submit requests cannot both score it.
     const claimResult = await prisma.testAttempt.updateMany({
@@ -118,17 +100,28 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Mark all sections as completed
+    // Late answer writes are already blocked in /api/test/save. Finalize every remaining section
+    // accurately (TIMED_OUT if overdue, COMPLETED otherwise) so timed-out sections never trap the attempt.
+    const now = new Date();
     for (const section of testAttempt.sectionAttempts) {
-      if (section.status !== SectionStatus.COMPLETED) {
-        await prisma.sectionAttempt.update({
-          where: { id: section.id },
-          data: {
-            status: SectionStatus.COMPLETED,
-            endTime: new Date(),
-          },
-        });
+      if (
+        section.status === SectionStatus.COMPLETED ||
+        section.status === SectionStatus.TIMED_OUT
+      ) {
+        continue;
       }
+
+      const finalStatus = isSectionOverdue(section, settings.durations, now)
+        ? SectionStatus.TIMED_OUT
+        : SectionStatus.COMPLETED;
+
+      await prisma.sectionAttempt.update({
+        where: { id: section.id },
+        data: {
+          status: finalStatus,
+          endTime: now,
+        },
+      });
     }
 
     // Create audit log

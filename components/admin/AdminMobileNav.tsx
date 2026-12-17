@@ -56,9 +56,9 @@ export default function AdminMobileNav({
         </button>
       </div>
 
-      {/* Mobile Dropdown Menu */}
-      {isOpen && (
-        <div className="lg:hidden bg-white dark:bg-gray-900 border-b border-gray-150 dark:border-gray-800 px-6 py-4 space-y-3 sticky top-[71px] z-40 shadow-lg max-h-[80vh] overflow-y-auto">
+      <div className={`lg:hidden sticky top-[71px] z-40 grid bg-white shadow-lg transition-[grid-template-rows,opacity] duration-200 ease-out dark:bg-gray-900 ${isOpen ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"}`}>
+        <div className="min-h-0 overflow-hidden">
+        <div className="max-h-[80vh] space-y-3 overflow-y-auto border-b border-gray-150 px-6 py-4 dark:border-gray-800" inert={!isOpen}>
           {/* Placement Test */}
           <div className="space-y-1">
             <div className="px-4 mb-1">
@@ -154,7 +154,8 @@ export default function AdminMobileNav({
             <span className="text-xs font-bold">Keluar</span>
           </button>
         </div>
-      )}
+        </div>
+      </div>
     </>
   );
 }

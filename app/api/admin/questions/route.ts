@@ -3,10 +3,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { SectionType, QuestionDifficulty, Prisma } from '@prisma/client';
 import prisma from '@/lib/prisma';
 import { getCurrentUserFromRequest, createAuditLog } from '@/lib/auth';
+import { parsePaginationParams } from '@/lib/pagination';
 
-/**
- * GET /api/admin/questions - Fetch all questions with filters and pagination
- */
 export async function GET(request: NextRequest) {
   try {
     const user = await getCurrentUserFromRequest(request);
@@ -17,9 +15,7 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const search = searchParams.get('search');
     const sectionType = searchParams.get('sectionType');
-    const page = parseInt(searchParams.get('page') || '1');
-    const limit = parseInt(searchParams.get('limit') || '15');
-    const skip = (page - 1) * limit;
+    const { page, limit, skip } = parsePaginationParams(searchParams, 15, 100);
 
     const filter: Prisma.QuestionWhereInput = { isActive: true };
 

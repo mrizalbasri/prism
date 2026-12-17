@@ -55,22 +55,40 @@ export async function getTestSettings(): Promise<TestSettings> {
 
 export const DEFAULT_TEACHER_TOKENS = ['DOSEN-PRISM-2026', 'ENGLISH-101', 'PRESIDENT-UNIV'];
 
+function getFallbackTeacherTokens(): string[] {
+  const envTokens = process.env.TEACHER_TOKENS;
+  if (envTokens) {
+    const parsedEnv = envTokens
+      .split(',')
+      .map((t) => t.trim().toUpperCase())
+      .filter(Boolean);
+    if (parsedEnv.length > 0) return Array.from(new Set(parsedEnv));
+  }
+
+  // Avoid exposing predictable hardcoded tokens in production unless explicitly configured.
+  if (process.env.NODE_ENV === 'production') {
+    return [];
+  }
+
+  return DEFAULT_TEACHER_TOKENS;
+}
+
 export async function getTeacherTokens(): Promise<string[]> {
   try {
     const setting = await prisma.systemSetting.findUnique({
       where: { key: 'teacher_tokens' },
     });
     if (!setting || !setting.value) {
-      return DEFAULT_TEACHER_TOKENS;
+      return getFallbackTeacherTokens();
     }
     const parsed = JSON.parse(setting.value);
     if (Array.isArray(parsed) && parsed.length > 0) {
       return parsed.map((t) => String(t).trim().toUpperCase()).filter(Boolean);
     }
-    return DEFAULT_TEACHER_TOKENS;
+    return getFallbackTeacherTokens();
   } catch (e) {
     console.warn("Could not load teacher tokens from DB, returning defaults:", e);
-    return DEFAULT_TEACHER_TOKENS;
+    return getFallbackTeacherTokens();
   }
 }
 

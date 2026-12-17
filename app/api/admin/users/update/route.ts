@@ -1,7 +1,11 @@
 export const dynamic = 'force-dynamic';
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
-import { getCurrentUserFromRequest, createAuditLog } from '@/lib/auth';
+import {
+  createAuditLog,
+  getCurrentUserFromRequest,
+  hashPassword,
+} from '@/lib/auth';
 import { UserStatus, Prisma } from '@prisma/client';
 
 export async function POST(request: NextRequest) {
@@ -12,13 +16,19 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { userId, status, hasModuleAccess, resetTest, allowRetake } = body;
+    const {
+      userId,
+      status,
+      hasModuleAccess,
+      resetTest,
+      allowRetake,
+      newPassword,
+    } = body;
 
     if (!userId) {
       return NextResponse.json({ error: 'userId is required' }, { status: 400 });
     }
 
-    // Verify student exists and has role STUDENT
     const targetUser = await prisma.user.findUnique({
       where: { id: userId },
     });
@@ -31,16 +41,35 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Only student accounts can be updated' }, { status: 400 });
     }
 
-    // Prepare update data
     const updateData: Prisma.UserUpdateInput = {};
+    const auditMetadata: Record<string, unknown> = { targetUserId: userId };
+
     if (status === 'ACTIVE' || status === 'SUSPENDED') {
       updateData.status = status as UserStatus;
+      auditMetadata.status = status;
     }
     if (typeof hasModuleAccess === 'boolean') {
       updateData.hasModuleAccess = hasModuleAccess;
+      auditMetadata.hasModuleAccess = hasModuleAccess;
     }
     if (typeof allowRetake === 'boolean') {
       updateData.allowRetake = allowRetake;
+      auditMetadata.allowRetake = allowRetake;
+    }
+
+    if (newPassword !== undefined) {
+      if (
+        typeof newPassword !== 'string' ||
+        newPassword.length < 8 ||
+        newPassword.length > 128
+      ) {
+        return NextResponse.json(
+          { error: 'Password baru harus terdiri dari 8 hingga 128 karakter.' },
+          { status: 400 }
+        );
+      }
+      updateData.passwordHash = await hashPassword(newPassword);
+      auditMetadata.passwordReset = true;
     }
 
     if (resetTest === true) {
@@ -48,13 +77,14 @@ export async function POST(request: NextRequest) {
         where: { userId },
       });
       updateData.hasModuleAccess = false;
+      auditMetadata.resetTest = true;
+      auditMetadata.hasModuleAccess = false;
     }
 
     if (Object.keys(updateData).length === 0 && resetTest !== true) {
       return NextResponse.json({ error: 'No update parameters provided' }, { status: 400 });
     }
 
-    // Update user
     const updatedUser = await prisma.user.update({
       where: { id: userId },
       data: updateData,
@@ -73,10 +103,10 @@ export async function POST(request: NextRequest) {
 
     await createAuditLog(
       adminUser.id,
-      'USER_UPDATED',
+      newPassword !== undefined ? 'USER_PASSWORD_RESET' : 'USER_UPDATED',
       'User',
       userId,
-      updateData
+      auditMetadata
     );
 
     return NextResponse.json(
@@ -88,6 +118,9 @@ export async function POST(request: NextRequest) {
     );
   } catch (error) {
     console.error('Update user error:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    );
   }
 }

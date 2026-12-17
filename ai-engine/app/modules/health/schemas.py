@@ -3,7 +3,7 @@ from app.core.config import settings
 
 
 class HealthCheckResponse(BaseModel):
-    status: str = Field(default="ok", example="ok")
+    status: str = Field(default="ok", examples=["ok"])
     app_name: str = Field(default=settings.PROJECT_NAME)
     version: str = Field(default=settings.VERSION)
     environment: str = Field(default=settings.ENVIRONMENT)

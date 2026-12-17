@@ -2,7 +2,7 @@ import { SectionStatus, SectionType, TestAttemptStatus } from "@prisma/client";
 
 export const TEST_TIME_GRACE_SECONDS = 30;
 
-type TimedSection = {
+export type TimedSection = {
   id: string;
   sectionType: SectionType;
   status: SectionStatus;
@@ -17,6 +17,28 @@ export function isSubmissionLocked(status: TestAttemptStatus): boolean {
   );
 }
 
+export function isSectionOverdue(
+  section: TimedSection,
+  durations: Partial<Record<SectionType, number>>,
+  now = new Date(),
+): boolean {
+  if (
+    section.status === SectionStatus.COMPLETED ||
+    section.status === SectionStatus.TIMED_OUT ||
+    !section.startTime
+  ) {
+    return false;
+  }
+
+  const durationMinutes = durations[section.sectionType];
+  if (!durationMinutes) return false;
+
+  const elapsedSeconds = Math.floor(
+    (now.getTime() - section.startTime.getTime()) / 1000,
+  );
+  return elapsedSeconds > durationMinutes * 60 + TEST_TIME_GRACE_SECONDS;
+}
+
 export function findExpiredSection(
   sections: TimedSection[],
   durations: Partial<Record<SectionType, number>>,
@@ -26,17 +48,7 @@ export function findExpiredSection(
     if (section.status === SectionStatus.TIMED_OUT) {
       return section;
     }
-    if (section.status === SectionStatus.COMPLETED || !section.startTime) {
-      continue;
-    }
-
-    const durationMinutes = durations[section.sectionType];
-    if (!durationMinutes) continue;
-
-    const elapsedSeconds = Math.floor(
-      (now.getTime() - section.startTime.getTime()) / 1000,
-    );
-    if (elapsedSeconds > durationMinutes * 60 + TEST_TIME_GRACE_SECONDS) {
+    if (isSectionOverdue(section, durations, now)) {
       return section;
     }
   }

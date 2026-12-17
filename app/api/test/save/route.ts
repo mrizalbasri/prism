@@ -25,6 +25,48 @@ const SECTION_TYPE_MAP: Record<string, SectionType> = {
   speaking: SectionType.SPEAKING,
 };
 
+const SECTION_ORDER: SectionType[] = [
+  SectionType.VOCABULARY,
+  SectionType.GRAMMAR,
+  SectionType.LISTENING,
+  SectionType.READING,
+  SectionType.WRITING,
+  SectionType.SPEAKING,
+];
+
+async function startNextSectionIfNeeded(
+  testAttemptId: string,
+  sectionType: SectionType,
+): Promise<boolean> {
+  const currentIndex = SECTION_ORDER.indexOf(sectionType);
+  if (currentIndex === -1 || currentIndex >= SECTION_ORDER.length - 1) {
+    return false;
+  }
+
+  const nextSectionType = SECTION_ORDER[currentIndex + 1];
+  const nextSectionAttempt = await prisma.sectionAttempt.findUnique({
+    where: {
+      testAttemptId_sectionType: {
+        testAttemptId,
+        sectionType: nextSectionType,
+      },
+    },
+  });
+
+  if (nextSectionAttempt && nextSectionAttempt.status === SectionStatus.NOT_STARTED) {
+    await prisma.sectionAttempt.update({
+      where: { id: nextSectionAttempt.id },
+      data: {
+        status: SectionStatus.IN_PROGRESS,
+        startTime: new Date(),
+      },
+    });
+    return true;
+  }
+
+  return false;
+}
+
 export async function POST(request: NextRequest) {
   try {
     const user = await getCurrentUserFromRequest(request);
@@ -98,8 +140,18 @@ export async function POST(request: NextRequest) {
           },
         });
 
+        // Advance the next section so a timeout on an earlier section does not strand the student.
+        const advancedToNextSection = await startNextSectionIfNeeded(
+          testAttempt.id,
+          sectionType,
+        );
+
         return NextResponse.json(
-          { error: 'Waktu pengerjaan seksi ini telah habis.', code: 'TIMED_OUT' },
+          {
+            error: 'Waktu pengerjaan seksi ini telah habis.',
+            code: 'TIMED_OUT',
+            advancedToNextSection,
+          },
           { status: 403 }
         );
       }
@@ -201,7 +253,6 @@ export async function POST(request: NextRequest) {
     }
 
     if (isCompleted) {
-      // Mark current section attempt as COMPLETED
       await prisma.sectionAttempt.update({
         where: { id: sectionAttempt.id },
         data: {
@@ -210,47 +261,18 @@ export async function POST(request: NextRequest) {
         },
       });
 
-      // Mark the next section attempt as IN_PROGRESS
-      const SECTION_ORDER = [
-        SectionType.VOCABULARY,
-        SectionType.GRAMMAR,
-        SectionType.LISTENING,
-        SectionType.READING,
-        SectionType.WRITING,
-        SectionType.SPEAKING,
-      ];
-      const currentIndex = SECTION_ORDER.indexOf(sectionType);
-      if (currentIndex !== -1 && currentIndex < SECTION_ORDER.length - 1) {
-        const nextSectionType = SECTION_ORDER[currentIndex + 1];
-        const nextSectionAttempt = await prisma.sectionAttempt.findUnique({
-          where: {
-            testAttemptId_sectionType: {
-              testAttemptId: testAttempt.id,
-              sectionType: nextSectionType,
-            },
-          },
-        });
+      await startNextSectionIfNeeded(testAttempt.id, sectionType);
 
-        if (nextSectionAttempt && nextSectionAttempt.status === SectionStatus.NOT_STARTED) {
-          await prisma.sectionAttempt.update({
-            where: { id: nextSectionAttempt.id },
-            data: {
-              status: SectionStatus.IN_PROGRESS,
-              startTime: new Date(),
-            },
-          });
-        }
-      }
+      // Only record an audit log entry upon explicit section completion to avoid flooding
+      // audit_logs on 1.2s debounced keystroke auto-saves during Writing/objective sections.
+      await createAuditLog(
+        user.id,
+        'ANSWERS_SAVED',
+        'SectionAttempt',
+        sectionAttempt.id,
+        { sectionType, isCompleted: true }
+      );
     }
-
-    // Create audit log
-    await createAuditLog(
-      user.id,
-      'ANSWERS_SAVED',
-      'SectionAttempt',
-      sectionAttempt.id,
-      { sectionType }
-    );
 
     return NextResponse.json(
       {

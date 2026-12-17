@@ -29,7 +29,7 @@ export default function SettingsTab() {
           const data: SectionSettings = await res.json();
           setCounts(data.counts || {});
           setDurations(data.durations || {});
-          setTeacherTokens(data.teacherTokens || ["DOSEN-PRISM-2026", "ENGLISH-101", "PRESIDENT-UNIV"]);
+          setTeacherTokens(Array.isArray(data.teacherTokens) ? data.teacherTokens : []);
         } else {
           setErrorMessage("Gagal memuat pengaturan.");
         }
