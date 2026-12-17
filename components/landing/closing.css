@@ -1,0 +1,156 @@
+.prism-landing .landing-final-section {
+  padding-block: clamp(3.5rem, 6vw, 5.25rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.prism-landing .final-poster {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding: clamp(2.25rem, 4.5vw, 3.75rem);
+  border-radius: clamp(1.5rem, 3vw, 2rem);
+  color: var(--landing-surface);
+  background:
+    radial-gradient(ellipse at 86% 18%, rgb(0 184 163 / 0.34) 0%, transparent 46%),
+    radial-gradient(ellipse at 12% 92%, rgb(59 101 156 / 0.34) 0%, transparent 50%),
+    linear-gradient(148deg, #173454 0%, #132a44 54%, #0f293e 100%);
+  box-shadow: 0 32px 72px -40px rgb(23 52 84 / 0.68);
+}
+
+.prism-landing .final-poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(118deg, transparent 42%, rgb(137 221 213 / 0.1) 54%, transparent 64%),
+    linear-gradient(132deg, transparent 58%, rgb(255 255 255 / 0.06) 66%, transparent 72%);
+  pointer-events: none;
+}
+
+.prism-landing .final-poster :is(a, button):focus-visible {
+  outline-color: var(--landing-aqua);
+}
+
+.prism-landing .final-copy {
+  max-inline-size: 38rem;
+}
+
+.prism-landing .final-poster .landing-eyebrow {
+  background: rgb(137 221 213 / 0.16);
+  color: #b9ece7;
+}
+
+.prism-landing .final-poster h2 {
+  font-size: clamp(2.1rem, 1.35rem + 2.4vw, 3.35rem);
+  line-height: 1.04;
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  margin-block: 1.15rem 1.05rem;
+}
+
+.prism-landing .final-heading-accent {
+  display: block;
+  color: #62fae3;
+}
+
+.prism-landing .final-lead {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #dce7f3;
+  max-inline-size: 44ch;
+}
+
+.prism-landing .final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.prism-landing .landing-footer {
+  padding-block: 3rem 2rem;
+}
+
+.prism-landing .footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding-bottom: 2rem;
+}
+
+.prism-landing .footer-brand p {
+  color: var(--landing-muted);
+  font-size: 0.86rem;
+  line-height: 1.7;
+  margin-top: 0.85rem;
+}
+
+.prism-landing .footer-top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.prism-landing .footer-top nav a {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--landing-muted);
+  white-space: nowrap;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.prism-landing .footer-top nav a:hover {
+  background: var(--landing-paper);
+  color: var(--landing-accent-deep);
+}
+
+.prism-landing .footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--landing-line);
+  padding-top: 1.5rem;
+  color: var(--landing-subtle);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 1023px) {
+  .prism-landing .final-poster {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 767px) {
+  .prism-landing .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .prism-landing .footer-bottom {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .prism-landing .final-actions {
+    width: 100%;
+  }
+
+  .prism-landing .final-actions .landing-button {
+    white-space: normal;
+    text-align: center;
+  }
+}

@@ -1,367 +1,110 @@
 .prism-landing .landing-hero {
-  --hero-heading: #132333;
-  --hero-line: #e6ecef;
-  --hero-teal: #00786c;
-  --hero-primary: #006c62;
-  background: var(--landing-surface);
-}
-
-.prism-landing .hero-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 38rem);
-  justify-content: center;
-  gap: 1.75rem;
-  padding-block: clamp(2.5rem, 5.7vw, 5.25rem) clamp(3rem, 5vw, 4.5rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 .prism-landing .hero-copy {
-  position: relative;
-  z-index: 1;
-  min-inline-size: 0;
-}
-
-.prism-landing .hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  border: 1px solid var(--hero-line);
-  border-radius: 1rem;
-  padding: 0.35rem 0.75rem;
-  color: var(--hero-primary);
-  font-size: 0.75rem;
-  font-weight: 650;
-  line-height: 1.4;
-}
-
-.prism-landing .hero-kicker::before {
-  content: "";
-  inline-size: 0.45rem;
-  block-size: 0.45rem;
-  flex: none;
-  transform: rotate(45deg);
-  border-radius: 1px;
-  background: var(--hero-teal);
+  max-inline-size: 36rem;
 }
 
 .prism-landing .hero-copy h1 {
-  margin-block: 1rem 1.25rem;
-  color: var(--hero-heading);
-  font-size: clamp(2.3125rem, 1.55rem + 3.55vw, 4.75rem);
-  font-weight: 660;
-  line-height: 0.99;
-  letter-spacing: -0.058em;
+  margin: 0;
+  color: var(--landing-ink);
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-.prism-landing .hero-copy h1 > span {
-  display: block;
-  color: var(--hero-teal);
-}
-
 .prism-landing .hero-description {
-  max-inline-size: 37ch;
+  max-inline-size: 46ch;
+  margin: 1.1rem 0 0;
   color: var(--landing-muted);
-  font-size: clamp(1rem, 0.875rem + 0.45vw, 1.125rem);
-  line-height: 1.65;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  line-height: 1.6;
 }
 
 .prism-landing .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.625rem;
-  margin-block-start: 1.625rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
 }
 
-.prism-landing .hero-actions .landing-button {
-  min-block-size: 3.125rem;
-  border-radius: 0.5625rem;
-  padding-inline: clamp(0.75rem, 3.3vw, 1.0625rem);
-  white-space: normal;
+.prism-landing .landing-button.hero-primary-cta {
+  padding-inline: 1.55rem;
 }
 
-.prism-landing .hero-actions .primary {
-  box-shadow: 0 3px 7px #17345426, inset 0 1px #ffffff2b;
+.prism-landing .landing-button.hero-primary-cta svg {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.prism-landing .hero-actions svg {
-  flex: none;
-}
-
-.prism-landing .hero-actions .secondary svg {
-  fill: currentColor;
-}
-
-.prism-landing .hero-feedback-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  max-inline-size: 23rem;
-  margin-block-start: 1.5rem;
-  padding-block-start: 0.875rem;
-  border-block-start: 1px solid var(--hero-line);
-  color: var(--landing-muted);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-}
-
-.prism-landing .hero-feedback-note svg {
-  flex: none;
-  margin-block-start: 0.0625rem;
-  color: var(--hero-teal);
-}
-
-.prism-landing .hero-preview {
-  position: relative;
-  isolation: isolate;
-  min-inline-size: 0;
-  padding-block-start: clamp(4.75rem, 13vw, 6.5rem);
+.prism-landing .landing-button.hero-primary-cta:hover svg {
+  transform: translateX(3px);
 }
 
 .prism-landing .hero-prism {
-  position: absolute;
-  z-index: -1;
-  inset-block-start: -1.25rem;
-  inset-inline-end: 0;
-  inline-size: 100%;
-  block-size: auto;
-  pointer-events: none;
-  mask-image: radial-gradient(ellipse at 56% 49%, #000 36%, transparent 75%);
-}
-
-.prism-landing .hero-report {
-  border: 1px solid var(--hero-line);
-  border-radius: 1rem;
-  background: var(--landing-surface);
-  box-shadow: 0 2px 3px #13233309, 0 20px 56px -22px #1d3e5a45;
-}
-
-.prism-landing .hero-report-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem clamp(0.75rem, 2vw, 1.375rem);
-  border-block-end: 1px solid var(--hero-line);
-}
-
-.prism-landing .hero-report-header svg {
-  flex: none;
-  color: var(--hero-teal);
-}
-
-.prism-landing .hero-report-header h2 {
-  flex: 1;
-  color: var(--hero-heading);
-  font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.125rem);
-  font-weight: 720;
-  line-height: 1.25;
-}
-
-.prism-landing .hero-report-caption {
-  padding: 0.2rem 0.5rem;
-  border: 1px solid var(--hero-line);
-  border-radius: 0.375rem;
-  color: var(--landing-muted);
-  background: var(--landing-paper);
-  font-size: 0.6875rem;
-  font-weight: 550;
-}
-
-.prism-landing .hero-report-body {
-  container: prism-report / inline-size;
-  padding: clamp(0.75rem, 2vw, 1.375rem);
-}
-
-.prism-landing .hero-report-summary {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.65rem 1.25rem;
-  padding-block-end: 0.875rem;
-  border-block-end: 1px solid var(--hero-line);
-}
-
-.prism-landing .hero-report-total {
-  display: flex;
-  flex: 1 0 auto;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.prism-landing .hero-score-ring {
-  display: none;
-  flex: none;
-  inline-size: 2.75rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: conic-gradient(var(--hero-teal) var(--total-score), #e4f0ee 0);
-  mask-image: radial-gradient(circle, transparent 51%, #000 54%);
-}
-
-.prism-landing .hero-report-summary p {
-  color: var(--landing-muted);
-  font-size: 0.75rem;
-  font-weight: 550;
-}
-
-.prism-landing .hero-report-score {
-  display: flex;
-  align-items: baseline;
-  gap: 0.25rem;
-  margin-block-start: 0.25rem;
-  color: var(--hero-heading);
-  font-variant-numeric: tabular-nums;
-}
-
-.prism-landing .hero-report-score strong {
-  font: 720 clamp(2rem, 1.55rem + 1.5vw, 2.75rem)/0.95 var(--font-hanken);
-  letter-spacing: -0.045em;
-}
-
-.prism-landing .hero-report-score span {
-  color: var(--landing-muted);
-  font-size: 0.75rem;
-}
-
-.prism-landing .hero-report-level > div {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  margin-block-start: 0.375rem;
-}
-
-.prism-landing .hero-report-level strong {
-  border-radius: 0.375rem;
-  padding: 0.25rem 0.425rem;
-  background: #e6f6ef;
-  color: var(--hero-primary);
-  font-size: 0.8125rem;
-  line-height: 1;
-}
-
-.prism-landing .hero-report-level span {
-  color: var(--hero-heading);
-  font-size: 0.75rem;
-  font-weight: 650;
-}
-
-.prism-landing .hero-report-body h3 {
-  margin-block: 0.875rem 0.625rem;
-  color: var(--hero-heading);
-  font-size: 0.875rem;
-  font-weight: 720;
-}
-
-.prism-landing .hero-report-skills {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
-  gap: 0.625rem 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.prism-landing .hero-report-skills li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 0.25rem;
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.prism-landing .hero-skill-name {
-  color: var(--landing-muted);
-  overflow-wrap: anywhere;
-}
-
-.prism-landing .hero-skill-value {
-  color: var(--hero-heading);
-}
-
-.prism-landing .hero-skill-track {
-  grid-column: 1 / -1;
-  block-size: 0.3125rem;
-  border-radius: 0.25rem;
-  background: #edf3f3;
-}
-
-.prism-landing .hero-skill-track span {
   display: block;
-  inline-size: var(--skill-score);
-  block-size: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #8bd9c8, #009685);
+  inline-size: 100%;
+  block-size: max(310px, 44vw);
 }
 
-@container prism-report (min-width: 21rem) {
-  .prism-landing .hero-score-ring {
-    display: block;
-  }
+.prism-landing .hero-prism text {
+  fill: var(--landing-ink-deep);
+  font-size: 27px;
+  font-weight: 700;
 }
 
-@container prism-report (min-width: 27rem) {
-  .prism-landing .hero-report-skills {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-
-  .prism-landing .hero-report-skills li {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    text-align: center;
-  }
-
-  .prism-landing .hero-skill-track {
-    display: flex;
-    align-items: flex-end;
-    grid-row: 2;
-    inline-size: 66%;
-    block-size: 3.875rem;
-  }
-
-  .prism-landing .hero-skill-track span {
-    inline-size: 100%;
-    block-size: var(--skill-score);
-    background: linear-gradient(0deg, #8bd9c8, #009685);
-  }
-
-  .prism-landing .hero-skill-name {
-    grid-row: 3;
-  }
-}
-
-@media (min-width: 56rem) {
-  .prism-landing .hero-layout {
-    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-    align-items: start;
-    gap: clamp(2rem, 4vw, 4rem);
-    border-inline: 1px solid #f1f3f5;
+/* Wide screens: the beam runs underneath the copy, so the artwork fills the section. */
+@media (min-width: 1024px) {
+  .prism-landing .landing-hero {
+    min-block-size: 44vw;
+    padding-block: clamp(1.5rem, 4vw, 5rem) 11vw;
   }
 
   .prism-landing .hero-copy {
-    padding-block-start: 1.625rem;
+    max-inline-size: 46vw;
   }
 
   .prism-landing .hero-copy h1 {
-    font-size: clamp(3.25rem, 1.1rem + 4.05vw, 4.45rem);
-  }
-
-  .prism-landing .hero-copy h1 > span {
-    font-size: 0.91em;
-  }
-
-  .prism-landing .hero-feedback-note {
-    margin-block-start: 2.75rem;
-  }
-
-  .prism-landing .hero-preview {
-    padding-block-start: clamp(9rem, 13vw, 11rem);
+    font-size: clamp(2.9rem, 4.7vw, 6rem);
   }
 
   .prism-landing .hero-prism {
-    inset-block-start: -2.5rem;
-    inline-size: 116%;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    block-size: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prism-landing .hero-prism-beam {
+    animation: hero-light 420ms cubic-bezier(0.5, 0, 0.75, 0) both;
+  }
+
+  .prism-landing .hero-prism-rays {
+    transform-origin: 880px 400px;
+    animation: hero-light 720ms 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .prism-landing .hero-prism-labels {
+    animation: hero-label 320ms 900ms ease-out both;
+  }
+}
+
+@keyframes hero-light {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes hero-label {
+  from {
+    opacity: 0;
   }
 }

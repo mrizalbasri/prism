@@ -199,7 +199,7 @@ export default function AdminDashboardPage() {
 
               <button
                 onClick={() => void handleExport()}
-                className="bg-blue-650 hover:bg-blue-750 text-white font-hanken font-bold px-6 py-3 rounded-xl flex items-center gap-2 hover:shadow-lg transition-all cursor-pointer self-start md:self-center border-0 shadow-sm"
+                className="bg-blue-600 hover:bg-blue-700 text-white font-hanken font-bold px-6 py-3 rounded-xl flex items-center gap-2 hover:shadow-lg transition-all cursor-pointer self-start md:self-center border-0 shadow-sm"
               >
                 <span className="material-symbols-outlined text-lg">download</span>
                 Export CSV Data
