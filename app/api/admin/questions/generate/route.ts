@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { DEFAULT_GEMINI_MODEL, getGeminiAudioConfig } from "@/lib/gemini";
+import { callGeminiProxy, DEFAULT_GEMINI_MODEL } from "@/lib/gemini";
 import { getCurrentUserFromRequest } from "@/lib/auth";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { SectionType } from "@prisma/client";
@@ -136,12 +136,11 @@ export async function POST(request: NextRequest) {
     let responseText = "";
     let ttsAudioUrl: string | null = null;
 
-    // 1. Special case: Multimodal Listening from URL (audio always goes directly to Google)
+    // 1. Special case: Multimodal Listening from URL
     if (sectionType === SectionType.LISTENING && listeningSourceType === "URL") {
-      const audioConfig = getGeminiAudioConfig();
-      if (!audioConfig) {
+      if (!geminiApiKey) {
         return NextResponse.json(
-          { error: "API key Google AI Studio untuk audio (GEMINI_AUDIO_API_KEY) belum dikonfigurasi." },
+          { error: "GEMINI_API_KEY harus dikonfigurasi untuk memproses file Audio URL." },
           { status: 500 }
         );
       }
@@ -187,26 +186,39 @@ Output format must be a JSON object with a single key "questions" containing an 
 `;
 
       try {
-        // Use official Google SDK
-        const genAI = new GoogleGenerativeAI(audioConfig.apiKey);
-        const model = genAI.getGenerativeModel({
-          model: audioConfig.model,
-          generationConfig: {
-            responseMimeType: "application/json",
+        const audioModel = process.env.GEMINI_SPEAKING_MODEL || DEFAULT_GEMINI_MODEL;
+        if (geminiBaseUrl) {
+          responseText = await callGeminiProxy({
+            baseUrl: geminiBaseUrl,
+            apiKey: geminiApiKey,
+            model: audioModel,
+            prompt,
+            audio: { data: base64Data, mimeType },
+            timeoutMs: 60_000,
             temperature: 0.2,
-          },
-        });
-
-        const result = await model.generateContent([
-          {
-            inlineData: {
-              data: base64Data,
-              mimeType: mimeType,
+          });
+        } else {
+          // Use official Google SDK
+          const genAI = new GoogleGenerativeAI(geminiApiKey);
+          const model = genAI.getGenerativeModel({
+            model: audioModel,
+            generationConfig: {
+              responseMimeType: "application/json",
+              temperature: 0.2,
             },
-          },
-          prompt,
-        ]);
-        responseText = result.response.text();
+          });
+
+          const result = await model.generateContent([
+            {
+              inlineData: {
+                data: base64Data,
+                mimeType: mimeType,
+              },
+            },
+            prompt,
+          ]);
+          responseText = result.response.text();
+        }
       } catch (err: unknown) {
         console.error("Gemini API call failed:", err);
         const message = err instanceof Error ? err.message : String(err);

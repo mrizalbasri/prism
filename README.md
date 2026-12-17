@@ -308,9 +308,7 @@ pnpm exec tsx --env-file=.env workers/ai-evaluation.worker.ts
 | | `GEMINI_API_KEY` | API Key Google Gemini (wajib untuk audio speaking) | `AIzaSy...` |
 | | `GEMINI_WRITING_MODEL` | Model penilaian esai | `gemini-3.6-flash` |
 | | `GEMINI_SPEAKING_MODEL` | Model penilaian rekaman audio | `gemini-3.6-flash` |
-| | `GEMINI_BASE_URL` | Proxy kompatibel OpenAI untuk teks (opsional) | `http://localhost:20128/v1` |
-| | `GEMINI_AUDIO_API_KEY` | Kunci Google AI Studio untuk audio; wajib jika `GEMINI_BASE_URL` diisi | `AIzaSy...` |
-| | `GEMINI_AUDIO_MODEL` | Model audio (opsional) | `gemini-3.6-flash` |
+| | `GEMINI_BASE_URL` | Proxy kompatibel OpenAI (opsional); `GEMINI_SPEAKING_MODEL` harus mendukung audio | `http://localhost:20128/v1` |
 | | `MINIMAX_API_KEY` | Kunci akses MiniMax via TokenRouter | Kunci API |
 | | `MINIMAX_BASE_URL` | Endpoint base API MiniMax | `https://api.tokenrouter.com/v1` |
 | | `MINIMAX_MODEL` | Model MiniMax untuk evaluasi teks | `MiniMax-M3` |

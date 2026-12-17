@@ -1,29 +1,25 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
+const audio = vi.hoisted(() => ({ mimeType: "audio/webm" }));
 vi.mock("@/lib/scoring-audio", () => ({
-  readScoringAudio: vi.fn(async () => ({ data: "YQ==", mimeType: "audio/webm" })),
+  readScoringAudio: vi.fn(async () => ({ data: "YQ==", mimeType: audio.mimeType })),
 }));
 
-import { DEFAULT_GEMINI_MODEL, getGeminiAudioConfig } from "@/lib/gemini";
+import { DEFAULT_GEMINI_MODEL } from "@/lib/gemini";
 import { scoreSpeakingWithAI } from "@/lib/scoring";
 
-const AUDIO_URL = "/uploads/audio/test.webm";
 const scoreAudio = () =>
-  scoreSpeakingWithAI("(Audio recording submitted)", "Prompt", null, AUDIO_URL);
+  scoreSpeakingWithAI("(Audio recording submitted)", "Prompt", null, "/uploads/audio/test.webm");
 
-function googleReply(text: string) {
-  return new Response(
-    JSON.stringify({ candidates: [{ content: { role: "model", parts: [{ text }] } }] }),
-    { headers: { "content-type": "application/json" } },
-  );
-}
+const json = (body: object) =>
+  new Response(JSON.stringify(body), { headers: { "content-type": "application/json" } });
+const proxyReply = (content: string) => json({ choices: [{ message: { content } }] });
 
 beforeEach(() => {
+  audio.mimeType = "audio/webm";
   vi.stubEnv("GEMINI_BASE_URL", "http://proxy.invalid/v1");
-  vi.stubEnv("GEMINI_API_KEY", "proxy-key");
-  vi.stubEnv("GEMINI_SPEAKING_MODEL", "gc/gemini-2.5-pro");
-  vi.stubEnv("GEMINI_AUDIO_API_KEY", "google-key");
-  vi.stubEnv("GEMINI_AUDIO_MODEL", "");
+  vi.stubEnv("GEMINI_API_KEY", "key");
+  vi.stubEnv("GEMINI_SPEAKING_MODEL", "ag/audio-model");
   vi.stubEnv("MINIMAX_API_KEY", "");
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.spyOn(console, "error").mockImplementation(() => {});
@@ -35,44 +31,49 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("audio scoring behind a text proxy", () => {
-  it("sends the recording to Google with the audio key and a Google model name", async () => {
-    const fetcher = vi.fn().mockResolvedValue(
-      googleReply('{"score":81,"pronunciationScore":77,"transcript":"I study English"}'),
-    );
-    vi.stubGlobal("fetch", fetcher);
+it.each([
+  ["audio/webm", "webm"],
+  ["audio/mpeg", "mp3"],
+  ["audio/mp4", "m4a"],
+])("sends %s recordings through the proxy as %s", async (mimeType, format) => {
+  audio.mimeType = mimeType;
+  const fetcher = vi
+    .fn()
+    .mockResolvedValue(proxyReply('{"score":81,"pronunciationScore":77,"transcript":"I study"}'));
+  vi.stubGlobal("fetch", fetcher);
 
-    const result = await scoreAudio();
-
-    expect(result).toEqual({
-      score: 81,
-      feedback: { pronunciationScore: 77, transcript: "I study English" },
-    });
-    const [url, init] = fetcher.mock.calls[0];
-    expect(String(url)).toContain(
-      `generativelanguage.googleapis.com/v1beta/models/${DEFAULT_GEMINI_MODEL}:generateContent`,
-    );
-    expect(new Headers(init.headers).get("x-goog-api-key")).toBe("google-key");
-    expect(init.body).toContain("audio/webm");
+  expect(await scoreAudio()).toEqual({
+    score: 81,
+    feedback: { pronunciationScore: 77, transcript: "I study" },
   });
-
-  it("never sends the proxy key to Google and reports the missing audio key", async () => {
-    vi.stubEnv("GEMINI_AUDIO_API_KEY", "");
-    const fetcher = vi.fn();
-    vi.stubGlobal("fetch", fetcher);
-
-    const error = await scoreAudio().catch((e: Error) => e);
-
-    expect((error as Error).cause).toMatchObject({
-      message: expect.stringContaining("GEMINI_AUDIO_API_KEY"),
-    });
-    expect(fetcher).not.toHaveBeenCalled();
+  expect(fetcher).toHaveBeenCalledOnce();
+  const [url, init] = fetcher.mock.calls[0];
+  expect(url).toBe("http://proxy.invalid/v1/chat/completions");
+  const body = JSON.parse(init.body);
+  expect(body.model).toBe("ag/audio-model");
+  expect(body.messages[0].content[1]).toEqual({
+    type: "input_audio",
+    input_audio: { data: "YQ==", format },
   });
 });
 
-it("reuses the Gemini key and speaking model when no proxy is configured", () => {
+it("rejects a score when the model did not hear the recording", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(proxyReply('{"score":70,"transcript":""}')));
+  const error = (await scoreAudio().catch((e: Error) => e)) as Error;
+  expect(error.cause).toMatchObject({ message: "Audio transcription missing" });
+});
+
+it("sends recordings directly to Google when no proxy is configured", async () => {
   vi.stubEnv("GEMINI_BASE_URL", "");
-  vi.stubEnv("GEMINI_AUDIO_API_KEY", "");
-  vi.stubEnv("GEMINI_SPEAKING_MODEL", "gemini-3.8-flash");
-  expect(getGeminiAudioConfig()).toEqual({ apiKey: "proxy-key", model: "gemini-3.8-flash" });
+  vi.stubEnv("GEMINI_SPEAKING_MODEL", "");
+  const text = '{"score":81,"transcript":"I study"}';
+  const fetcher = vi
+    .fn()
+    .mockResolvedValue(json({ candidates: [{ content: { role: "model", parts: [{ text }] } }] }));
+  vi.stubGlobal("fetch", fetcher);
+
+  expect((await scoreAudio()).score).toBe(81);
+  expect(String(fetcher.mock.calls[0][0])).toContain(
+    `generativelanguage.googleapis.com/v1beta/models/${DEFAULT_GEMINI_MODEL}:generateContent`,
+  );
 });

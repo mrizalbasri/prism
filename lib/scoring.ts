@@ -1,5 +1,5 @@
 import { readScoringAudio } from "@/lib/scoring-audio";
-import { DEFAULT_GEMINI_MODEL, GEMINI_AUDIO_KEY_MISSING, getGeminiAudioConfig } from "@/lib/gemini";
+import { callGeminiProxy, DEFAULT_GEMINI_MODEL } from "@/lib/gemini";
 import { SectionType } from "@prisma/client";
 import prisma from "@/lib/prisma";
 
@@ -210,9 +210,8 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number, errorMessage = "
   return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timeoutId));
 }
 
-const TEXT_SCORING_TIMEOUT_MS = 15_000;
-// Scoring runs in the background, and a recording takes longer to upload and transcribe.
-const AUDIO_SCORING_TIMEOUT_MS = 60_000;
+// Scoring runs in the background, and a single assessment already takes about 10 seconds.
+const GEMINI_SCORING_TIMEOUT_MS = 60_000;
 
 async function runGeminiScoringWithFallback(
   scoringPrompt: string,
@@ -220,51 +219,23 @@ async function runGeminiScoringWithFallback(
   fallbackModel = DEFAULT_GEMINI_MODEL,
   audioData?: { data: string; mimeType: string },
 ): Promise<{ score: number; feedback: Record<string, unknown> }> {
-  const apiKey = audioData ? getGeminiAudioConfig()?.apiKey : process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    throw new Error(audioData ? GEMINI_AUDIO_KEY_MISSING : "GEMINI_API_KEY is missing");
+    throw new Error("GEMINI_API_KEY is missing");
   }
-  const timeoutMs = audioData ? AUDIO_SCORING_TIMEOUT_MS : TEXT_SCORING_TIMEOUT_MS;
 
   const baseUrl = process.env.GEMINI_BASE_URL;
 
-  // 1. If GEMINI_BASE_URL is set, route through the custom OpenAI-compatible proxy (for text-only requests)
-  if (baseUrl && !audioData) {
-    const modelToUse = preferredModel;
-    const messages = [
-      {
-        role: "user",
-        content: [] as unknown[]
-      }
-    ];
-
-    messages[0].content.push({
-      type: "text",
-      text: scoringPrompt
+  // 1. If GEMINI_BASE_URL is set, route through the custom OpenAI-compatible proxy
+  if (baseUrl) {
+    const text = await callGeminiProxy({
+      baseUrl,
+      apiKey,
+      model: preferredModel,
+      prompt: scoringPrompt,
+      audio: audioData,
+      timeoutMs: GEMINI_SCORING_TIMEOUT_MS,
     });
-
-    const response = await fetch(`${baseUrl}/chat/completions`, {
-      method: "POST",
-      signal: AbortSignal.timeout(15000),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: modelToUse,
-        messages,
-        temperature: 0.1,
-        stream: false,
-      }),
-    });
-
-    if (!response.ok) {
-      const errText = await response.text();
-      throw new Error(`Gemini Proxy failed: ${response.status} - ${errText}`);
-    }
-
-    const data = await response.json();
-    const text = data.choices[0].message.content || "";
     return parseAiJson(text);
   }
 
@@ -289,7 +260,7 @@ async function runGeminiScoringWithFallback(
       });
     }
     parts.push(scoringPrompt);
-    const primaryResult = await withTimeout(primary.generateContent(parts), timeoutMs, "Primary Gemini model timed out");
+    const primaryResult = await withTimeout(primary.generateContent(parts), GEMINI_SCORING_TIMEOUT_MS, "Primary Gemini model timed out");
     const primaryText = primaryResult.response.text();
     return parseAiJson(primaryText);
   } catch (primaryError) {
@@ -314,7 +285,7 @@ async function runGeminiScoringWithFallback(
       });
     }
     parts.push(scoringPrompt);
-    const fallbackResult = await withTimeout(fallback.generateContent(parts), timeoutMs, "Fallback Gemini model timed out");
+    const fallbackResult = await withTimeout(fallback.generateContent(parts), GEMINI_SCORING_TIMEOUT_MS, "Fallback Gemini model timed out");
     const fallbackText = fallbackResult.response.text();
     const parsed = parseAiJson(fallbackText);
 
@@ -458,7 +429,7 @@ You are an English language speaking assessment expert. Score the following stud
 PROMPT:
 ${promptText}
 
-${audioData ? `Please transcribe the audio recording and include it in the "transcript" field of the JSON output.` : `STUDENT TRANSCRIPT:
+${audioData ? `Please transcribe the audio recording and include it in the "transcript" field of the JSON output. If you cannot hear any recording, set "transcript" to an empty string and never invent one.` : `STUDENT TRANSCRIPT:
 ${transcriptText}`}
 
 RUBRIC:
@@ -493,10 +464,10 @@ Return your response in JSON format:
   try {
     // 1. Try Gemini first for Speaking
     let geminiFailure: unknown;
-    if (audioData || process.env.GEMINI_API_KEY) {
+    if (process.env.GEMINI_API_KEY) {
       try {
         const modelName =
-          (audioData ? getGeminiAudioConfig()?.model : process.env.GEMINI_SPEAKING_MODEL) ||
+          process.env.GEMINI_SPEAKING_MODEL ||
           DEFAULT_GEMINI_MODEL;
         const result = await runGeminiScoringWithFallback(
           scoringPrompt,
