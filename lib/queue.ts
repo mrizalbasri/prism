@@ -23,6 +23,7 @@ export type AIScoringJobData =
 const REDIS_URL = process.env.REDIS_URL;
 
 let redisConnection: Redis | null = null;
+let failFastRedis: Redis | null = null;
 let aiScoringQueue: Queue<AIScoringJobData> | null = null;
 
 // ponytail: gracefully detect Redis; fallback to Next.js in-process handler if Redis is not configured
@@ -40,6 +41,25 @@ export function getRedisConnection(): Redis | null {
     });
   }
   return redisConnection;
+}
+
+/**
+ * Connection for request handlers. BullMQ needs `maxRetriesPerRequest: null`, which makes
+ * commands wait forever while Redis is down; this one rejects quickly so callers can fall back.
+ */
+export function getFailFastRedis(): Redis | null {
+  if (!isRedisAvailable()) return null;
+  if (!failFastRedis) {
+    failFastRedis = new Redis(REDIS_URL!, {
+      maxRetriesPerRequest: 1,
+      connectTimeout: 1000,
+      commandTimeout: 1000,
+      lazyConnect: true,
+    });
+    // Command rejections are handled by callers; without a listener ioredis logs every retry.
+    failFastRedis.on("error", () => {});
+  }
+  return failFastRedis;
 }
 
 export function getAIScoringQueue(): Queue<AIScoringJobData> | null {
@@ -73,6 +93,8 @@ export async function enqueueAIScoring(
   const queue = getAIScoringQueue();
   if (queue) {
     try {
+      // queue.add() never settles while Redis is down, so confirm it is reachable first.
+      await getFailFastRedis()?.ping();
       await queue.add(data.type, data);
       return;
     } catch (err) {

@@ -17,7 +17,17 @@ import {
 
 const LOGIN_RATE_LIMIT_NAMESPACE = 'auth:login';
 const LOGIN_MAX_ATTEMPTS = 5;
+// Caps guesses against one account across all IPs. One IP stops at LOGIN_MAX_ATTEMPTS, so a
+// single person cannot reach this limit and lock someone else out.
+const LOGIN_MAX_ACCOUNT_ATTEMPTS = 30;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+
+async function recordFailedLogin(limitKey: string, accountKey: string) {
+  await Promise.all([
+    recordRateLimitAttempt(LOGIN_RATE_LIMIT_NAMESPACE, limitKey, LOGIN_WINDOW_MS),
+    recordRateLimitAttempt(LOGIN_RATE_LIMIT_NAMESPACE, accountKey, LOGIN_WINDOW_MS),
+  ]);
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -34,8 +44,13 @@ export async function POST(request: NextRequest) {
     const cleanEmail = email.toLowerCase().trim();
     const ip = getClientIp(request);
     const limitKey = `${ip}:${cleanEmail}`;
+    const accountKey = `account:${cleanEmail}`;
 
-    if (await isRateLimited(LOGIN_RATE_LIMIT_NAMESPACE, limitKey, LOGIN_MAX_ATTEMPTS)) {
+    const [ipLimited, accountLimited] = await Promise.all([
+      isRateLimited(LOGIN_RATE_LIMIT_NAMESPACE, limitKey, LOGIN_MAX_ATTEMPTS),
+      isRateLimited(LOGIN_RATE_LIMIT_NAMESPACE, accountKey, LOGIN_MAX_ACCOUNT_ATTEMPTS),
+    ]);
+    if (ipLimited || accountLimited) {
       return NextResponse.json(
         { error: 'Terlalu banyak percobaan login. Silakan coba lagi dalam 15 menit.' },
         { status: 429 }
@@ -47,7 +62,7 @@ export async function POST(request: NextRequest) {
     });
 
     if (!user) {
-      await recordRateLimitAttempt(LOGIN_RATE_LIMIT_NAMESPACE, limitKey, LOGIN_WINDOW_MS);
+      await recordFailedLogin(limitKey, accountKey);
       return NextResponse.json(
         { error: 'Invalid email or password' },
         { status: 401 }
@@ -63,7 +78,7 @@ export async function POST(request: NextRequest) {
 
     const isValidPassword = await verifyPassword(password, user.passwordHash);
     if (!isValidPassword) {
-      await recordRateLimitAttempt(LOGIN_RATE_LIMIT_NAMESPACE, limitKey, LOGIN_WINDOW_MS);
+      await recordFailedLogin(limitKey, accountKey);
       return NextResponse.json(
         { error: 'Invalid email or password' },
         { status: 401 }

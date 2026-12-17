@@ -13,6 +13,8 @@ import { getTeacherTokens } from '@/lib/settings';
 
 const TOKEN_RATE_LIMIT_NAMESPACE = 'student:verify-token';
 const TOKEN_MAX_ATTEMPTS = 5;
+// Campus Wi-Fi shares one IP, so a few students' typos must not block the whole class.
+const TOKEN_MAX_IP_ATTEMPTS = 100;
 const TOKEN_WINDOW_MS = 15 * 60 * 1000;
 
 export async function POST(request: NextRequest) {
@@ -29,7 +31,7 @@ export async function POST(request: NextRequest) {
 
     const [userLimited, ipLimited] = await Promise.all([
       isRateLimited(TOKEN_RATE_LIMIT_NAMESPACE, userLimitKey, TOKEN_MAX_ATTEMPTS),
-      isRateLimited(TOKEN_RATE_LIMIT_NAMESPACE, ipLimitKey, TOKEN_MAX_ATTEMPTS),
+      isRateLimited(TOKEN_RATE_LIMIT_NAMESPACE, ipLimitKey, TOKEN_MAX_IP_ATTEMPTS),
     ]);
 
     if (userLimited || ipLimited) {
@@ -51,10 +53,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Token tidak valid. Silakan tanya dosen Anda.' }, { status: 400 });
     }
 
-    await Promise.all([
-      clearRateLimit(TOKEN_RATE_LIMIT_NAMESPACE, userLimitKey),
-      clearRateLimit(TOKEN_RATE_LIMIT_NAMESPACE, ipLimitKey),
-    ]);
+    await clearRateLimit(TOKEN_RATE_LIMIT_NAMESPACE, userLimitKey);
 
     await prisma.user.update({
       where: { id: user.id },

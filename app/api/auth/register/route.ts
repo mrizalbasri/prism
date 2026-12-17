@@ -13,7 +13,8 @@ import {
 import { consumeRateLimit, getClientIp } from '@/lib/rate-limit';
 
 const REGISTER_RATE_LIMIT_NAMESPACE = 'auth:register';
-const REGISTER_MAX_ATTEMPTS = 5;
+// Whole classes register at once from one campus IP, so this only stops bulk abuse.
+const REGISTER_MAX_ATTEMPTS = 200;
 const REGISTER_WINDOW_MS = 15 * 60 * 1000;
 
 export async function POST(request: NextRequest) {

@@ -303,6 +303,7 @@ pnpm exec tsx --env-file=.env workers/ai-evaluation.worker.ts
 | **Keamanan** | `JWT_SECRET` | Kunci enkripsi tanda tangan JWT cookie | String acak rahasia (min. 32 karakter) |
 | | `ALLOWED_EMAIL_DOMAINS` | Daftar domain email kampus yang diizinkan mendaftar (opsional) | `student.president.ac.id,president.ac.id` |
 | | `TEACHER_TOKENS` | Token akses modul awal sebelum diatur dari panel Admin (opsional) | `PRISM-CLASS-2026` |
+| | `TRUSTED_PROXY_COUNT` | Jumlah reverse proxy di depan aplikasi, dipakai untuk membaca IP asli pengguna pada pembatasan percobaan | `1` |
 | **AI Providers** | `LLM_PROVIDER` | Penyedia model teks aktif | `gemini` atau `minimax` |
 | | `GEMINI_API_KEY` | API Key Google Gemini (wajib untuk audio speaking) | `AIzaSy...` |
 | | `GEMINI_WRITING_MODEL` | Model penilaian esai | `gemini-2.0-flash` |

@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
   sectionAttemptFindUnique: vi.fn(),
   sectionAttemptUpdate: vi.fn(),
   writingResponseUpsert: vi.fn(),
-  getRedisConnection: vi.fn(),
+  getFailFastRedis: vi.fn(),
 }));
 
 vi.mock("@/lib/auth", () => ({
@@ -21,7 +21,7 @@ vi.mock("@/lib/auth", () => ({
 }));
 
 vi.mock("@/lib/queue", () => ({
-  getRedisConnection: mocks.getRedisConnection,
+  getFailFastRedis: mocks.getFailFastRedis,
 }));
 
 vi.mock("@/lib/prisma", () => {
@@ -58,7 +58,7 @@ import { POST as saveTestPost } from "@/app/api/test/save/route";
 beforeEach(() => {
   vi.clearAllMocks();
   resetInMemoryRateLimits();
-  mocks.getRedisConnection.mockReturnValue(null);
+  mocks.getFailFastRedis.mockReturnValue(null);
 });
 
 afterEach(() => {
@@ -66,10 +66,12 @@ afterEach(() => {
 });
 
 describe("rate-limit utility", () => {
-  it("extracts the first client IP from x-forwarded-for", () => {
+  it("ignores forged x-forwarded-for entries and honours TRUSTED_PROXY_COUNT", () => {
     const req = new NextRequest("http://localhost/api/auth/login", {
-      headers: { "x-forwarded-for": " 203.0.113.10 , 10.0.0.1 " },
+      headers: { "x-forwarded-for": " 1.2.3.4 , 203.0.113.10, 10.0.0.1 " },
     });
+    expect(getClientIp(req)).toBe("10.0.0.1");
+    vi.stubEnv("TRUSTED_PROXY_COUNT", "2");
     expect(getClientIp(req)).toBe("203.0.113.10");
   });
 
@@ -85,8 +87,8 @@ describe("rate-limit utility", () => {
   });
 
   it("falls back to in-memory tracking when Redis throws", async () => {
-    mocks.getRedisConnection.mockReturnValue({
-      incr: vi.fn().mockRejectedValue(new Error("ECONNREFUSED")),
+    mocks.getFailFastRedis.mockReturnValue({
+      eval: vi.fn().mockRejectedValue(new Error("ECONNREFUSED")),
       get: vi.fn().mockRejectedValue(new Error("ECONNREFUSED")),
       del: vi.fn().mockRejectedValue(new Error("ECONNREFUSED")),
     });

@@ -45,7 +45,7 @@ vi.mock("@/lib/storage", () => ({
 }));
 
 vi.mock("@/lib/queue", () => ({
-  getRedisConnection: () => null,
+  getFailFastRedis: () => null,
   enqueueAIScoring: mocks.enqueueAIScoring,
 }));
 

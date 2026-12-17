@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUserFromRequest } from "@/lib/auth";
 import { generateSpeechAudio } from "@/lib/ai-engine-client";
 import { ALLOWED_TTS_VOICES } from "@/lib/audio-validation";
-import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -17,10 +17,9 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const limitKey = `${user.id}:${getClientIp(request)}`;
     const rateCheck = await consumeRateLimit(
       TTS_RATE_LIMIT_NAMESPACE,
-      limitKey,
+      user.id,
       TTS_MAX_REQUESTS,
       TTS_WINDOW_MS
     );
