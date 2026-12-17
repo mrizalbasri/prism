@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
-import HeroAppPreview from "./HeroAppPreview";
+import HeroPrism from "./HeroPrism";
 import "./hero.css";
 
 type HeroSectionProps = {
@@ -11,15 +11,12 @@ type HeroSectionProps = {
 export default function HeroSection({ isAuthenticated, destination }: HeroSectionProps) {
   return (
     <section id="landing-hero" className="landing-hero" aria-labelledby="hero-title">
-      <div className="hero-grid-bg" aria-hidden="true" />
-      <div className="landing-container hero-centered">
+      <div className="landing-container">
         <div className="hero-copy">
-          <h1 id="hero-title">
-            Temukan level
-            <span>bahasa Inggrismu.</span>
-          </h1>
+          <h1 id="hero-title">Lihat enam sisi bahasa Inggrismu.</h1>
           <p className="hero-description">
-            Placement test enam skill dan latihan mandiri berbasis AI.
+            Ketahui mana yang sudah kuat dan mana yang perlu dilatih, lalu lanjutkan dengan latihan
+            mandiri berbasis AI.
           </p>
           <div className="hero-actions">
             <Link href={destination} className="landing-button primary hero-primary-cta">
@@ -32,9 +29,8 @@ export default function HeroSection({ isAuthenticated, destination }: HeroSectio
             </a>
           </div>
         </div>
-
-        <HeroAppPreview />
       </div>
+      <HeroPrism />
     </section>
   );
 }

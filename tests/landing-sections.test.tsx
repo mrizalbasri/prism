@@ -59,22 +59,21 @@ it("shows dashboard links for authenticated users across header, hero, final CTA
   );
 });
 
-it("switches all six skills in HeroSection without dropping keyboard focus on mini bars", () => {
-  const { container } = render(<HeroSection isAuthenticated={false} destination="/register" />);
-  expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Temukan level");
-  expect(screen.getByText("coherent")).toBeTruthy();
+it("renders the prism hero with six labelled skill rays and a register CTA", () => {
+  render(<HeroSection isAuthenticated={false} destination="/register" />);
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("enam sisi bahasa Inggrismu");
+  expect(screen.getByRole("link", { name: /Mulai Tes/i }).getAttribute("href")).toBe("/register");
 
-  const sidebar = screen.getByRole("group", { name: "Daftar skill PRISM" });
-  fireEvent.click(within(sidebar).getByRole("button", { name: /Writing/i }));
-  expect(screen.getByText("This essay will discuss…")).toBeTruthy();
-  expect(container.querySelector("img")?.getAttribute("src")).toBe("/practice/writing.webp");
-
-  const miniBars = screen.getByRole("group", { name: "Ringkasan skor enam skill" });
-  const speakingBtn = within(miniBars).getByRole("button", { name: /Speaking/i });
-  speakingBtn.focus();
-  fireEvent.click(speakingBtn);
-  expect(screen.getByText("I'd rather start with the main finding first.")).toBeTruthy();
-  expect(document.activeElement).toBe(speakingBtn);
+  const prism = screen.getByRole("img", { name: /prisma/i });
+  const labels = Array.from(prism.querySelectorAll("text")).map((label) => label.textContent);
+  expect(labels).toEqual([
+    "Vocabulary",
+    "Grammar",
+    "Listening",
+    "Reading",
+    "Writing",
+    "Speaking",
+  ]);
 });
 
 it("switches sample skills, shows Reading excerpt, and preserves answers in PlacementTestPreview", () => {

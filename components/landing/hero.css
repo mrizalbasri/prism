@@ -1,66 +1,38 @@
 .prism-landing .landing-hero {
   position: relative;
   isolation: isolate;
-  padding-block: clamp(1.5rem, 3.6vw, 3rem) clamp(2rem, 3.5vw, 3rem);
-  background: transparent;
-}
-
-.prism-landing .hero-grid-bg {
-  position: absolute;
-  inset: -90px 0 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(to right, rgb(23 52 84 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(23 52 84 / 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 76% 64% at 50% 24%, #000 22%, transparent 88%);
-  pointer-events: none;
-}
-
-.prism-landing .hero-centered {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  overflow: hidden;
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 .prism-landing .hero-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  max-inline-size: 42rem;
+  max-inline-size: 36rem;
 }
 
 .prism-landing .hero-copy h1 {
   margin: 0;
   color: var(--landing-ink);
-  font-size: clamp(2.45rem, 1.45rem + 3.2vw, 4.1rem);
-  font-weight: 650;
-  line-height: 1.03;
-  letter-spacing: -0.048em;
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
   text-wrap: balance;
-}
-
-.prism-landing .hero-copy h1 > span {
-  display: block;
-  color: var(--landing-accent);
 }
 
 .prism-landing .hero-description {
   max-inline-size: 46ch;
-  margin: 1rem 0 0;
+  margin: 1.1rem 0 0;
   color: var(--landing-muted);
-  font-size: clamp(0.96rem, 0.92rem + 0.2vw, 1.06rem);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
   line-height: 1.6;
 }
 
 .prism-landing .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 1.45rem;
+  margin-top: 1.5rem;
 }
 
 .prism-landing .landing-button.hero-primary-cta {
@@ -75,15 +47,64 @@
   transform: translateX(3px);
 }
 
-@media (prefers-reduced-motion: no-preference) {
+.prism-landing .hero-prism {
+  display: block;
+  inline-size: 100%;
+  block-size: max(310px, 44vw);
+}
+
+.prism-landing .hero-prism text {
+  fill: var(--landing-ink-deep);
+  font-size: 27px;
+  font-weight: 700;
+}
+
+/* Wide screens: the beam runs underneath the copy, so the artwork fills the section. */
+@media (min-width: 1024px) {
+  .prism-landing .landing-hero {
+    min-block-size: 44vw;
+    padding-block: clamp(1.5rem, 4vw, 5rem) 11vw;
+  }
+
   .prism-landing .hero-copy {
-    animation: hero-enter 520ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    max-inline-size: 46vw;
+  }
+
+  .prism-landing .hero-copy h1 {
+    font-size: clamp(2.9rem, 4.7vw, 6rem);
+  }
+
+  .prism-landing .hero-prism {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    block-size: 100%;
   }
 }
 
-@keyframes hero-enter {
+@media (prefers-reduced-motion: no-preference) {
+  .prism-landing .hero-prism-beam {
+    animation: hero-light 420ms cubic-bezier(0.5, 0, 0.75, 0) both;
+  }
+
+  .prism-landing .hero-prism-rays {
+    transform-origin: 880px 400px;
+    animation: hero-light 720ms 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .prism-landing .hero-prism-labels {
+    animation: hero-label 320ms 900ms ease-out both;
+  }
+}
+
+@keyframes hero-light {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes hero-label {
   from {
     opacity: 0;
-    translate: 0 14px;
   }
 }
