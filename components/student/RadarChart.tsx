@@ -165,7 +165,7 @@ export function RadarChart({ scores, borderless = false }: RadarChartProps) {
               textAnchor={lbl.anchor}
               fill="currentColor"
               stroke="none"
-              className="text-slate-700 dark:text-slate-200 font-bold font-sans"
+              className="text-slate-700 dark:text-slate-200 font-bold font-inter"
               fontSize="6"
             >
               {lbl.label}

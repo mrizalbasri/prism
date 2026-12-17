@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Lexend } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const hankenGrotesk = Hanken_Grotesk({
-  variable: "--font-hanken",
-  subsets: ["latin"],
+// Self-hosted because next/font/google cannot set size-adjust. Afacad Flux has a small
+// x-height, so it is scaled up to sit at the same visual size as the body font.
+const afacadFlux = localFont({
+  src: "./fonts/AfacadFlux-latin.woff2",
+  variable: "--font-afacad",
+  weight: "100 1000",
+  declarations: [{ prop: "size-adjust", value: "118.5%" }],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const lexend = Lexend({
+  variable: "--font-lexend",
   subsets: ["latin"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
@@ -51,16 +56,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
+    <html
+      lang="id"
+      className={`${afacadFlux.variable} ${lexend.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
       </head>
-      <body
-        className={`${hankenGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

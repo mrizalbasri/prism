@@ -85,9 +85,11 @@
   
   --color-surface-container: #ffffff;
 
-  --font-hanken: "Hanken Grotesk", sans-serif;
-  --font-inter: "Inter", sans-serif;
-  --font-jetbrains: "JetBrains Mono", monospace;
+  /* Legacy role names kept for existing classes: hanken = headings, inter = body text.
+     The actual fonts are loaded in app/layout.tsx. */
+  --font-hanken: var(--font-afacad), sans-serif;
+  --font-inter: var(--font-lexend), sans-serif;
+  --font-jetbrains: var(--font-jetbrains-mono), monospace;
 
   --spacing-container-max: 1280px;
   --spacing-gutter: 24px;
