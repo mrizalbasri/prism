@@ -1,5 +1,5 @@
 import { readScoringAudio } from "@/lib/scoring-audio";
-import { callGeminiProxy, DEFAULT_GEMINI_MODEL } from "@/lib/gemini";
+import { callGeminiProxy, DEFAULT_GEMINI_MODEL, type AudioInput } from "@/lib/gemini";
 import { SectionType } from "@prisma/client";
 import prisma from "@/lib/prisma";
 
@@ -217,7 +217,7 @@ async function runGeminiScoringWithFallback(
   scoringPrompt: string,
   preferredModel: string,
   fallbackModel = DEFAULT_GEMINI_MODEL,
-  audioData?: { data: string; mimeType: string },
+  audioData?: AudioInput,
 ): Promise<{ score: number; feedback: Record<string, unknown> }> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {

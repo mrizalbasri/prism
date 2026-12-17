@@ -4,6 +4,8 @@ import { getCurrentUserFromRequest } from "@/lib/auth";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { SectionType } from "@prisma/client";
 
+const GENERATION_TIMEOUT_MS = 120_000;
+
 interface GeneratedQuestion {
   questionText: string;
   options: string[];
@@ -60,33 +62,15 @@ async function callGemini(
   modelName = DEFAULT_GEMINI_MODEL
 ): Promise<string> {
   if (baseUrl) {
-    const response = await fetch(`${baseUrl}/chat/completions`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: modelName,
-        messages: [
-          {
-            role: "system",
-            content: "You are an expert English language test designer. You output ONLY valid JSON format as requested. No extra conversational text before or after the JSON."
-          },
-          { role: "user", content: prompt }
-        ],
-        temperature: 0.2,
-        stream: false,
-      }),
+    return callGeminiProxy({
+      baseUrl,
+      apiKey,
+      model: modelName,
+      system: "You are an expert English language test designer. You output ONLY valid JSON format as requested. No extra conversational text before or after the JSON.",
+      prompt,
+      timeoutMs: GENERATION_TIMEOUT_MS,
+      temperature: 0.2,
     });
-
-    if (!response.ok) {
-      const errText = await response.text();
-      throw new Error(`Gemini Proxy failed: ${response.status} - ${errText}`);
-    }
-
-    const data = await response.json();
-    return data.choices[0].message.content || "";
   } else {
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({
@@ -194,7 +178,7 @@ Output format must be a JSON object with a single key "questions" containing an 
             model: audioModel,
             prompt,
             audio: { data: base64Data, mimeType },
-            timeoutMs: 60_000,
+            timeoutMs: GENERATION_TIMEOUT_MS,
             temperature: 0.2,
           });
         } else {

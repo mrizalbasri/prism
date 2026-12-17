@@ -20,12 +20,13 @@ export async function callGeminiProxy(options: {
   baseUrl: string;
   apiKey: string;
   model: string;
+  system?: string;
   prompt: string;
   audio?: AudioInput;
   timeoutMs: number;
   temperature?: number;
 }): Promise<string> {
-  const { baseUrl, apiKey, model, prompt, audio, timeoutMs, temperature = 0.1 } = options;
+  const { baseUrl, apiKey, model, system, prompt, audio, timeoutMs, temperature = 0.1 } = options;
   const content: unknown[] = [{ type: "text", text: prompt }];
   if (audio) {
     content.push({
@@ -43,7 +44,7 @@ export async function callGeminiProxy(options: {
     },
     body: JSON.stringify({
       model,
-      messages: [{ role: "user", content }],
+      messages: [...(system ? [{ role: "system", content: system }] : []), { role: "user", content }],
       temperature,
       stream: false,
     }),
