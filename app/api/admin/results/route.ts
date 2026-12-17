@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Prisma } from '@prisma/client';
 import prisma from '@/lib/prisma';
 import { getCurrentUserFromRequest } from '@/lib/auth';
+import { parsePaginationParams } from '@/lib/pagination';
 
 
 
@@ -15,14 +16,11 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    // Get query parameters for filtering
     const { searchParams } = new URL(request.url);
     const cohort = searchParams.get('cohort');
     const major = searchParams.get('major');
     const search = searchParams.get('search');
-    const page = parseInt(searchParams.get('page') || '1');
-    const limit = parseInt(searchParams.get('limit') || '50');
-    const skip = (page - 1) * limit;
+    const { page, limit, skip } = parsePaginationParams(searchParams, 50, 100);
 
     // Build filter conditions
     const userFilter: Prisma.UserWhereInput = { role: 'STUDENT' };

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import ScoringRetryButton from "./ScoringRetryButton";
 
-type Row = { id: string; resourceType: "WRITING" | "SPEAKING"; title: string };
+type Row = { id: string; resourceType: "TEST" | "WRITING" | "SPEAKING"; title: string };
 
 export default function FailedPracticeScoring({ userId }: { userId?: string }) {
   const [rows, setRows] = useState<Row[]>([]);

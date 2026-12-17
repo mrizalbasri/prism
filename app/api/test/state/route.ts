@@ -145,12 +145,13 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    // Find the first section that is not COMPLETED
-    let activeSectionIndex = 0;
+    // Find the first section that is neither COMPLETED nor TIMED_OUT.
+    // If every section is already finished or timed out, land on the last section so submit remains reachable.
+    let activeSectionIndex = SECTION_TYPES_ORDER.length - 1;
     for (let i = 0; i < SECTION_TYPES_ORDER.length; i++) {
       const secType = SECTION_TYPES_ORDER[i];
       const sa = testAttempt.sectionAttempts.find((s) => s.sectionType === secType);
-      if (sa && sa.status !== 'COMPLETED') {
+      if (sa && sa.status !== 'COMPLETED' && sa.status !== 'TIMED_OUT') {
         activeSectionIndex = i;
         break;
       }

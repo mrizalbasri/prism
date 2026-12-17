@@ -103,18 +103,20 @@ export default function AdminSidebar({
             </button>
 
             {/* Accordion Items */}
-            <div className={`overflow-hidden transition-all duration-305 ease-in-out pl-4 space-y-1 ${
-              isPlacementOpen ? "max-h-48 opacity-100 mt-1" : "max-h-0 opacity-0 pointer-events-none"
+            <div className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+              isPlacementOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
             }`}>
+              <div className={`overflow-hidden ${isPlacementOpen ? "" : "pointer-events-none"}`}>
+              <div className="mt-1 space-y-1 pl-4" inert={!isPlacementOpen}>
               {questionsItems.map((item) => {
                 const isActive = activeTab === item.id;
                 return (
                   <button
                     key={item.id}
                     onClick={() => onTabChange?.(item.id)}
-                    className={`w-full text-left px-4 py-2 rounded-lg flex items-center justify-between transition-all border-0 cursor-pointer ${
-                      isActive 
-                        ? "bg-blue-50 dark:bg-blue-900/25 text-blue-600 dark:text-blue-405 font-semibold border-l-2 border-blue-600 dark:border-blue-405 rounded-l-none" 
+                    className={`w-full text-left px-4 py-2 rounded-lg flex items-center justify-between border-0 cursor-pointer transition-[background-color,color,scale] duration-150 ease-out active:scale-[0.98] ${
+                      isActive
+                        ? "bg-blue-50 dark:bg-blue-900/25 text-blue-600 dark:text-blue-400 font-semibold"
                         : "bg-transparent text-gray-550 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800"
                     }`}
                   >
@@ -127,6 +129,8 @@ export default function AdminSidebar({
                   </button>
                 );
               })}
+              </div>
+              </div>
             </div>
           </div>
 

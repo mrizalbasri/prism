@@ -8,35 +8,25 @@ import {
   setAuthCookie,
   createAuditLog 
 } from '@/lib/auth';
-// In-memory rate limiting map for login attempts
-// key: IP:email, value: { count: number, resetTime: number }
-const loginAttempts = new Map<string, { count: number; resetTime: number }>();
+import {
+  clearRateLimit,
+  getClientIp,
+  isRateLimited,
+  recordRateLimitAttempt,
+} from '@/lib/rate-limit';
 
-function isRateLimited(key: string): boolean {
-  const now = Date.now();
-  const attempt = loginAttempts.get(key);
-  if (!attempt) return false;
+const LOGIN_RATE_LIMIT_NAMESPACE = 'auth:login';
+const LOGIN_MAX_ATTEMPTS = 5;
+// Caps guesses against one account across all IPs. One IP stops at LOGIN_MAX_ATTEMPTS, so a
+// single person cannot reach this limit and lock someone else out.
+const LOGIN_MAX_ACCOUNT_ATTEMPTS = 30;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 
-  if (now > attempt.resetTime) {
-    loginAttempts.delete(key);
-    return false;
-  }
-
-  return attempt.count >= 5; // max 5 attempts per 15 minutes
-}
-
-function recordAttempt(key: string) {
-  const now = Date.now();
-  const attempt = loginAttempts.get(key);
-  if (!attempt || now > attempt.resetTime) {
-    loginAttempts.set(key, { count: 1, resetTime: now + 15 * 60 * 1000 });
-  } else {
-    attempt.count += 1;
-  }
-}
-
-function clearAttempts(key: string) {
-  loginAttempts.delete(key);
+async function recordFailedLogin(limitKey: string, accountKey: string) {
+  await Promise.all([
+    recordRateLimitAttempt(LOGIN_RATE_LIMIT_NAMESPACE, limitKey, LOGIN_WINDOW_MS),
+    recordRateLimitAttempt(LOGIN_RATE_LIMIT_NAMESPACE, accountKey, LOGIN_WINDOW_MS),
+  ]);
 }
 
 export async function POST(request: NextRequest) {
@@ -44,7 +34,6 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { email, password } = body;
 
-    // Validate input
     if (!email || !password) {
       return NextResponse.json(
         { error: 'Email and password are required' },
@@ -53,30 +42,33 @@ export async function POST(request: NextRequest) {
     }
 
     const cleanEmail = email.toLowerCase().trim();
-    const ip = request.headers.get('x-forwarded-for') || 'unknown';
+    const ip = getClientIp(request);
     const limitKey = `${ip}:${cleanEmail}`;
+    const accountKey = `account:${cleanEmail}`;
 
-    if (isRateLimited(limitKey)) {
+    const [ipLimited, accountLimited] = await Promise.all([
+      isRateLimited(LOGIN_RATE_LIMIT_NAMESPACE, limitKey, LOGIN_MAX_ATTEMPTS),
+      isRateLimited(LOGIN_RATE_LIMIT_NAMESPACE, accountKey, LOGIN_MAX_ACCOUNT_ATTEMPTS),
+    ]);
+    if (ipLimited || accountLimited) {
       return NextResponse.json(
         { error: 'Terlalu banyak percobaan login. Silakan coba lagi dalam 15 menit.' },
         { status: 429 }
       );
     }
 
-    // Find user
     const user = await prisma.user.findUnique({
       where: { email: cleanEmail },
     });
 
     if (!user) {
-      recordAttempt(limitKey);
+      await recordFailedLogin(limitKey, accountKey);
       return NextResponse.json(
         { error: 'Invalid email or password' },
         { status: 401 }
       );
     }
 
-    // Check if user is active
     if (user.status !== UserStatus.ACTIVE) {
       return NextResponse.json(
         { error: 'Account is not active' },
@@ -84,18 +76,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Verify password
     const isValidPassword = await verifyPassword(password, user.passwordHash);
     if (!isValidPassword) {
-      recordAttempt(limitKey);
+      await recordFailedLogin(limitKey, accountKey);
       return NextResponse.json(
         { error: 'Invalid email or password' },
         { status: 401 }
       );
     }
 
-    // Clear failed attempts upon successful login
-    clearAttempts(limitKey);
+    await clearRateLimit(LOGIN_RATE_LIMIT_NAMESPACE, limitKey);
 
     // Generate JWT token
     const token = generateToken({

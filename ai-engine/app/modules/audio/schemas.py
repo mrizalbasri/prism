@@ -10,12 +10,12 @@ class TTSRequest(BaseModel):
         min_length=1,
         max_length=4000,
         description="Text to convert into spoken audio",
-        example="Welcome to President University English Placement Test.",
+        examples=["Welcome to President University English Placement Test."],
     )
     voice: Optional[str] = Field(
         default=DEFAULT_VOICE,
         description="Identifier of the Piper TTS voice model",
-        example=DEFAULT_VOICE,
+        examples=[DEFAULT_VOICE],
     )
     speed: float = Field(
         default=1.0,

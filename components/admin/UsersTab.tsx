@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ResetPasswordModal from "./ResetPasswordModal";
 
 type UserRow = {
   id: string;
@@ -23,6 +24,7 @@ export default function UsersTab() {
   const [usersPage, setUsersPage] = useState(1);
   const [usersTotalPages, setUsersTotalPages] = useState(1);
   const [usersTotalCount, setUsersTotalCount] = useState(0);
+  const [resetPasswordTarget, setResetPasswordTarget] = useState<UserRow | null>(null);
 
   // Debounce users search
   useEffect(() => {
@@ -300,6 +302,17 @@ export default function UsersTab() {
                             Reset Ujian
                           </span>
                         </button>
+                        <button
+                          onClick={() => setResetPasswordTarget(u)}
+                          className="px-2.5 py-1 rounded-xl text-[10px] font-bold transition-all border border-purple-200 bg-purple-50 hover:bg-purple-100 text-purple-700 cursor-pointer"
+                        >
+                          <span className="flex items-center gap-1">
+                            <span className="material-symbols-outlined text-xs">
+                              key
+                            </span>
+                            Reset Sandi
+                          </span>
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -308,6 +321,11 @@ export default function UsersTab() {
             </tbody>
           </table>
         </div>
+
+        <ResetPasswordModal
+          student={resetPasswordTarget}
+          onClose={() => setResetPasswordTarget(null)}
+        />
 
         {/* Pagination */}
         {!isUsersLoading && usersTotalPages > 1 && (

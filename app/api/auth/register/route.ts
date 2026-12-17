@@ -10,11 +10,29 @@ import {
   createAuditLog,
   type RegisterData 
 } from '@/lib/auth';
+import { consumeRateLimit, getClientIp } from '@/lib/rate-limit';
 
-
+const REGISTER_RATE_LIMIT_NAMESPACE = 'auth:register';
+// Whole classes register at once from one campus IP, so this only stops bulk abuse.
+const REGISTER_MAX_ATTEMPTS = 200;
+const REGISTER_WINDOW_MS = 15 * 60 * 1000;
 
 export async function POST(request: NextRequest) {
   try {
+    const ip = getClientIp(request);
+    const rateCheck = await consumeRateLimit(
+      REGISTER_RATE_LIMIT_NAMESPACE,
+      ip,
+      REGISTER_MAX_ATTEMPTS,
+      REGISTER_WINDOW_MS
+    );
+    if (rateCheck.limited) {
+      return NextResponse.json(
+        { error: 'Terlalu banyak percobaan pendaftaran. Silakan coba lagi dalam 15 menit.' },
+        { status: 429 }
+      );
+    }
+
     const body: RegisterData = await request.json();
 
     // Validate registration data

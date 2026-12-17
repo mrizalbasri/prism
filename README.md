@@ -11,7 +11,7 @@
     <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white" alt="Tailwind CSS 4" /></a>
     <a href="https://www.postgresql.org"><img src="https://img.shields.io/badge/PostgreSQL-15+-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" /></a>
     <a href="https://www.prisma.io"><img src="https://img.shields.io/badge/Prisma-7.10-2D3748?style=flat-square&logo=prisma" alt="Prisma 7" /></a>
-    <a href="https://vitest.dev"><img src="https://img.shields.io/badge/Vitest-102%20passed-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest Tests" /></a>
+    <a href="https://vitest.dev"><img src="https://img.shields.io/badge/Vitest-194%20passed-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest Tests" /></a>
     <a href="https://fastapi.tiangolo.com"><img src="https://img.shields.io/badge/FastAPI-AI_Engine-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI AI Engine" /></a>
   </p>
 
@@ -29,7 +29,7 @@
 
 ## 📌 Ringkasan Eksekutif
 
-**PRISM** dirancang untuk membantu perguruan tinggi dan institusi pendidikan memetakan kemahiran bahasa Inggris mahasiswa secara objektif, efisien, dan berskala besar. Platform ini menggabungkan **6-Skill Diagnostic Placement Test** dengan ekosistem latihan mandiri cerdas berbasis kecerdasan buatan (AI) yang mencakup **Vocabulary**, **Writing**, dan **Speaking**.
+**PRISM** dirancang untuk membantu perguruan tinggi dan institusi pendidikan memetakan kemahiran bahasa Inggris mahasiswa secara objektif, efisien, dan berskala besar. Platform ini menggabungkan **6-Skill Diagnostic Placement Test** dengan ekosistem latihan mandiri cerdas berbasis kecerdasan buatan (AI) yang mencakup **Vocabulary**, **Grammar**, **Reading**, **Listening**, **Writing**, dan **Speaking**.
 
 Bagi pengelola kampus, PRISM menyediakan dasbor terpusat untuk memantau performa angkatan, mengelola hak akses modul, mengontrol bank soal, serta mengeksekusi penilaian ulang atomik (*atomic retry*) dengan keandalan data tinggi.
 
@@ -50,7 +50,7 @@ Bagi pengelola kampus, PRISM menyediakan dasbor terpusat untuk memantau performa
          ▼                                 ▼                                 ▼
 ┌──────────────────┐             ┌──────────────────┐             ┌──────────────────┐
 │  PLACEMENT TEST  │             │  LEARNING SUITE  │             │   ADMIN SUITE    │
-│ 6 Sub-Kemampuan  │             │ 3 Modul Adaptif  │             │ Monitoring & Ops │
+│ 6 Sub-Kemampuan  │             │ 6 Modul Adaptif  │             │ Monitoring & Ops │
 └──────────────────┘             └──────────────────┘             └──────────────────┘
 ```
 
@@ -66,10 +66,13 @@ Bagi pengelola kampus, PRISM menyediakan dasbor terpusat untuk memantau performa
 * **Umpan Balik Kualitatif**: Setiap mahasiswa menerima laporan terperinci mengenai kekuatan mereka serta rekomendasi area spesifik yang perlu ditingkatkan.
 
 ### 3. 💡 AI-Powered Adaptive Learning Suite
-Mahasiswa yang mendapatkan akses modul dapat melanjutkan pengasahan keterampilan mandiri:
+Mahasiswa yang mendapatkan akses modul dapat melanjutkan pengasahan keterampilan mandiri di 6 modul terpadu:
 * **Vocabulary Studio**: Pembelajaran kosakata interaktif berbasis kartu memori (*flashcards*), sesi tinjauan terstruktur (*spaced review*), dan pelacakan kosakata yang dikuasai.
-* **Writing Lab**: Latihan menulis esai berbasis skenario kontekstual, umpan balik rubrik instan, saran perbaikan kalimat per kalimat, dan riwayat revisi.
-* **Speaking Arena**: Latihan percakapan berpanduan skenario profesional/akademik, perekaman audio langsung, dan evaluasi berbicara interaktif.
+* **Grammar Practice**: Latihan tata bahasa kontekstual berdasarkan topik akademik dengan pemeriksaan instan dan pembahasan mendalam.
+* **Reading Lab**: Latihan pemahaman bacaan akademik berjenjang lengkap dengan kutipan bukti (*evidence quote*), daftar kosakata kunci, dan navigator soal.
+* **Listening Lab**: Latihan menyimak berbasis skenario kampus/perkuliahan dengan audio neural Piper TTS (serta fallback Web Speech API) dan pembukaan transkrip pasca-submit.
+* **Writing Lab**: Latihan menulis esai berbasis skenario kontekstual, umpan balik rubrik instan, saran perbaikan kalimat per kalimat, dan alur revisi komparatif.
+* **Speaking Arena**: Latihan percakapan & *read-along* berpanduan skenario profesional/akademik, perekaman audio langsung, dan evaluasi berbicara multimodal.
 
 ### 4. 🛡️ Panel Administrasi & Keandalan Penilaian
 * **Manajemen Mahasiswa & Modul**: Kelola data angkatan, status akun, aktivasi akses modul belajar (`hasModuleAccess`), dan otorisasi remedial/tes ulang (`allowRetake`).
@@ -298,6 +301,9 @@ pnpm exec tsx --env-file=.env workers/ai-evaluation.worker.ts
 | **Database** | `DATABASE_URL` | String koneksi PostgreSQL target | `postgresql://postgres:postgres@localhost:5432/prism?schema=public` |
 | | `DATABASE_MAX_CONNECTIONS` | Batas pool koneksi Prisma | `2` (lokal), `10-20` (produksi) |
 | **Keamanan** | `JWT_SECRET` | Kunci enkripsi tanda tangan JWT cookie | String acak rahasia (min. 32 karakter) |
+| | `ALLOWED_EMAIL_DOMAINS` | Daftar domain email kampus yang diizinkan mendaftar (opsional) | `student.president.ac.id,president.ac.id` |
+| | `TEACHER_TOKENS` | Token akses modul awal sebelum diatur dari panel Admin (opsional) | `PRISM-CLASS-2026` |
+| | `TRUSTED_PROXY_COUNT` | Jumlah reverse proxy di depan aplikasi, dipakai untuk membaca IP asli pengguna pada pembatasan percobaan | `1` |
 | **AI Providers** | `LLM_PROVIDER` | Penyedia model teks aktif | `gemini` atau `minimax` |
 | | `GEMINI_API_KEY` | API Key Google Gemini (wajib untuk audio speaking) | `AIzaSy...` |
 | | `GEMINI_WRITING_MODEL` | Model penilaian esai | `gemini-2.0-flash` |

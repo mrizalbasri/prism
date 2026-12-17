@@ -24,11 +24,32 @@ jobs:
 
       - run: pnpm prisma generate
 
+      - run: pnpm exec tsc --noEmit
+
       - run: pnpm lint
 
       - run: pnpm test:coverage
+
+      - run: pnpm build
+        env:
+          DATABASE_URL: postgresql://build:build@localhost:5432/build
+          JWT_SECRET: ci-build-placeholder-secret
+          PRISMA_CLIENT_ENGINE_TYPE: library
 
       - uses: codecov/codecov-action@v5
         with:
           files: coverage/lcov.info
           fail_ci_if_error: false
+
+  ai-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install fastapi httpx pydantic pydantic-settings pytest
+
+      - run: pytest ai-engine/tests/test_health.py

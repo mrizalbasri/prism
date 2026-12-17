@@ -3,10 +3,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { WritingPromptType, ProficiencyLevel, Prisma } from '@prisma/client';
 import prisma from '@/lib/prisma';
 import { getCurrentUserFromRequest, createAuditLog } from '@/lib/auth';
+import { parsePaginationParams } from '@/lib/pagination';
 
-/**
- * GET /api/admin/writing - Fetch all writing prompts
- */
 export async function GET(request: NextRequest) {
   try {
     const user = await getCurrentUserFromRequest(request);
@@ -17,9 +15,7 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const search = searchParams.get('search');
     const type = searchParams.get('type');
-    const page = parseInt(searchParams.get('page') || '1');
-    const limit = parseInt(searchParams.get('limit') || '15');
-    const skip = (page - 1) * limit;
+    const { page, limit, skip } = parsePaginationParams(searchParams, 15, 100);
 
     const filter: Prisma.WritingPromptWhereInput = { isActive: true };
 

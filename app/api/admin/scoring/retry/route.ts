@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse, after } from "next/server";
+import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
 import { getCurrentUserFromRequest } from "@/lib/auth";
@@ -41,7 +42,8 @@ export async function POST(request: NextRequest) {
         });
         if (!row || row.status !== "FAILED")
           return false;
-        const context = object(object(row.aiFeedbackJson).scoringContext);
+        const existingFeedback = object(row.aiFeedbackJson);
+        const context = object(existingFeedback.scoringContext);
         job = {
           type: "WRITING_SCORING", submissionId: resourceId, responseText: row.responseText, promptText: typeof context.promptText === "string" ? context.promptText : row.prompt.promptText, rubric: "rubric" in context ? context.rubric : row.prompt.rubric
         };
@@ -49,7 +51,9 @@ export async function POST(request: NextRequest) {
           where: {
             id: resourceId, status: "FAILED"
           }, data: {
-            status: "PROCESSING", completedAt: null
+            status: "PROCESSING",
+            completedAt: null,
+            aiFeedbackJson: { ...existingFeedback, retriedAt: new Date().toISOString() } as Prisma.InputJsonObject,
           }
         })).count;
       }
@@ -59,7 +63,8 @@ export async function POST(request: NextRequest) {
         });
         if (!row || row.status !== "FAILED")
           return false;
-        const context = object(object(row.aiFeedbackJson).scoringContext);
+        const existingFeedback = object(row.aiFeedbackJson);
+        const context = object(existingFeedback.scoringContext);
         job = {
           type: "SPEAKING_SCORING", sessionId: resourceId, transcriptText: row.transcriptText || "", audioUrl: row.audioUrl || undefined, scenarioTitle: typeof context.scenarioTitle === "string" ? context.scenarioTitle : row.scenario.title, scenarioDescription: typeof context.scenarioDescription === "string" ? context.scenarioDescription : row.scenario.description, rubric: "rubric" in context ? context.rubric : row.scenario.rubric
         };
@@ -67,7 +72,9 @@ export async function POST(request: NextRequest) {
           where: {
             id: resourceId, status: "FAILED"
           }, data: {
-            status: "PROCESSING", completedAt: null
+            status: "PROCESSING",
+            completedAt: null,
+            aiFeedbackJson: { ...existingFeedback, retriedAt: new Date().toISOString() } as Prisma.InputJsonObject,
           }
         })).count;
       }
