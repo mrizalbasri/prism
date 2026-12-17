@@ -1,4 +1,5 @@
 import { readScoringAudio } from "@/lib/scoring-audio";
+import { DEFAULT_GEMINI_MODEL, GEMINI_AUDIO_KEY_MISSING, getGeminiAudioConfig } from "@/lib/gemini";
 import { SectionType } from "@prisma/client";
 import prisma from "@/lib/prisma";
 
@@ -209,16 +210,21 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number, errorMessage = "
   return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timeoutId));
 }
 
+const TEXT_SCORING_TIMEOUT_MS = 15_000;
+// Scoring runs in the background, and a recording takes longer to upload and transcribe.
+const AUDIO_SCORING_TIMEOUT_MS = 60_000;
+
 async function runGeminiScoringWithFallback(
   scoringPrompt: string,
   preferredModel: string,
-  fallbackModel = "gemini-2.0-flash",
+  fallbackModel = DEFAULT_GEMINI_MODEL,
   audioData?: { data: string; mimeType: string },
 ): Promise<{ score: number; feedback: Record<string, unknown> }> {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = audioData ? getGeminiAudioConfig()?.apiKey : process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    throw new Error("GEMINI_API_KEY is missing");
+    throw new Error(audioData ? GEMINI_AUDIO_KEY_MISSING : "GEMINI_API_KEY is missing");
   }
+  const timeoutMs = audioData ? AUDIO_SCORING_TIMEOUT_MS : TEXT_SCORING_TIMEOUT_MS;
 
   const baseUrl = process.env.GEMINI_BASE_URL;
 
@@ -283,10 +289,12 @@ async function runGeminiScoringWithFallback(
       });
     }
     parts.push(scoringPrompt);
-    const primaryResult = await withTimeout(primary.generateContent(parts), 15000, "Primary Gemini model timed out");
+    const primaryResult = await withTimeout(primary.generateContent(parts), timeoutMs, "Primary Gemini model timed out");
     const primaryText = primaryResult.response.text();
     return parseAiJson(primaryText);
   } catch (primaryError) {
+    if (preferredModel === fallbackModel) throw primaryError;
+
     // If requested model is a Live model and not compatible with text endpoint,
     // fallback to a stable text model while preserving feature availability.
     console.warn("Primary model failed, trying fallback model", {
@@ -306,7 +314,7 @@ async function runGeminiScoringWithFallback(
       });
     }
     parts.push(scoringPrompt);
-    const fallbackResult = await withTimeout(fallback.generateContent(parts), 15000, "Fallback Gemini model timed out");
+    const fallbackResult = await withTimeout(fallback.generateContent(parts), timeoutMs, "Fallback Gemini model timed out");
     const fallbackText = fallbackResult.response.text();
     const parsed = parseAiJson(fallbackText);
 
@@ -417,11 +425,11 @@ Return your response in JSON format:
 
     // 2. Fallback to Gemini
     if (process.env.GEMINI_API_KEY) {
-      const modelName = process.env.GEMINI_WRITING_MODEL || "gemini-2.0-flash";
+      const modelName = process.env.GEMINI_WRITING_MODEL || DEFAULT_GEMINI_MODEL;
       return await runGeminiScoringWithFallback(
         scoringPrompt,
         modelName,
-        "gemini-2.0-flash",
+        DEFAULT_GEMINI_MODEL,
       );
     }
 
@@ -484,22 +492,24 @@ Return your response in JSON format:
 
   try {
     // 1. Try Gemini first for Speaking
-    if (process.env.GEMINI_API_KEY) {
+    let geminiFailure: unknown;
+    if (audioData || process.env.GEMINI_API_KEY) {
       try {
         const modelName =
-          process.env.GEMINI_SPEAKING_MODEL ||
-          "gemini-2.0-flash";
+          (audioData ? getGeminiAudioConfig()?.model : process.env.GEMINI_SPEAKING_MODEL) ||
+          DEFAULT_GEMINI_MODEL;
         const result = await runGeminiScoringWithFallback(
           scoringPrompt,
           modelName,
-          "gemini-2.0-flash",
+          DEFAULT_GEMINI_MODEL,
           audioData
         );
         if (audioData && (typeof result.feedback.transcript !== "string" || !result.feedback.transcript.trim())) throw new Error("Audio transcription missing");
         if (!audioData) delete result.feedback.pronunciationScore;
         return result;
       } catch (geminiError) {
-        console.warn("Speaking assessment: Gemini failed, trying MiniMax as fallback...", geminiError);
+        geminiFailure = geminiError;
+        console.warn("Speaking assessment: Gemini failed.", geminiError);
       }
     }
 
@@ -512,7 +522,7 @@ Return your response in JSON format:
       return result;
     }
 
-    throw new Error("No AI API keys configured");
+    throw geminiFailure ?? new Error("No AI API keys configured");
   } catch (error) {
     console.error("AI scoring error:", error);
     throw new Error("Penilaian AI gagal. Jawaban tersimpan dan dapat dinilai ulang.", { cause: error });

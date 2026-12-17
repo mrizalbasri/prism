@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { DEFAULT_GEMINI_MODEL, getGeminiAudioConfig } from "@/lib/gemini";
 import { getCurrentUserFromRequest } from "@/lib/auth";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { SectionType } from "@prisma/client";
@@ -56,7 +57,7 @@ async function callGemini(
   prompt: string,
   apiKey: string,
   baseUrl?: string,
-  modelName = "gemini-2.0-flash"
+  modelName = DEFAULT_GEMINI_MODEL
 ): Promise<string> {
   if (baseUrl) {
     const response = await fetch(`${baseUrl}/chat/completions`, {
@@ -129,17 +130,18 @@ export async function POST(request: NextRequest) {
     const minimaxBaseUrl = process.env.MINIMAX_BASE_URL || "https://api.tokenrouter.com/v1";
 
     const geminiApiKey = process.env.GEMINI_API_KEY;
-    const geminiModelName = process.env.GEMINI_WRITING_MODEL || "gemini-2.0-flash";
+    const geminiModelName = process.env.GEMINI_WRITING_MODEL || DEFAULT_GEMINI_MODEL;
     const geminiBaseUrl = process.env.GEMINI_BASE_URL;
 
     let responseText = "";
     let ttsAudioUrl: string | null = null;
 
-    // 1. Special case: Multimodal Listening from URL (Only supported via Google SDK if no proxy, or fallback)
+    // 1. Special case: Multimodal Listening from URL (audio always goes directly to Google)
     if (sectionType === SectionType.LISTENING && listeningSourceType === "URL") {
-      if (!geminiApiKey) {
+      const audioConfig = getGeminiAudioConfig();
+      if (!audioConfig) {
         return NextResponse.json(
-          { error: "GEMINI_API_KEY harus dikonfigurasi untuk memproses file Audio URL." },
+          { error: "API key Google AI Studio untuk audio (GEMINI_AUDIO_API_KEY) belum dikonfigurasi." },
           { status: 500 }
         );
       }
@@ -185,58 +187,26 @@ Output format must be a JSON object with a single key "questions" containing an 
 `;
 
       try {
-        if (geminiBaseUrl && !base64Data) {
-          // If custom proxy baseUrl is set, try using OpenAI-compatible multimodal content structure
-          const response = await fetch(`${geminiBaseUrl}/chat/completions`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${geminiApiKey}`,
-            },
-            body: JSON.stringify({
-              model: geminiModelName,
-              messages: [
-                {
-                  role: "user",
-                  content: [
-                    { type: "text", text: prompt },
-                    {
-                      type: "image_url", // Fallback standard representation if input_audio is not supported by custom router, but typically we send as inline data or URL
-                      image_url: { url: `data:${mimeType};base64,${base64Data}` }
-                    }
-                  ]
-                }
-              ],
-              temperature: 0.2,
-              stream: false,
-            }),
-          });
+        // Use official Google SDK
+        const genAI = new GoogleGenerativeAI(audioConfig.apiKey);
+        const model = genAI.getGenerativeModel({
+          model: audioConfig.model,
+          generationConfig: {
+            responseMimeType: "application/json",
+            temperature: 0.2,
+          },
+        });
 
-          if (!response.ok) throw new Error(`Proxy error status: ${response.status}`);
-          const data = await response.json();
-          responseText = data.choices[0].message.content || "";
-        } else {
-          // Use official Google SDK
-          const genAI = new GoogleGenerativeAI(geminiApiKey);
-          const model = genAI.getGenerativeModel({
-            model: "gemini-2.0-flash",
-            generationConfig: {
-              responseMimeType: "application/json",
-              temperature: 0.2,
+        const result = await model.generateContent([
+          {
+            inlineData: {
+              data: base64Data,
+              mimeType: mimeType,
             },
-          });
-
-          const result = await model.generateContent([
-            {
-              inlineData: {
-                data: base64Data,
-                mimeType: mimeType,
-              },
-            },
-            prompt,
-          ]);
-          responseText = result.response.text();
-        }
+          },
+          prompt,
+        ]);
+        responseText = result.response.text();
       } catch (err: unknown) {
         console.error("Gemini API call failed:", err);
         const message = err instanceof Error ? err.message : String(err);
