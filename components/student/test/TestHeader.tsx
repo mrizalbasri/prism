@@ -76,7 +76,7 @@ export default function TestHeader({
               {isUploadingAudio ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                  <span>Mengunggah...</span>
+                  <span>Memproses audio...</span>
                 </>
               ) : (
                 isLastSection ? "Kirim Ujian" : "Lanjut Seksi"

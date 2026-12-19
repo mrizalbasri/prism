@@ -33,6 +33,7 @@ Sesuaikan konfigurasi berikut di `.env`:
 | `JWT_SECRET` | Rahasia acak untuk tanda tangan sesi autentikasi. |
 | `GEMINI_API_KEY` | Kredensial Gemini; penilaian audio Speaking memakai jalur Gemini. |
 | `GEMINI_WRITING_MODEL`, `GEMINI_SPEAKING_MODEL` | Model sesuai dukungan akun dan endpoint penyedia. |
+| `GEMINI_BASE_URL` | Proxy kompatibel OpenAI (opsional). Kunci dan nama model mengikuti proxy; model Speaking harus mendukung audio. |
 | `MINIMAX_API_KEY`, `MINIMAX_BASE_URL`, `MINIMAX_MODEL` | Konfigurasi MiniMax untuk jalur penilaian teks. |
 | `AI_ENGINE_URL` | Alamat layanan Python, secara lokal `http://127.0.0.1:8000`. |
 | `AI_ENGINE_INTERNAL_KEY` | Rahasia komunikasi yang harus sama dengan `INTERNAL_API_KEY` pada AI Engine. |

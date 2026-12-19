@@ -6,25 +6,42 @@ type SpeakingTestRecorderProps = {
   text: string;
   audioUrl: string | null;
   onChange: (text: string, audioUrl: string | null) => void;
+  /** True from the start of a recording until its upload finishes, so the test cannot advance without it. */
   onUploadingChange?: (uploading: boolean) => void;
+  /** Stops an active recording early enough to upload it before the section closes. */
+  isTimeAlmostUp?: boolean;
 };
+
+const UPLOAD_TIMEOUT_MS = 60_000;
+
+// The server checks file contents against the extension, and Safari records mp4 instead of webm.
+function getAudioFormat(mimeType: string): { type: string; extension: string } {
+  if (mimeType.includes("mp4")) return { type: "audio/mp4", extension: "m4a" };
+  if (mimeType.includes("ogg")) return { type: "audio/ogg", extension: "ogg" };
+  return { type: "audio/webm", extension: "webm" };
+}
 
 export default function SpeakingTestRecorder({
   text,
   audioUrl,
   onChange,
   onUploadingChange,
+  isTimeAlmostUp = false,
 }: SpeakingTestRecorderProps) {
+  const [isStarting, setIsStarting] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [isUploadingAudio, setIsUploadingAudio] = useState(false);
+  const [failedRecording, setFailedRecording] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const recognitionRef = useRef<any>(null);
+  const recognitionFailedRef = useRef(false);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const streamRef = useRef<MediaStream | null>(null);
 
+  const isMountedRef = useRef(true);
   const isRecordingRef = useRef(false);
 
   // Keep references to text and audioUrl to avoid re-binding SpeechRecognition on every key stroke
@@ -37,95 +54,142 @@ export default function SpeakingTestRecorder({
   }, [text, audioUrl]);
 
   useEffect(() => {
+    isMountedRef.current = true;
     return () => {
       // Clean up media stream and speech recognition on unmount
-      if (recognitionRef.current) {
-        try {
-          recognitionRef.current.stop();
-        } catch (e) {
-          console.error("Failed to stop speech recognition on unmount:", e);
-        }
-      }
-      if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
-        try {
-          mediaRecorderRef.current.stop();
-        } catch (e) {
-          console.error("Failed to stop media recorder on unmount:", e);
-        }
-      }
-      if (streamRef.current) {
-        streamRef.current.getTracks().forEach((track) => track.stop());
-        streamRef.current = null;
-      }
+      isMountedRef.current = false;
+      isRecordingRef.current = false;
+      stopRecognition();
+      stopRecording();
+      releaseMicrophone();
     };
   }, []);
 
-  async function startRecording() {
-    setError(null);
-    onChange("", null);
-    isRecordingRef.current = true;
-    setIsRecording(true);
+  useEffect(() => {
+    if (isTimeAlmostUp) stopRecording();
+  }, [isTimeAlmostUp]);
 
-    // Initialize speech recognition if not done yet
-    if (!recognitionRef.current && typeof window !== "undefined") {
+  function stopRecognition() {
+    try {
+      recognitionRef.current?.stop();
+    } catch (e) {
+      console.error("Failed to stop speech recognition:", e);
+    }
+  }
+
+  function releaseMicrophone() {
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+  }
+
+  // The recorder's onstop handler resets the state and uploads the audio.
+  function stopRecording() {
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
+      mediaRecorderRef.current.stop();
+    }
+  }
+
+  // Speech recognition only fills in the transcript; it must never end the recording itself.
+  function startRecognition() {
+    recognitionFailedRef.current = false;
+
+    if (!recognitionRef.current) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-      if (SpeechRecognition) {
-        const rec = new SpeechRecognition();
-        rec.continuous = true;
-        rec.interimResults = true;
-        rec.lang = "en-US";
-        
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        rec.onresult = (event: any) => {
-          let finalTranscript = "";
-          for (let i = event.resultIndex; i < event.results.length; ++i) {
-            if (event.results[i].isFinal) {
-              finalTranscript += event.results[i][0].transcript + " ";
-            }
-          }
-          if (finalTranscript) {
-            const updated = textRef.current + finalTranscript;
-            onChange(updated, audioUrlRef.current);
-          }
-        };
+      if (!SpeechRecognition) return;
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        rec.onerror = (event: any) => {
-          console.error("Speech recognition error:", event.error);
-          setIsRecording(false);
-          isRecordingRef.current = false;
-          if (event.error === 'not-allowed') {
-            setError("Akses mikrofon ditolak. Silakan aktifkan izin mikrofon pada browser Anda di sebelah kiri alamat URL (ikon gembok/pengaturan).");
-          } else if (event.error === 'no-speech') {
-            setError("Tidak ada suara yang terdeteksi. Silakan coba berbicara lebih dekat ke mikrofon atau berbicara lebih keras.");
-          } else if (event.error === 'audio-capture') {
-            setError("Perangkat mikrofon tidak terdeteksi. Pastikan mikrofon Anda terhubung dengan benar dan aktif.");
-          } else {
-            setError(`Gagal merekam suara: ${event.error}. Silakan coba lagi atau ketik jawaban langsung sebagai alternatif.`);
+      const rec = new SpeechRecognition();
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.lang = "en-US";
+
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      rec.onresult = (event: any) => {
+        let finalTranscript = "";
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript + " ";
           }
-        };
+        }
+        if (finalTranscript) {
+          const updated = textRef.current + finalTranscript;
+          onChange(updated, audioUrlRef.current);
+        }
+      };
 
-        rec.onend = () => {
-          setIsRecording(false);
-          isRecordingRef.current = false;
-        };
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      rec.onerror = (event: any) => {
+        // Silence is temporary; any other error would repeat on every restart.
+        if (event.error !== "no-speech") {
+          console.warn("Speech recognition unavailable:", event.error);
+          recognitionFailedRef.current = true;
+        }
+      };
 
-        recognitionRef.current = rec;
-      }
+      // Browsers end recognition after a pause, so resume it while audio is still being recorded.
+      rec.onend = () => {
+        if (!isRecordingRef.current || recognitionFailedRef.current) return;
+        try {
+          rec.start();
+        } catch (err) {
+          console.warn("Failed to resume speech recognition:", err);
+        }
+      };
+
+      recognitionRef.current = rec;
     }
 
-    if (recognitionRef.current) {
-      try {
-        recognitionRef.current.start();
-      } catch (err) {
-        console.error("Failed to start speech recognition:", err);
-      }
+    try {
+      recognitionRef.current.start();
+    } catch (err) {
+      console.warn("Failed to start speech recognition:", err);
     }
+  }
+
+  async function uploadRecording(file: File) {
+    setError(null);
+    setFailedRecording(null);
+    setIsUploadingAudio(true);
+    onUploadingChange?.(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const uploadRes = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+        signal: AbortSignal.timeout(UPLOAD_TIMEOUT_MS),
+      });
+      if (!uploadRes.ok) throw new Error(`Audio upload failed: ${uploadRes.status}`);
+
+      const uploadData = await uploadRes.json();
+      onChange(textRef.current, uploadData.url);
+    } catch (uploadErr) {
+      console.error("Error uploading audio file:", uploadErr);
+      setFailedRecording(file);
+      setError("Rekaman belum tersimpan ke server. Periksa koneksi internet Anda, lalu unggah ulang tanpa perlu merekam lagi.");
+    } finally {
+      setIsUploadingAudio(false);
+      onUploadingChange?.(false);
+    }
+  }
+
+  async function startRecording() {
+    setError(null);
+    setFailedRecording(null);
+    setIsStarting(true);
+    onChange("", null);
+    onUploadingChange?.(true);
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
+      if (!isMountedRef.current) {
+        releaseMicrophone();
+        onUploadingChange?.(false);
+        return;
+      }
+
       const mediaRecorder = new MediaRecorder(stream);
       mediaRecorderRef.current = mediaRecorder;
       audioChunksRef.current = [];
@@ -136,63 +200,33 @@ export default function SpeakingTestRecorder({
         }
       };
 
-      mediaRecorder.onstop = async () => {
-        const audioBlob = new Blob(audioChunksRef.current, { type: "audio/webm" });
-        setIsUploadingAudio(true);
-        onUploadingChange?.(true);
-        try {
-          const formData = new FormData();
-          formData.append("file", audioBlob, "recording.webm");
-          
-          const uploadRes = await fetch("/api/upload", {
-            method: "POST",
-            body: formData,
-          });
-          
-          if (uploadRes.ok) {
-            const uploadData = await uploadRes.json();
-            onChange(textRef.current, uploadData.url);
-          } else {
-            console.error("Failed to upload audio file");
-          }
-        } catch (uploadErr) {
-          console.error("Error uploading audio file:", uploadErr);
-        } finally {
-          setIsUploadingAudio(false);
+      mediaRecorder.onstop = () => {
+        isRecordingRef.current = false;
+        setIsRecording(false);
+        stopRecognition();
+        releaseMicrophone();
+
+        if (audioChunksRef.current.length === 0) {
+          setError("Tidak ada suara yang terekam. Periksa mikrofon Anda, lalu rekam ulang.");
           onUploadingChange?.(false);
+          return;
         }
+
+        const { type, extension } = getAudioFormat(mediaRecorder.mimeType);
+        void uploadRecording(new File(audioChunksRef.current, `recording.${extension}`, { type }));
       };
 
       mediaRecorder.start();
+      isRecordingRef.current = true;
+      setIsRecording(true);
+      startRecognition();
     } catch (err) {
       console.error("Failed to start MediaRecorder:", err);
-      if (!recognitionRef.current) {
-        setError("Gagal mengakses mikrofon. Harap berikan izin mikrofon untuk merekam suara.");
-      }
-      setIsRecording(false);
-      isRecordingRef.current = false;
-    }
-  }
-
-  async function stopRecording() {
-    isRecordingRef.current = false;
-    setIsRecording(false);
-
-    if (recognitionRef.current) {
-      try {
-        recognitionRef.current.stop();
-      } catch (e) {
-        console.error("Failed to stop speech recognition:", e);
-      }
-    }
-
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
-      mediaRecorderRef.current.stop();
-    }
-
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach((track) => track.stop());
-      streamRef.current = null;
+      releaseMicrophone();
+      onUploadingChange?.(false);
+      setError("Gagal mengakses mikrofon. Pastikan mikrofon terhubung dan izinnya aktif di browser, lalu coba lagi.");
+    } finally {
+      setIsStarting(false);
     }
   }
 
@@ -225,7 +259,7 @@ export default function SpeakingTestRecorder({
             <button
               type="button"
               onClick={!isRecording ? startRecording : stopRecording}
-              disabled={isUploadingAudio}
+              disabled={isUploadingAudio || isStarting || (isTimeAlmostUp && !isRecording)}
               className={`w-20 h-20 rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-105 cursor-pointer border-0 ${
                 isRecording
                   ? "bg-red-600 text-white animate-pulse"
@@ -255,6 +289,17 @@ export default function SpeakingTestRecorder({
           </p>
         )}
 
+        {failedRecording && (
+          <button
+            type="button"
+            onClick={() => void uploadRecording(failedRecording)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-sm">upload</span>
+            Unggah Ulang Rekaman
+          </button>
+        )}
+
         {audioUrl && !isRecording && (
           <p className="text-xs text-green-600 dark:text-green-400 font-semibold">
             Rekaman suara berhasil disimpan ke server!
@@ -265,7 +310,7 @@ export default function SpeakingTestRecorder({
           Gunakan mikrofon yang berfungsi dengan baik. Ucapkan kalimat di atas dengan lantang dan jelas dalam bahasa Inggris.
         </p>
         
-        {(text || audioUrl) && !isRecording && (
+        {(text || audioUrl) && !isRecording && !isUploadingAudio && (
           <button
             type="button"
             onClick={() => {

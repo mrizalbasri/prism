@@ -9,7 +9,7 @@ PRISM adalah platform berbasis web untuk **Placement Test Bahasa Inggris resmi**
 
 *   **Framework Utama:** Next.js (App Router) v16.2.9 + React v19.2.4
 *   **Basis Data:** PostgreSQL dengan Prisma ORM v7.8.0
-*   **Mesin Kecerdasan Buatan:** Google Gemini API (`gemini-2.0-flash`) & MiniMax API (via TokenRouter)
+*   **Mesin Kecerdasan Buatan:** Google Gemini API (`gemini-3.6-flash`) & MiniMax API (via TokenRouter)
 *   **Sistem Suara:** Web Speech API (TTS/STT bawaan browser) untuk fallback perekaman suara mahasiswa.
 
 ---

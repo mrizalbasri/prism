@@ -76,6 +76,8 @@ export default function StudentTestPage() {
   }
 
   const isTimeUrgent = timeLeft < 120;
+  // Leaves time to upload a recording that is still running when the section ends.
+  const isTimeAlmostUp = timeLeft <= 15;
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50 font-inter text-gray-900 dark:bg-gray-950 dark:text-gray-100">
@@ -136,6 +138,7 @@ export default function StudentTestPage() {
           audioUrlState={audioUrlState}
           setAudioUrlState={setAudioUrlState}
           setIsUploadingAudio={setIsUploadingAudio}
+          isTimeAlmostUp={isTimeAlmostUp}
           listeningGroups={listeningGroups}
           currentListeningGroupIdx={currentListeningGroupIdx}
           setCurrentListeningGroupIdx={setCurrentListeningGroupIdx}

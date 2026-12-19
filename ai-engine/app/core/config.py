@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     LLM_PROVIDER: str = "gemini"
     GEMINI_API_KEY: Union[str, None] = None
     GEMINI_BASE_URL: Union[str, None] = None
-    GEMINI_MODEL: str = "gemini-2.0-flash"
+    GEMINI_MODEL: str = "gemini-3.6-flash"
 
     MINIMAX_API_KEY: Union[str, None] = None
     MINIMAX_BASE_URL: str = "https://api.tokenrouter.com/v1"

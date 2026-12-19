@@ -1,4 +1,5 @@
 import { readScoringAudio } from "@/lib/scoring-audio";
+import { callGeminiProxy, DEFAULT_GEMINI_MODEL, type AudioInput } from "@/lib/gemini";
 import { SectionType } from "@prisma/client";
 import prisma from "@/lib/prisma";
 
@@ -209,11 +210,14 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number, errorMessage = "
   return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timeoutId));
 }
 
+// Scoring runs in the background, and a single assessment already takes about 10 seconds.
+const GEMINI_SCORING_TIMEOUT_MS = 60_000;
+
 async function runGeminiScoringWithFallback(
   scoringPrompt: string,
   preferredModel: string,
-  fallbackModel = "gemini-2.0-flash",
-  audioData?: { data: string; mimeType: string },
+  fallbackModel = DEFAULT_GEMINI_MODEL,
+  audioData?: AudioInput,
 ): Promise<{ score: number; feedback: Record<string, unknown> }> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -222,43 +226,16 @@ async function runGeminiScoringWithFallback(
 
   const baseUrl = process.env.GEMINI_BASE_URL;
 
-  // 1. If GEMINI_BASE_URL is set, route through the custom OpenAI-compatible proxy (for text-only requests)
-  if (baseUrl && !audioData) {
-    const modelToUse = preferredModel;
-    const messages = [
-      {
-        role: "user",
-        content: [] as unknown[]
-      }
-    ];
-
-    messages[0].content.push({
-      type: "text",
-      text: scoringPrompt
+  // 1. If GEMINI_BASE_URL is set, route through the custom OpenAI-compatible proxy
+  if (baseUrl) {
+    const text = await callGeminiProxy({
+      baseUrl,
+      apiKey,
+      model: preferredModel,
+      prompt: scoringPrompt,
+      audio: audioData,
+      timeoutMs: GEMINI_SCORING_TIMEOUT_MS,
     });
-
-    const response = await fetch(`${baseUrl}/chat/completions`, {
-      method: "POST",
-      signal: AbortSignal.timeout(15000),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: modelToUse,
-        messages,
-        temperature: 0.1,
-        stream: false,
-      }),
-    });
-
-    if (!response.ok) {
-      const errText = await response.text();
-      throw new Error(`Gemini Proxy failed: ${response.status} - ${errText}`);
-    }
-
-    const data = await response.json();
-    const text = data.choices[0].message.content || "";
     return parseAiJson(text);
   }
 
@@ -283,10 +260,12 @@ async function runGeminiScoringWithFallback(
       });
     }
     parts.push(scoringPrompt);
-    const primaryResult = await withTimeout(primary.generateContent(parts), 15000, "Primary Gemini model timed out");
+    const primaryResult = await withTimeout(primary.generateContent(parts), GEMINI_SCORING_TIMEOUT_MS, "Primary Gemini model timed out");
     const primaryText = primaryResult.response.text();
     return parseAiJson(primaryText);
   } catch (primaryError) {
+    if (preferredModel === fallbackModel) throw primaryError;
+
     // If requested model is a Live model and not compatible with text endpoint,
     // fallback to a stable text model while preserving feature availability.
     console.warn("Primary model failed, trying fallback model", {
@@ -306,7 +285,7 @@ async function runGeminiScoringWithFallback(
       });
     }
     parts.push(scoringPrompt);
-    const fallbackResult = await withTimeout(fallback.generateContent(parts), 15000, "Fallback Gemini model timed out");
+    const fallbackResult = await withTimeout(fallback.generateContent(parts), GEMINI_SCORING_TIMEOUT_MS, "Fallback Gemini model timed out");
     const fallbackText = fallbackResult.response.text();
     const parsed = parseAiJson(fallbackText);
 
@@ -417,11 +396,11 @@ Return your response in JSON format:
 
     // 2. Fallback to Gemini
     if (process.env.GEMINI_API_KEY) {
-      const modelName = process.env.GEMINI_WRITING_MODEL || "gemini-2.0-flash";
+      const modelName = process.env.GEMINI_WRITING_MODEL || DEFAULT_GEMINI_MODEL;
       return await runGeminiScoringWithFallback(
         scoringPrompt,
         modelName,
-        "gemini-2.0-flash",
+        DEFAULT_GEMINI_MODEL,
       );
     }
 
@@ -450,7 +429,7 @@ You are an English language speaking assessment expert. Score the following stud
 PROMPT:
 ${promptText}
 
-${audioData ? `Please transcribe the audio recording and include it in the "transcript" field of the JSON output.` : `STUDENT TRANSCRIPT:
+${audioData ? `Please transcribe the audio recording and include it in the "transcript" field of the JSON output. If you cannot hear any recording, set "transcript" to an empty string and never invent one.` : `STUDENT TRANSCRIPT:
 ${transcriptText}`}
 
 RUBRIC:
@@ -484,22 +463,24 @@ Return your response in JSON format:
 
   try {
     // 1. Try Gemini first for Speaking
+    let geminiFailure: unknown;
     if (process.env.GEMINI_API_KEY) {
       try {
         const modelName =
           process.env.GEMINI_SPEAKING_MODEL ||
-          "gemini-2.0-flash";
+          DEFAULT_GEMINI_MODEL;
         const result = await runGeminiScoringWithFallback(
           scoringPrompt,
           modelName,
-          "gemini-2.0-flash",
+          DEFAULT_GEMINI_MODEL,
           audioData
         );
         if (audioData && (typeof result.feedback.transcript !== "string" || !result.feedback.transcript.trim())) throw new Error("Audio transcription missing");
         if (!audioData) delete result.feedback.pronunciationScore;
         return result;
       } catch (geminiError) {
-        console.warn("Speaking assessment: Gemini failed, trying MiniMax as fallback...", geminiError);
+        geminiFailure = geminiError;
+        console.warn("Speaking assessment: Gemini failed.", geminiError);
       }
     }
 
@@ -512,7 +493,7 @@ Return your response in JSON format:
       return result;
     }
 
-    throw new Error("No AI API keys configured");
+    throw geminiFailure ?? new Error("No AI API keys configured");
   } catch (error) {
     console.error("AI scoring error:", error);
     throw new Error("Penilaian AI gagal. Jawaban tersimpan dan dapat dinilai ulang.", { cause: error });
