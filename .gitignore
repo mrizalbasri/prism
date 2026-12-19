@@ -76,3 +76,5 @@ ai-engine/models/
 /public/uploads/audio/
 .superpowers/
 COMMIT_COMMANDS.txt
+# Ephemeral output of the semantic review tool
+/semantic-review/
