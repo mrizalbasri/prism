@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   buildCompletionSummary,
@@ -11,6 +11,7 @@ import {
   SECTION_LABELS,
 } from "./testSummary";
 import type { SaveStatus, TestSection as Section } from "./types";
+import { useSectionTimer } from "./useSectionTimer";
 
 export { formatExamClock, SECTION_LABELS };
 
@@ -40,7 +41,6 @@ export function usePlacementTest() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [writingResponse, setWritingResponse] = useState("");
   const [speakingResponse, setSpeakingResponse] = useState("");
-  const [timeLeft, setTimeLeft] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
@@ -52,6 +52,10 @@ export function usePlacementTest() {
   const [warningCount, setWarningCount] = useState(0);
   const [showViolationModal, setShowViolationModal] = useState(false);
   const hasLoadedTestRef = useRef(false);
+  const moveNextRef = useRef<((fromTimeout?: boolean) => Promise<void>) | null>(null);
+  const { timeLeft, startTimer } = useSectionTimer(isUploadingAudio, () => {
+    void moveNextRef.current?.(true);
+  });
 
   const currentSection = sections[sectionIndex];
   const isLastSection = sectionIndex + 1 === sections.length;
@@ -154,7 +158,7 @@ export function usePlacementTest() {
           typeof serverRemaining === "number"
             ? serverRemaining
             : (activeSecData?.durationMinutes ?? 0) * 60;
-        setTimeLeft(initialSeconds);
+        startTimer(initialSeconds);
 
         hasLoadedTestRef.current = true;
         setSaveStatus("saved");
@@ -167,7 +171,7 @@ export function usePlacementTest() {
     }
 
     void bootstrap();
-  }, [router]);
+  }, [router, startTimer]);
 
   useEffect(() => {
     if (isLoading || !currentSection || isSubmitting) return;
@@ -436,28 +440,15 @@ export function usePlacementTest() {
       }
 
       setSectionIndex(nextIndex);
-      setTimeLeft((nextSection.durationMinutes ?? 0) * 60);
+      startTimer((nextSection.durationMinutes ?? 0) * 60);
     },
-    [currentSection, sectionIndex, sections, persist, submitTest]
+    [currentSection, sectionIndex, sections, persist, startTimer, submitTest]
   );
 
-  useEffect(() => {
-    if (isLoading || !currentSection) return;
-
-    const timer = window.setInterval(() => {
-      setTimeLeft((previous) => {
-        if (previous <= 1) {
-          window.clearInterval(timer);
-          void moveNext(true);
-          return 0;
-        }
-
-        return previous - 1;
-      });
-    }, 1000);
-
-    return () => window.clearInterval(timer);
-  }, [currentSection, isLoading, moveNext]);
+  // The timer is created before moveNext, which restarts it for the next section.
+  useLayoutEffect(() => {
+    moveNextRef.current = moveNext;
+  }, [moveNext]);
 
   const completionSummary = useMemo(
     () =>
