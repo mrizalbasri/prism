@@ -19,6 +19,7 @@ type QuestionPanelProps = {
   audioUrlState: string | null;
   setAudioUrlState: Dispatch<SetStateAction<string | null>>;
   setIsUploadingAudio: Dispatch<SetStateAction<boolean>>;
+  isTimeAlmostUp: boolean;
   listeningGroups: ListeningGroup[];
   currentListeningGroupIdx: number;
   setCurrentListeningGroupIdx: Dispatch<SetStateAction<number>>;
@@ -88,6 +89,7 @@ export default function QuestionPanel({
   audioUrlState,
   setAudioUrlState,
   setIsUploadingAudio,
+  isTimeAlmostUp,
   listeningGroups,
   currentListeningGroupIdx,
   setCurrentListeningGroupIdx,
@@ -197,6 +199,7 @@ export default function QuestionPanel({
                   setAudioUrlState(url);
                 }}
                 onUploadingChange={setIsUploadingAudio}
+                isTimeAlmostUp={isTimeAlmostUp}
               />
             )}
           </div>

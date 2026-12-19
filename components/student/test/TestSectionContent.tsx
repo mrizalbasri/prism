@@ -17,6 +17,7 @@ type TestSectionContentProps = {
   audioUrlState: string | null;
   setAudioUrlState: Dispatch<SetStateAction<string | null>>;
   setIsUploadingAudio: Dispatch<SetStateAction<boolean>>;
+  isTimeAlmostUp: boolean;
   listeningGroups: ListeningGroup[];
   currentListeningGroupIdx: number;
   setCurrentListeningGroupIdx: Dispatch<SetStateAction<number>>;
@@ -37,6 +38,7 @@ export default function TestSectionContent({
   audioUrlState,
   setAudioUrlState,
   setIsUploadingAudio,
+  isTimeAlmostUp,
   listeningGroups,
   currentListeningGroupIdx,
   setCurrentListeningGroupIdx,
@@ -58,6 +60,7 @@ export default function TestSectionContent({
         audioUrlState={audioUrlState}
         setAudioUrlState={setAudioUrlState}
         setIsUploadingAudio={setIsUploadingAudio}
+        isTimeAlmostUp={isTimeAlmostUp}
         listeningGroups={listeningGroups}
         currentListeningGroupIdx={currentListeningGroupIdx}
         setCurrentListeningGroupIdx={setCurrentListeningGroupIdx}
