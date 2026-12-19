@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { callGeminiProxy, DEFAULT_GEMINI_MODEL } from "@/lib/gemini";
+import { callGeminiProxy, DEFAULT_GEMINI_MODEL } from "@/lib/ai-client";
 import { getCurrentUserFromRequest } from "@/lib/auth";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { SectionType } from "@prisma/client";

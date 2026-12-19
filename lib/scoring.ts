@@ -1,5 +1,5 @@
 import { readScoringAudio } from "@/lib/scoring-audio";
-import { callGeminiProxy, DEFAULT_GEMINI_MODEL, type AudioInput } from "@/lib/gemini";
+import { callGeminiProxy, DEFAULT_GEMINI_MODEL, type AudioInput } from "@/lib/ai-client";
 import { SectionType } from "@prisma/client";
 import prisma from "@/lib/prisma";
 

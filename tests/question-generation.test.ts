@@ -5,7 +5,7 @@ const auth = vi.hoisted(() => ({ role: "ADMIN" }));
 vi.mock("@/lib/auth", () => ({ getCurrentUserFromRequest: vi.fn(async () => ({ id: "1", role: auth.role })) }));
 
 import { POST } from "@/app/api/admin/questions/generate/route";
-import { DEFAULT_GEMINI_MODEL } from "@/lib/gemini";
+import { DEFAULT_GEMINI_MODEL } from "@/lib/ai-client";
 
 const AUDIO_URL = "https://files.invalid/talk.mp3";
 const questions = [{ questionText: "Q", options: ["a", "b", "c", "d"], correctAnswer: "a", explanation: "x" }];
