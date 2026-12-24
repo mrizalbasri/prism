@@ -1,5 +1,5 @@
 .prism-landing .landing-final-section {
-  padding-block: clamp(4rem, 7vw, 6rem) clamp(1.5rem, 3vw, 2.5rem);
+  padding-block: var(--section-space) clamp(2.5rem, 5vw, 4rem);
 }
 
 .prism-landing .final-poster {
@@ -18,17 +18,17 @@
 .prism-landing .final-copy {
   position: relative;
   z-index: 1;
-  padding: clamp(2rem, 4.5vw, 4rem);
+  padding: clamp(2.5rem, 6vw, 5.25rem) clamp(2rem, 5vw, 4.5rem);
   padding-inline-end: 0;
 }
 
 .prism-landing .final-poster h2 {
   font-size: clamp(2.1rem, 1.35rem + 2.4vw, 3.25rem);
-  line-height: 1.04;
+  line-height: 1.12;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.022em;
   text-wrap: balance;
-  margin-block: 0 1.05rem;
+  margin-block: 0 1.5rem;
 }
 
 .prism-landing .final-heading-accent {
@@ -47,7 +47,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 1.75rem;
+  margin-top: 2.5rem;
 }
 
 .prism-landing .final-art {
@@ -75,7 +75,7 @@
 }
 
 .prism-landing .landing-footer {
-  padding-block: 3rem 2rem;
+  padding-block: 4rem 2.5rem;
 }
 
 .prism-landing .footer-top {
@@ -83,7 +83,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 2rem;
-  padding-bottom: 2rem;
+  padding-bottom: 3rem;
 }
 
 /* logo.webp has transparent padding on its left side */
@@ -123,7 +123,7 @@
   justify-content: space-between;
   gap: 1rem;
   border-top: 1px solid var(--landing-line);
-  padding-top: 1.5rem;
+  padding-top: 2rem;
   color: var(--landing-subtle);
   font-size: 0.78rem;
   line-height: 1.6;

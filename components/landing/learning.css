@@ -7,7 +7,7 @@
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.95fr);
   gap: 2rem 4rem;
   align-items: end;
-  margin-bottom: 2.75rem;
+  margin-bottom: 4rem;
 }
 
 .prism-landing .learning-section .section-heading h2 {
@@ -17,7 +17,7 @@
 .prism-landing .learning-modules {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 2rem;
 }
 
 .prism-landing .learning-module {
@@ -31,8 +31,8 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  min-height: 104px;
-  padding: 1rem 1.5rem;
+  min-height: 128px;
+  padding: 1.25rem 1.85rem;
 }
 
 .prism-landing .module-label {
@@ -44,7 +44,7 @@
 }
 
 .prism-landing .module-body {
-  padding: 1.35rem 1.5rem 1.6rem;
+  padding: 1.85rem 1.85rem 2.25rem;
 }
 
 .prism-landing .learning-module h3 {
@@ -53,30 +53,39 @@
   line-height: 1.25;
   letter-spacing: -0.015em;
   color: var(--landing-ink);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.75rem;
 }
 
 .prism-landing .module-desc {
   font-size: 0.94rem;
-  line-height: 1.62;
+  line-height: 1.72;
   color: var(--landing-muted);
 }
 
 .prism-landing .learning-flow {
   list-style: none;
   padding: 0;
-  margin: 2.5rem 0 0;
+  margin: 4.5rem 0 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 2rem;
 }
 
 .prism-landing .learning-flow li {
   display: flex;
   align-items: baseline;
   gap: 0.6rem;
-  padding-top: 1rem;
-  border-top: 2px solid var(--landing-ink);
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+.prism-landing .learning-flow li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--landing-ink);
+  transform-origin: left;
 }
 
 .prism-landing .learning-flow li span {
@@ -104,7 +113,7 @@
   .prism-landing .section-heading {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.1rem;
-    margin-bottom: 2rem;
+    margin-bottom: 2.75rem;
   }
 
   .prism-landing .learning-modules,

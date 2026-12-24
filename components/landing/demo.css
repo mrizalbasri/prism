@@ -2,13 +2,13 @@
   display: grid;
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   align-items: start;
-  gap: clamp(2.5rem, 5vw, 5rem);
+  gap: clamp(3.5rem, 7.5vw, 7rem);
 }
 
 .prism-landing .demo-note {
   max-inline-size: 46ch;
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
   border-top: 1px solid var(--landing-line-strong);
   font-size: 0.92rem;
   line-height: 1.65;
@@ -17,13 +17,13 @@
 
 .prism-landing .writing-demo-stage {
   border-radius: 1.5rem;
-  padding: clamp(0.9rem, 2vw, 1.35rem);
+  padding: clamp(0.9rem, 2vw, 1.6rem);
   background: #ffe3ad;
 }
 
 .prism-landing .writing-demo {
   min-width: 0;
-  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  padding: clamp(1.5rem, 3vw, 2.35rem);
   border-radius: 1rem;
   background: var(--landing-surface);
 }
@@ -34,7 +34,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.25rem 1.5rem;
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.6rem;
 }
 
 .prism-landing .demo-heading strong {
@@ -52,28 +52,41 @@
 }
 
 .prism-landing .demo-sample-rail button {
+  position: relative;
   min-height: 40px;
   border: 0;
-  border-bottom: 2px solid transparent;
   padding: 0.3rem 0;
   background: transparent;
   color: var(--landing-muted);
   font-size: 0.86rem;
   font-weight: 600;
-  transition: color 150ms ease-out, border-color 150ms ease-out;
+  transition: color 200ms ease-out;
 }
 
-.prism-landing .demo-sample-rail button:hover,
-.prism-landing .demo-sample-rail button[aria-pressed="true"] {
-  border-color: var(--landing-ink);
+.prism-landing .demo-sample-rail button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--landing-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.prism-landing .demo-sample-rail button:is(:hover, [aria-pressed="true"]) {
   color: var(--landing-ink);
 }
 
+.prism-landing .demo-sample-rail button:is(:hover, [aria-pressed="true"])::after {
+  transform: none;
+}
+
 .prism-landing .demo-draft-card {
-  padding: 1.2rem 1.3rem;
+  padding: 1.6rem 1.7rem;
   border-radius: 0.85rem;
   background: var(--landing-paper);
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .prism-landing .demo-draft-meta {
@@ -82,7 +95,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.25rem 0.75rem;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.9rem;
   font-size: 0.86rem;
   color: var(--landing-subtle);
 }
@@ -123,7 +136,7 @@
 }
 
 .prism-landing .demo-corrected-box {
-  padding: 1.15rem 1.25rem;
+  padding: 1.5rem 1.6rem;
   border-radius: 0.85rem;
   background: var(--landing-soft);
 }
@@ -167,7 +180,7 @@
 }
 
 .prism-landing .demo-correction-list li {
-  padding-block: 0.95rem;
+  padding-block: 1.35rem;
 }
 
 .prism-landing .demo-correction-list li + li {
@@ -211,12 +224,12 @@
   font-size: 0.9rem;
   line-height: 1.62;
   color: var(--landing-muted);
-  margin-top: 0.4rem;
+  margin-top: 0.65rem;
 }
 
 .prism-landing .demo-signup {
-  margin-top: 1.25rem;
-  padding-top: 1.05rem;
+  margin-top: 1.75rem;
+  padding-top: 1.4rem;
   border-top: 1px solid var(--landing-line);
   font-size: 0.83rem;
   line-height: 1.6;
@@ -239,7 +252,7 @@
 
 @media (max-width: 1100px) {
   .prism-landing .demo-layout {
-    gap: 2.5rem;
+    gap: 3.5rem;
   }
 }
 
@@ -254,14 +267,14 @@
   .prism-landing .demo-result {
     opacity: 1;
     translate: 0 0;
-    transition: opacity 200ms ease-out, translate 220ms cubic-bezier(0.23, 1, 0.32, 1);
+    transition: opacity 360ms ease-out, translate 460ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @starting-style {
     .prism-landing .demo-draft-card,
     .prism-landing .demo-result {
       opacity: 0;
-      translate: 0 8px;
+      translate: 20px 0;
     }
   }
 }
