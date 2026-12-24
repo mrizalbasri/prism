@@ -6,6 +6,7 @@ import Link from "next/link";
 import Logo from "@/components/ui/Logo";
 import { RadarChart } from "@/components/student/RadarChart";
 import { WelcomeOverlay } from "@/components/student/WelcomeOverlay";
+import { ScoringNotice, type ScoringStatus } from "@/components/student/ScoringNotice";
 import { TokenForm } from "@/components/student/TokenForm";
 import { StudyModules } from "@/components/student/StudyModules";
 import { StatsSection } from "@/components/student/StatsSection";
@@ -43,6 +44,7 @@ export default function StudentDashboardPage() {
   const [result, setResult] = useState<Result | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [showWelcome, setShowWelcome] = useState(false);
+  const [scoringStatus, setScoringStatus] = useState<ScoringStatus | null>(null);
   const [tokenInput, setTokenInput] = useState("");
   const [isStartingRetake, setIsStartingRetake] = useState(false);
   const [tokenError, setTokenError] = useState<string | null>(null);
@@ -75,6 +77,11 @@ export default function StudentDashboardPage() {
           const resultData = await resultRes.json();
           if (resultData.hasResult && resultData.result) {
             setResult(resultData.result);
+          } else if (
+            ["SUBMITTED", "PROCESSING"].includes(resultData.status) ||
+            (resultData.status === "FAILED" && !userData.user.allowRetake)
+          ) {
+            setScoringStatus(resultData.status === "FAILED" ? "failed" : "processing");
           } else {
             // Show welcome screen instead of auto-redirect
             setShowWelcome(true);
@@ -228,6 +235,7 @@ export default function StudentDashboardPage() {
         {!result && showWelcome && (
           <WelcomeOverlay onStartTest={() => router.push('/student/test')} />
         )}
+        {scoringStatus && <ScoringNotice status={scoringStatus} />}
 
         {/* 2. KONDISI SUDAH TES: Tampilkan Hasil Ujian */}
         {result && (

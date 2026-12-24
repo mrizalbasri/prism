@@ -101,3 +101,16 @@ it("stops waiting for an upload before the server's grace period ends", async ()
   await advance(5_000);
   expect(completedSaves()).toHaveLength(2);
 });
+
+it.each([
+  ["the reason from the server", { error: "Tes Anda sedang dinilai." }, 403, "Tes Anda sedang dinilai."],
+  ["a general message without a reason", null, 500, "Gagal memulai tes. Coba muat ulang halaman."],
+])("shows %s when the test cannot start", async (_, body, status, message) => {
+  fetcher.mockImplementation(async () => new Response(body && JSON.stringify(body), { status }));
+  const { result } = renderHook(() => usePlacementTest());
+  await advance(0);
+
+  expect(result.current.error).toBe(message);
+  expect(result.current.isLoading).toBe(false);
+  expect(fetcher).toHaveBeenCalledTimes(1);
+});
