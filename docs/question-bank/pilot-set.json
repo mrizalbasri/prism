@@ -1,0 +1,926 @@
+{
+  "questions": [
+    {
+      "sectionType": "VOCABULARY",
+      "difficulty": "EASY",
+      "questionText": "Choose the word that best completes the sentence: \"I am very _____. Can I have some water, please?\"",
+      "options": [
+        "angry",
+        "thirsty",
+        "hungry",
+        "busy"
+      ],
+      "correctAnswer": "thirsty",
+      "explanation": "Someone who is \"thirsty\" needs something to drink.",
+      "metadata": {
+        "topic": "General and Campus Life",
+        "skill": "Context Clues",
+        "targetLevel": "A1"
+      }
+    },
+    {
+      "sectionType": "VOCABULARY",
+      "difficulty": "EASY",
+      "questionText": "Choose the word that best completes the sentence: \"We usually have _____ at seven in the morning before we go to class.\"",
+      "options": [
+        "dessert",
+        "dinner",
+        "lunch",
+        "breakfast"
+      ],
+      "correctAnswer": "breakfast",
+      "explanation": "\"Breakfast\" is the morning meal.",
+      "metadata": {
+        "topic": "General and Campus Life",
+        "skill": "Context Clues",
+        "targetLevel": "A1"
+      }
+    },
+    {
+      "sectionType": "VOCABULARY",
+      "difficulty": "EASY",
+      "questionText": "Choose the word that best completes the sentence: \"I need to _____ a book from the library for two weeks.\"",
+      "options": [
+        "lend",
+        "sell",
+        "buy",
+        "borrow"
+      ],
+      "correctAnswer": "borrow",
+      "explanation": "You \"borrow\" something from someone; the owner \"lends\" it.",
+      "metadata": {
+        "topic": "General and Campus Life",
+        "skill": "Word Choice",
+        "targetLevel": "A2"
+      }
+    },
+    {
+      "sectionType": "VOCABULARY",
+      "difficulty": "EASY",
+      "questionText": "Choose the word that best completes the sentence: \"This bag is too _____. I cannot lift it.\"",
+      "options": [
+        "light",
+        "empty",
+        "heavy",
+        "cheap"
+      ],
+      "correctAnswer": "heavy",
+      "explanation": "Something \"heavy\" is difficult to lift.",
+      "metadata": {
+        "topic": "General and Campus Life",
+        "skill": "Context Clues",
+        "targetLevel": "A2"
+      }
+    },
+    {
+      "sectionType": "VOCABULARY",
+      "difficulty": "EASY",
+      "questionText": "Choose the word that best completes the sentence: \"How much did you _____ on food last month?\"",
+      "options": [
+        "pay",
+        "cost",
+        "buy",
+        "spend"
+      ],
+      "correctAnswer": "spend",
+      "explanation": "We \"spend\" money \"on\" something.",
+      "metadata": {
+        "topic": "General and Campus Life",
+        "skill": "Collocation",
+        "targetLevel": "A2"
+      }
+    },
+    {
+      "sectionType": "VOCABULARY",
+      "difficulty": "MEDIUM",
+      "questionText": "Choose the word that best completes the sentence: \"The weather was awful, so they decided to _____ the outdoor concert until next week.\"",
+      "options": [
+        "postpone",
+        "refuse",
+        "cancel",
+        "prevent"
+      ],
+      "correctAnswer": "postpone",
+      "explanation": "To \"postpone\" means to move an event to a later time; \"cancel\" does not fit with \"until next week\".",
+      "metadata": {
+        "topic": "General and Campus Life",
+        "skill": "Word Choice",
+        "targetLevel": "B1"
+      }
+    },
+    {
+      "sectionType": "VOCABULARY",
+      "difficulty": "MEDIUM",
+      "questionText": "Choose the word that best completes the sentence: \"I could not _____ to buy a new laptop, so I repaired my old one.\"",
+      "options": [
+        "allow",
+        "spend",
+        "afford",
+        "accept"
+      ],
+      "correctAnswer": "afford",
+      "explanation": "To \"afford\" something means to have enough money for it.",
+      "metadata": {
+        "topic": "General and Campus Life",
+        "skill": "Word Choice",
+        "targetLevel": "B1"
+      }
+    },
+    {
+      "sectionType": "VOCABULARY",
+      "difficulty": "MEDIUM",
+      "questionText": "Choose the word that best completes the sentence: \"The university has _____ a new policy that limits the use of plastic on campus.\"",
+      "options": [
+        "produced",
+        "introduced",
+        "discovered",
+        "invented"
+      ],
+      "correctAnswer": "introduced",
+      "explanation": "We \"introduce\" a policy when we bring it into use.",
+      "metadata": {
+        "topic": "General and Campus Life",
+        "skill": "Collocation",
+        "targetLevel": "B2"
+      }
+    },
+    {
+      "sectionType": "VOCABULARY",
+      "difficulty": "MEDIUM",
+      "questionText": "Choose the option closest in meaning to \"reluctant\": \"Many students were reluctant to speak in front of the class.\"",
+      "options": [
+        "unwilling",
+        "expected",
+        "eager",
+        "unable"
+      ],
+      "correctAnswer": "unwilling",
+      "explanation": "A \"reluctant\" person does not want to do something.",
+      "metadata": {
+        "topic": "General and Campus Life",
+        "skill": "Word Relationships",
+        "targetLevel": "B2"
+      }
+    },
+    {
+      "sectionType": "VOCABULARY",
+      "difficulty": "MEDIUM",
+      "questionText": "Choose the word that best completes the sentence: \"Online courses are convenient, but they also have some _____, such as limited contact with lecturers.\"",
+      "options": [
+        "advantages",
+        "requests",
+        "remedies",
+        "drawbacks"
+      ],
+      "correctAnswer": "drawbacks",
+      "explanation": "A \"drawback\" is a disadvantage.",
+      "metadata": {
+        "topic": "General and Campus Life",
+        "skill": "Context Clues",
+        "targetLevel": "B2"
+      }
+    },
+    {
+      "sectionType": "VOCABULARY",
+      "difficulty": "HARD",
+      "questionText": "Choose the word that best completes the sentence: \"The evidence is far from _____; further research is needed before any claim can be made.\"",
+      "options": [
+        "elusive",
+        "conclusive",
+        "inclusive",
+        "exclusive"
+      ],
+      "correctAnswer": "conclusive",
+      "explanation": "\"Conclusive\" evidence proves that something is true.",
+      "metadata": {
+        "topic": "General and Campus Life",
+        "skill": "Word Choice",
+        "targetLevel": "C1"
+      }
+    },
+    {
+      "sectionType": "VOCABULARY",
+      "difficulty": "HARD",
+      "questionText": "Choose the word that best completes the sentence: \"The committee reached a _____ agreement; the final details still have to be confirmed.\"",
+      "options": [
+        "tentative",
+        "lucrative",
+        "binding",
+        "definitive"
+      ],
+      "correctAnswer": "tentative",
+      "explanation": "A \"tentative\" agreement is not yet certain or final.",
+      "metadata": {
+        "topic": "General and Campus Life",
+        "skill": "Context Clues",
+        "targetLevel": "C1"
+      }
+    },
+    {
+      "sectionType": "VOCABULARY",
+      "difficulty": "HARD",
+      "questionText": "Choose the word that best completes the sentence: \"The minister's speech was deliberately _____, leaving listeners unsure what she actually supported.\"",
+      "options": [
+        "autonomous",
+        "unanimous",
+        "ambiguous",
+        "meticulous"
+      ],
+      "correctAnswer": "ambiguous",
+      "explanation": "An \"ambiguous\" statement can be understood in more than one way.",
+      "metadata": {
+        "topic": "General and Campus Life",
+        "skill": "Word Choice",
+        "targetLevel": "C1"
+      }
+    },
+    {
+      "sectionType": "VOCABULARY",
+      "difficulty": "HARD",
+      "questionText": "Choose the word that best completes the sentence: \"Funding was cut, which severely _____ the team's ability to complete the project.\"",
+      "options": [
+        "hampered",
+        "hastened",
+        "harnessed",
+        "bolstered"
+      ],
+      "correctAnswer": "hampered",
+      "explanation": "To \"hamper\" means to make something difficult to do.",
+      "metadata": {
+        "topic": "General and Campus Life",
+        "skill": "Academic Vocabulary",
+        "targetLevel": "C1"
+      }
+    },
+    {
+      "sectionType": "VOCABULARY",
+      "difficulty": "HARD",
+      "questionText": "Choose the word that best completes the sentence: \"The new evidence _____ a theory that had been accepted for decades, forcing researchers to abandon it.\"",
+      "options": [
+        "reiterated",
+        "refuted",
+        "epitomised",
+        "corroborated"
+      ],
+      "correctAnswer": "refuted",
+      "explanation": "To \"refute\" a theory means to prove that it is wrong.",
+      "metadata": {
+        "topic": "General and Campus Life",
+        "skill": "Academic Vocabulary",
+        "targetLevel": "C2"
+      }
+    },
+    {
+      "sectionType": "GRAMMAR",
+      "difficulty": "EASY",
+      "questionText": "Choose the option that best completes the sentence: \"She _____ to campus by bus every day.\"",
+      "options": [
+        "gone",
+        "go",
+        "goes",
+        "going"
+      ],
+      "correctAnswer": "goes",
+      "explanation": "Use \"goes\" with \"she\" for a routine.",
+      "metadata": {
+        "topic": "Grammar",
+        "skill": "Present Simple",
+        "targetLevel": "A1"
+      }
+    },
+    {
+      "sectionType": "GRAMMAR",
+      "difficulty": "EASY",
+      "questionText": "Choose the option that best completes the sentence: \"There _____ two computers in this room.\"",
+      "options": [
+        "be",
+        "are",
+        "has",
+        "is"
+      ],
+      "correctAnswer": "are",
+      "explanation": "Use \"there are\" with a plural noun.",
+      "metadata": {
+        "topic": "Grammar",
+        "skill": "There is / There are",
+        "targetLevel": "A1"
+      }
+    },
+    {
+      "sectionType": "GRAMMAR",
+      "difficulty": "EASY",
+      "questionText": "Choose the option that best completes the sentence: \"We _____ a film together last night.\"",
+      "options": [
+        "watched",
+        "watch",
+        "have watched",
+        "are watching"
+      ],
+      "correctAnswer": "watched",
+      "explanation": "\"Last night\" is a finished time, so the past simple is needed.",
+      "metadata": {
+        "topic": "Grammar",
+        "skill": "Past Simple",
+        "targetLevel": "A2"
+      }
+    },
+    {
+      "sectionType": "GRAMMAR",
+      "difficulty": "EASY",
+      "questionText": "Choose the option that best completes the sentence: \"My new room is _____ than my old one.\"",
+      "options": [
+        "more big",
+        "bigger",
+        "big",
+        "biggest"
+      ],
+      "correctAnswer": "bigger",
+      "explanation": "Short adjectives form the comparative with \"-er\".",
+      "metadata": {
+        "topic": "Grammar",
+        "skill": "Comparatives",
+        "targetLevel": "A2"
+      }
+    },
+    {
+      "sectionType": "GRAMMAR",
+      "difficulty": "EASY",
+      "questionText": "Choose the option that best completes the sentence: \"I was tired, _____ I went to bed early.\"",
+      "options": [
+        "because",
+        "so",
+        "but",
+        "although"
+      ],
+      "correctAnswer": "so",
+      "explanation": "\"So\" introduces a result.",
+      "metadata": {
+        "topic": "Grammar",
+        "skill": "Conjunctions",
+        "targetLevel": "A2"
+      }
+    },
+    {
+      "sectionType": "GRAMMAR",
+      "difficulty": "MEDIUM",
+      "questionText": "Choose the option that best completes the sentence: \"If it rains tomorrow, we _____ the event indoors.\"",
+      "options": [
+        "will hold",
+        "have held",
+        "held",
+        "had held"
+      ],
+      "correctAnswer": "will hold",
+      "explanation": "A likely future condition uses \"if\" + present, then \"will\".",
+      "metadata": {
+        "topic": "Grammar",
+        "skill": "First Conditional",
+        "targetLevel": "B1"
+      }
+    },
+    {
+      "sectionType": "GRAMMAR",
+      "difficulty": "MEDIUM",
+      "questionText": "Choose the option that best completes the sentence: \"She has worked here _____ 2021.\"",
+      "options": [
+        "during",
+        "until",
+        "since",
+        "for"
+      ],
+      "correctAnswer": "since",
+      "explanation": "\"Since\" is used with the starting point of a period.",
+      "metadata": {
+        "topic": "Grammar",
+        "skill": "Present Perfect",
+        "targetLevel": "B1"
+      }
+    },
+    {
+      "sectionType": "GRAMMAR",
+      "difficulty": "MEDIUM",
+      "questionText": "Choose the option that best completes the sentence: \"The library _____ at the moment, so students are using the hall instead.\"",
+      "options": [
+        "renovates",
+        "has renovated",
+        "is being renovated",
+        "is renovating"
+      ],
+      "correctAnswer": "is being renovated",
+      "explanation": "The library receives the action, and the action is in progress.",
+      "metadata": {
+        "topic": "Grammar",
+        "skill": "Passive Voice",
+        "targetLevel": "B1"
+      }
+    },
+    {
+      "sectionType": "GRAMMAR",
+      "difficulty": "MEDIUM",
+      "questionText": "Choose the option that best completes the sentence: \"He asked me where _____.\"",
+      "options": [
+        "did I park the car",
+        "had I parked the car",
+        "do I park the car",
+        "I had parked the car"
+      ],
+      "correctAnswer": "I had parked the car",
+      "explanation": "Reported questions use statement word order.",
+      "metadata": {
+        "topic": "Grammar",
+        "skill": "Reported Questions",
+        "targetLevel": "B2"
+      }
+    },
+    {
+      "sectionType": "GRAMMAR",
+      "difficulty": "MEDIUM",
+      "questionText": "Choose the option that best completes the sentence: \"The lecturer, _____ book won an award last year, will speak at the event.\"",
+      "options": [
+        "whose",
+        "who",
+        "whom",
+        "which"
+      ],
+      "correctAnswer": "whose",
+      "explanation": "\"Whose\" shows possession.",
+      "metadata": {
+        "topic": "Grammar",
+        "skill": "Relative Clauses",
+        "targetLevel": "B2"
+      }
+    },
+    {
+      "sectionType": "GRAMMAR",
+      "difficulty": "HARD",
+      "questionText": "Choose the option that best completes the sentence: \"Had I known about the scholarship, I _____ for it last year.\"",
+      "options": [
+        "had applied",
+        "would apply",
+        "will apply",
+        "would have applied"
+      ],
+      "correctAnswer": "would have applied",
+      "explanation": "An unreal past condition needs \"would have\" + past participle.",
+      "metadata": {
+        "topic": "Grammar",
+        "skill": "Third Conditional",
+        "targetLevel": "C1"
+      }
+    },
+    {
+      "sectionType": "GRAMMAR",
+      "difficulty": "HARD",
+      "questionText": "Choose the option that best completes the sentence: \"Not only _____ the deadline, but he also lost the file.\"",
+      "options": [
+        "he did miss",
+        "he missed",
+        "did he miss",
+        "he had missed"
+      ],
+      "correctAnswer": "did he miss",
+      "explanation": "\"Not only\" at the start of a clause requires inversion.",
+      "metadata": {
+        "topic": "Grammar",
+        "skill": "Inversion",
+        "targetLevel": "C1"
+      }
+    },
+    {
+      "sectionType": "GRAMMAR",
+      "difficulty": "HARD",
+      "questionText": "Choose the option that best completes the sentence: \"The committee insisted that the report _____ before the end of the day.\"",
+      "options": [
+        "be submitted",
+        "being submitted",
+        "to be submitted",
+        "submitting"
+      ],
+      "correctAnswer": "be submitted",
+      "explanation": "A demand with \"insist that\" can take the base form \"be\".",
+      "metadata": {
+        "topic": "Grammar",
+        "skill": "Subjunctive",
+        "targetLevel": "C1"
+      }
+    },
+    {
+      "sectionType": "GRAMMAR",
+      "difficulty": "HARD",
+      "questionText": "Choose the option that best completes the sentence: \"Under no circumstances _____ the exam room before the signal is given.\"",
+      "options": [
+        "students are leaving",
+        "may students leave",
+        "students may leave",
+        "students should leave"
+      ],
+      "correctAnswer": "may students leave",
+      "explanation": "A negative expression at the start requires inversion.",
+      "metadata": {
+        "topic": "Grammar",
+        "skill": "Inversion",
+        "targetLevel": "C1"
+      }
+    },
+    {
+      "sectionType": "GRAMMAR",
+      "difficulty": "HARD",
+      "questionText": "Choose the option that best completes the sentence: \"So complex _____ that even the experts disagreed about its meaning.\"",
+      "options": [
+        "the text being",
+        "the text was",
+        "did the text",
+        "was the text"
+      ],
+      "correctAnswer": "was the text",
+      "explanation": "\"So\" + adjective at the start requires inversion with \"be\".",
+      "metadata": {
+        "topic": "Grammar",
+        "skill": "Inversion",
+        "targetLevel": "C2"
+      }
+    },
+    {
+      "sectionType": "READING",
+      "difficulty": "EASY",
+      "questionText": "Why does Dina walk to class now?",
+      "options": [
+        "She wants to save money.",
+        "Her friend has no bicycle.",
+        "She moved to a new room.",
+        "Her bicycle is broken."
+      ],
+      "correctAnswer": "Her bicycle is broken.",
+      "explanation": "Her bicycle broke last month.",
+      "metadata": {
+        "topic": "Dina walks to class",
+        "passage": "Dina is a first-year student. She lives in a small room near the campus. Last month, her bicycle broke, so now she walks to class every morning. The walk takes twenty minutes. At first, Dina did not like it because she had to wake up earlier. Now she enjoys it. She often meets her friend Raka on the way, and they practise English together. Dina still wants to repair her bicycle, but she plans to use it only when she is late.",
+        "skill": "Detail",
+        "targetLevel": "A2"
+      }
+    },
+    {
+      "sectionType": "READING",
+      "difficulty": "EASY",
+      "questionText": "Why did Dina dislike walking at first?",
+      "options": [
+        "She had nobody to talk to.",
+        "She had to get up earlier.",
+        "The weather was too hot.",
+        "The road was dangerous."
+      ],
+      "correctAnswer": "She had to get up earlier.",
+      "explanation": "The text says she had to wake up earlier.",
+      "metadata": {
+        "topic": "Dina walks to class",
+        "passage": "Dina is a first-year student. She lives in a small room near the campus. Last month, her bicycle broke, so now she walks to class every morning. The walk takes twenty minutes. At first, Dina did not like it because she had to wake up earlier. Now she enjoys it. She often meets her friend Raka on the way, and they practise English together. Dina still wants to repair her bicycle, but she plans to use it only when she is late.",
+        "skill": "Detail",
+        "targetLevel": "A2"
+      }
+    },
+    {
+      "sectionType": "READING",
+      "difficulty": "EASY",
+      "questionText": "When does Dina plan to use her bicycle?",
+      "options": [
+        "At the weekend",
+        "When she is late",
+        "When it is raining",
+        "Every morning"
+      ],
+      "correctAnswer": "When she is late",
+      "explanation": "The last sentence gives this plan.",
+      "metadata": {
+        "topic": "Dina walks to class",
+        "passage": "Dina is a first-year student. She lives in a small room near the campus. Last month, her bicycle broke, so now she walks to class every morning. The walk takes twenty minutes. At first, Dina did not like it because she had to wake up earlier. Now she enjoys it. She often meets her friend Raka on the way, and they practise English together. Dina still wants to repair her bicycle, but she plans to use it only when she is late.",
+        "skill": "Detail",
+        "targetLevel": "A2"
+      }
+    },
+    {
+      "sectionType": "READING",
+      "difficulty": "MEDIUM",
+      "questionText": "What happened during the first month?",
+      "options": [
+        "The project was cancelled.",
+        "Few students used the floor.",
+        "The library bought dictionaries.",
+        "The lockers were all full."
+      ],
+      "correctAnswer": "Few students used the floor.",
+      "explanation": "The floor was almost empty.",
+      "metadata": {
+        "topic": "A phone-free floor",
+        "passage": "Two years ago, a university library turned its second floor into a phone-free area. Students had to leave their phones in lockers before entering. Many complained, and during the first month the floor was almost empty. The librarians considered ending the project, but they decided to continue until the end of the semester. By then, the floor had become the busiest part of the building. In a survey, most users said that they finished their reading faster there. However, some students stopped coming because they needed their phones to translate difficult words. In response, the library bought twenty electronic dictionaries that can be borrowed at the entrance.",
+        "skill": "Detail",
+        "targetLevel": "B1"
+      }
+    },
+    {
+      "sectionType": "READING",
+      "difficulty": "MEDIUM",
+      "questionText": "Why did the library buy electronic dictionaries?",
+      "options": [
+        "To attract more students from language departments",
+        "To help students complete their reading more quickly",
+        "To help students who used their phones to translate",
+        "To replace printed dictionaries that were out of date"
+      ],
+      "correctAnswer": "To help students who used their phones to translate",
+      "explanation": "Some students had stopped coming because they needed to translate words.",
+      "metadata": {
+        "topic": "A phone-free floor",
+        "passage": "Two years ago, a university library turned its second floor into a phone-free area. Students had to leave their phones in lockers before entering. Many complained, and during the first month the floor was almost empty. The librarians considered ending the project, but they decided to continue until the end of the semester. By then, the floor had become the busiest part of the building. In a survey, most users said that they finished their reading faster there. However, some students stopped coming because they needed their phones to translate difficult words. In response, the library bought twenty electronic dictionaries that can be borrowed at the entrance.",
+        "skill": "Purpose",
+        "targetLevel": "B2"
+      }
+    },
+    {
+      "sectionType": "READING",
+      "difficulty": "MEDIUM",
+      "questionText": "What can be inferred about the decision to continue the project?",
+      "options": [
+        "It proved to be worthwhile.",
+        "It was based on the survey.",
+        "It was demanded by students.",
+        "It cost more than expected."
+      ],
+      "correctAnswer": "It proved to be worthwhile.",
+      "explanation": "The floor later became the busiest part of the building.",
+      "metadata": {
+        "topic": "A phone-free floor",
+        "passage": "Two years ago, a university library turned its second floor into a phone-free area. Students had to leave their phones in lockers before entering. Many complained, and during the first month the floor was almost empty. The librarians considered ending the project, but they decided to continue until the end of the semester. By then, the floor had become the busiest part of the building. In a survey, most users said that they finished their reading faster there. However, some students stopped coming because they needed their phones to translate difficult words. In response, the library bought twenty electronic dictionaries that can be borrowed at the entrance.",
+        "skill": "Inference",
+        "targetLevel": "B2"
+      }
+    },
+    {
+      "sectionType": "READING",
+      "difficulty": "HARD",
+      "questionText": "What is the main point of the passage?",
+      "options": [
+        "The value of feedback depends on how students use it.",
+        "Grades motivate students more effectively than comments.",
+        "The more detailed feedback is, the more students improve.",
+        "Teachers should stop correcting errors in student writing."
+      ],
+      "correctAnswer": "The value of feedback depends on how students use it.",
+      "explanation": "The author says its value depends on what students do with it.",
+      "metadata": {
+        "topic": "When feedback works",
+        "passage": "It is often assumed that giving students more feedback will automatically improve their writing. Some research suggests a less straightforward picture. When feedback is accompanied by a grade, many learners look at the grade and pay little attention to the comments. Detailed correction can also have an unintended effect: students who receive a page full of marks may fix each error without considering why it occurred, and so repeat it in the next assignment. This does not mean that feedback is pointless. Rather, its value appears to depend on what students are required to do with it. Teachers who ask learners to revise a draft, or to explain how they used a comment, tend to see more lasting gains than those who simply write more.",
+        "skill": "Main Idea",
+        "targetLevel": "C1"
+      }
+    },
+    {
+      "sectionType": "READING",
+      "difficulty": "HARD",
+      "questionText": "According to the passage, what is a risk of detailed correction?",
+      "options": [
+        "Students may refuse to revise their written work.",
+        "Teachers may overlook the most serious problems.",
+        "Students may correct errors without understanding them.",
+        "Students may become less interested in their grades."
+      ],
+      "correctAnswer": "Students may correct errors without understanding them.",
+      "explanation": "Students may fix errors without considering why they occurred.",
+      "metadata": {
+        "topic": "When feedback works",
+        "passage": "It is often assumed that giving students more feedback will automatically improve their writing. Some research suggests a less straightforward picture. When feedback is accompanied by a grade, many learners look at the grade and pay little attention to the comments. Detailed correction can also have an unintended effect: students who receive a page full of marks may fix each error without considering why it occurred, and so repeat it in the next assignment. This does not mean that feedback is pointless. Rather, its value appears to depend on what students are required to do with it. Teachers who ask learners to revise a draft, or to explain how they used a comment, tend to see more lasting gains than those who simply write more.",
+        "skill": "Detail",
+        "targetLevel": "C1"
+      }
+    },
+    {
+      "sectionType": "READING",
+      "difficulty": "HARD",
+      "questionText": "The phrase 'a less straightforward picture' suggests that the situation is",
+      "options": [
+        "more complicated than people assume",
+        "too recent to have been studied",
+        "impossible for teachers to change",
+        "less important than people claim"
+      ],
+      "correctAnswer": "more complicated than people assume",
+      "explanation": "\"Less straightforward\" means more complicated.",
+      "metadata": {
+        "topic": "When feedback works",
+        "passage": "It is often assumed that giving students more feedback will automatically improve their writing. Some research suggests a less straightforward picture. When feedback is accompanied by a grade, many learners look at the grade and pay little attention to the comments. Detailed correction can also have an unintended effect: students who receive a page full of marks may fix each error without considering why it occurred, and so repeat it in the next assignment. This does not mean that feedback is pointless. Rather, its value appears to depend on what students are required to do with it. Teachers who ask learners to revise a draft, or to explain how they used a comment, tend to see more lasting gains than those who simply write more.",
+        "skill": "Vocabulary in Context",
+        "targetLevel": "C1"
+      }
+    },
+    {
+      "sectionType": "READING",
+      "difficulty": "HARD",
+      "questionText": "Which practice would the author most likely support?",
+      "options": [
+        "Giving written comments only to the weakest students",
+        "Returning essays with a grade but without any comments",
+        "Marking every error in as much detail as possible",
+        "Asking students to revise a draft and explain their changes"
+      ],
+      "correctAnswer": "Asking students to revise a draft and explain their changes",
+      "explanation": "The author favours revising and explaining how comments were used.",
+      "metadata": {
+        "topic": "When feedback works",
+        "passage": "It is often assumed that giving students more feedback will automatically improve their writing. Some research suggests a less straightforward picture. When feedback is accompanied by a grade, many learners look at the grade and pay little attention to the comments. Detailed correction can also have an unintended effect: students who receive a page full of marks may fix each error without considering why it occurred, and so repeat it in the next assignment. This does not mean that feedback is pointless. Rather, its value appears to depend on what students are required to do with it. Teachers who ask learners to revise a draft, or to explain how they used a comment, tend to see more lasting gains than those who simply write more.",
+        "skill": "Inference",
+        "targetLevel": "C1"
+      }
+    },
+    {
+      "sectionType": "LISTENING",
+      "difficulty": "EASY",
+      "questionText": "What does the woman want to get?",
+      "options": [
+        "A student card",
+        "A new photo",
+        "A passport",
+        "A library book"
+      ],
+      "correctAnswer": "A student card",
+      "explanation": "She asks where she can get her student card.",
+      "metadata": {
+        "topic": "Student card",
+        "script": "Woman: Excuse me, where can I get my student card?\nMan: At the student office, on the first floor.\nWoman: Is it open now?\nMan: No, it closes at three on Fridays. You can come back on Monday. It opens at nine.\nWoman: What do I need to bring?\nMan: Your ID card and one photo. You don't have to pay anything.\nWoman: Great, thank you.",
+        "skill": "Main Idea",
+        "targetLevel": "A2"
+      }
+    },
+    {
+      "sectionType": "LISTENING",
+      "difficulty": "EASY",
+      "questionText": "When should the woman come back?",
+      "options": [
+        "On Tuesday",
+        "On Monday",
+        "Later today",
+        "On Friday"
+      ],
+      "correctAnswer": "On Monday",
+      "explanation": "The man tells her to come back on Monday.",
+      "metadata": {
+        "topic": "Student card",
+        "script": "Woman: Excuse me, where can I get my student card?\nMan: At the student office, on the first floor.\nWoman: Is it open now?\nMan: No, it closes at three on Fridays. You can come back on Monday. It opens at nine.\nWoman: What do I need to bring?\nMan: Your ID card and one photo. You don't have to pay anything.\nWoman: Great, thank you.",
+        "skill": "Detail",
+        "targetLevel": "A2"
+      }
+    },
+    {
+      "sectionType": "LISTENING",
+      "difficulty": "EASY",
+      "questionText": "What does the woman need to bring?",
+      "options": [
+        "Her ID card and a form",
+        "Her ID card and a photo",
+        "A form and some money",
+        "A photo and some money"
+      ],
+      "correctAnswer": "Her ID card and a photo",
+      "explanation": "She needs her ID card and one photo, and there is no charge.",
+      "metadata": {
+        "topic": "Student card",
+        "script": "Woman: Excuse me, where can I get my student card?\nMan: At the student office, on the first floor.\nWoman: Is it open now?\nMan: No, it closes at three on Fridays. You can come back on Monday. It opens at nine.\nWoman: What do I need to bring?\nMan: Your ID card and one photo. You don't have to pay anything.\nWoman: Great, thank you.",
+        "skill": "Detail",
+        "targetLevel": "A2"
+      }
+    },
+    {
+      "sectionType": "LISTENING",
+      "difficulty": "MEDIUM",
+      "questionText": "Why has the woman not finished the slides?",
+      "options": [
+        "She has not written the introduction.",
+        "Her computer is not working.",
+        "Bayu forgot to do the survey.",
+        "She could not open a file."
+      ],
+      "correctAnswer": "She could not open a file.",
+      "explanation": "The file with the survey results would not open.",
+      "metadata": {
+        "topic": "Group presentation",
+        "script": "Man: Have you finished the slides for our presentation?\nWoman: Almost. I've done the introduction, but I still need the survey results from Bayu.\nMan: He told me he'd send them yesterday.\nWoman: He did send something, but the file wouldn't open. He's sending it again tonight.\nMan: That doesn't leave us much time. We present on Thursday.\nWoman: Actually, it's been moved to next Monday. Didn't you see the email?\nMan: No, I missed it. Well, that takes the pressure off! Could we meet on Friday to practise?\nWoman: I work on Fridays. How about Saturday morning?\nMan: That's fine with me.",
+        "skill": "Detail",
+        "targetLevel": "B1"
+      }
+    },
+    {
+      "sectionType": "LISTENING",
+      "difficulty": "MEDIUM",
+      "questionText": "When will they give the presentation?",
+      "options": [
+        "On Friday",
+        "On Saturday",
+        "Next Monday",
+        "On Thursday"
+      ],
+      "correctAnswer": "Next Monday",
+      "explanation": "The presentation has been moved to next Monday.",
+      "metadata": {
+        "topic": "Group presentation",
+        "script": "Man: Have you finished the slides for our presentation?\nWoman: Almost. I've done the introduction, but I still need the survey results from Bayu.\nMan: He told me he'd send them yesterday.\nWoman: He did send something, but the file wouldn't open. He's sending it again tonight.\nMan: That doesn't leave us much time. We present on Thursday.\nWoman: Actually, it's been moved to next Monday. Didn't you see the email?\nMan: No, I missed it. Well, that takes the pressure off! Could we meet on Friday to practise?\nWoman: I work on Fridays. How about Saturday morning?\nMan: That's fine with me.",
+        "skill": "Detail",
+        "targetLevel": "B1"
+      }
+    },
+    {
+      "sectionType": "LISTENING",
+      "difficulty": "MEDIUM",
+      "questionText": "How does the man feel about the change of date?",
+      "options": [
+        "Relieved",
+        "Disappointed",
+        "Annoyed",
+        "Doubtful"
+      ],
+      "correctAnswer": "Relieved",
+      "explanation": "He says that it takes the pressure off.",
+      "metadata": {
+        "topic": "Group presentation",
+        "script": "Man: Have you finished the slides for our presentation?\nWoman: Almost. I've done the introduction, but I still need the survey results from Bayu.\nMan: He told me he'd send them yesterday.\nWoman: He did send something, but the file wouldn't open. He's sending it again tonight.\nMan: That doesn't leave us much time. We present on Thursday.\nWoman: Actually, it's been moved to next Monday. Didn't you see the email?\nMan: No, I missed it. Well, that takes the pressure off! Could we meet on Friday to practise?\nWoman: I work on Fridays. How about Saturday morning?\nMan: That's fine with me.",
+        "skill": "Attitude",
+        "targetLevel": "B2"
+      }
+    },
+    {
+      "sectionType": "LISTENING",
+      "difficulty": "HARD",
+      "questionText": "What is the lecture mainly about?",
+      "options": [
+        "Why people avoid starting difficult tasks",
+        "How students can write essays more quickly",
+        "Why people misjudge how long tasks take",
+        "How illness and accidents cause delays"
+      ],
+      "correctAnswer": "Why people misjudge how long tasks take",
+      "explanation": "The lecturer introduces the topic in the first sentence.",
+      "metadata": {
+        "topic": "The planning fallacy",
+        "script": "Lecturer: Today I'd like to look at why people so often underestimate how long a task will take. Psychologists call this the planning fallacy. You might think the solution is simply experience. After all, if your last three essays each took two weeks, you should know that the fourth won't take three days. Yet people tend to treat past delays as exceptions: I was ill, or my laptop broke. What they rarely do is count how often something goes wrong. One approach that does seem to help is to set aside the details of the current task and ask how long similar tasks have actually taken. Some of you may object that every project is different. That's true, but it's precisely this belief that leads us astray. Now, I'm not suggesting that you abandon detailed plans. They're useful for deciding what to do first. They're just a poor guide to when you'll finish.",
+        "skill": "Main Idea",
+        "targetLevel": "C1"
+      }
+    },
+    {
+      "sectionType": "LISTENING",
+      "difficulty": "HARD",
+      "questionText": "According to the lecturer, how do people usually see their past delays?",
+      "options": [
+        "As unusual events",
+        "As useful lessons",
+        "As a normal pattern",
+        "As a lack of effort"
+      ],
+      "correctAnswer": "As unusual events",
+      "explanation": "People treat past delays as exceptions.",
+      "metadata": {
+        "topic": "The planning fallacy",
+        "script": "Lecturer: Today I'd like to look at why people so often underestimate how long a task will take. Psychologists call this the planning fallacy. You might think the solution is simply experience. After all, if your last three essays each took two weeks, you should know that the fourth won't take three days. Yet people tend to treat past delays as exceptions: I was ill, or my laptop broke. What they rarely do is count how often something goes wrong. One approach that does seem to help is to set aside the details of the current task and ask how long similar tasks have actually taken. Some of you may object that every project is different. That's true, but it's precisely this belief that leads us astray. Now, I'm not suggesting that you abandon detailed plans. They're useful for deciding what to do first. They're just a poor guide to when you'll finish.",
+        "skill": "Detail",
+        "targetLevel": "C1"
+      }
+    },
+    {
+      "sectionType": "LISTENING",
+      "difficulty": "HARD",
+      "questionText": "What does the lecturer recommend for estimating time?",
+      "options": [
+        "Asking someone with more experience",
+        "Adding a few extra days to the plan",
+        "Dividing the task into smaller steps",
+        "Checking how long similar tasks took"
+      ],
+      "correctAnswer": "Checking how long similar tasks took",
+      "explanation": "The lecturer suggests asking how long similar tasks have actually taken.",
+      "metadata": {
+        "topic": "The planning fallacy",
+        "script": "Lecturer: Today I'd like to look at why people so often underestimate how long a task will take. Psychologists call this the planning fallacy. You might think the solution is simply experience. After all, if your last three essays each took two weeks, you should know that the fourth won't take three days. Yet people tend to treat past delays as exceptions: I was ill, or my laptop broke. What they rarely do is count how often something goes wrong. One approach that does seem to help is to set aside the details of the current task and ask how long similar tasks have actually taken. Some of you may object that every project is different. That's true, but it's precisely this belief that leads us astray. Now, I'm not suggesting that you abandon detailed plans. They're useful for deciding what to do first. They're just a poor guide to when you'll finish.",
+        "skill": "Detail",
+        "targetLevel": "C1"
+      }
+    },
+    {
+      "sectionType": "LISTENING",
+      "difficulty": "HARD",
+      "questionText": "What is the lecturer's view of detailed plans?",
+      "options": [
+        "They prevent most delays.",
+        "They help to set priorities.",
+        "They are a waste of time.",
+        "They only suit short tasks."
+      ],
+      "correctAnswer": "They help to set priorities.",
+      "explanation": "They are useful for deciding what to do first.",
+      "metadata": {
+        "topic": "The planning fallacy",
+        "script": "Lecturer: Today I'd like to look at why people so often underestimate how long a task will take. Psychologists call this the planning fallacy. You might think the solution is simply experience. After all, if your last three essays each took two weeks, you should know that the fourth won't take three days. Yet people tend to treat past delays as exceptions: I was ill, or my laptop broke. What they rarely do is count how often something goes wrong. One approach that does seem to help is to set aside the details of the current task and ask how long similar tasks have actually taken. Some of you may object that every project is different. That's true, but it's precisely this belief that leads us astray. Now, I'm not suggesting that you abandon detailed plans. They're useful for deciding what to do first. They're just a poor guide to when you'll finish.",
+        "skill": "Attitude",
+        "targetLevel": "C1"
+      }
+    }
+  ],
+  "writingPrompt": "Write a paragraph (100-150 words) about the following topic:\n\n\"Is it better for students to live near campus or to live with their family?\"\n\nYour paragraph should:\n- State your opinion clearly\n- Give at least two reasons with examples\n- End with a concluding sentence",
+  "speakingPrompt": "Describe a skill you would like to learn.\n\nPlease speak for 45-60 seconds about:\n- What the skill is\n- Why you want to learn it\n- How you plan to learn it\n\nSpeak clearly and naturally."
+}

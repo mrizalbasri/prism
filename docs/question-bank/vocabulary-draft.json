@@ -1,0 +1,812 @@
+[
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "EASY",
+    "questionText": "Choose the word that best completes the sentence: \"I am very _____. Can I have some water, please?\"",
+    "options": [
+      "angry",
+      "thirsty",
+      "hungry",
+      "busy"
+    ],
+    "correctAnswer": "thirsty",
+    "explanation": "Someone who is \"thirsty\" needs something to drink.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Context Clues",
+      "targetLevel": "A1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "EASY",
+    "questionText": "Choose the word that best completes the sentence: \"My sister is a nurse. She works in a _____.\"",
+    "options": [
+      "bank",
+      "library",
+      "restaurant",
+      "hospital"
+    ],
+    "correctAnswer": "hospital",
+    "explanation": "Nurses usually work in a \"hospital\".",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Context Clues",
+      "targetLevel": "A1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "EASY",
+    "questionText": "Choose the word that best completes the sentence: \"It is raining outside, so take your _____ with you.\"",
+    "options": [
+      "pillow",
+      "sunglasses",
+      "umbrella",
+      "calendar"
+    ],
+    "correctAnswer": "umbrella",
+    "explanation": "An \"umbrella\" keeps you dry in the rain.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Context Clues",
+      "targetLevel": "A1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "EASY",
+    "questionText": "Choose the word that best completes the sentence: \"We usually have _____ at seven in the morning before we go to class.\"",
+    "options": [
+      "dessert",
+      "dinner",
+      "lunch",
+      "breakfast"
+    ],
+    "correctAnswer": "breakfast",
+    "explanation": "\"Breakfast\" is the morning meal.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Context Clues",
+      "targetLevel": "A1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "EASY",
+    "questionText": "Choose the word that best completes the sentence: \"I want to buy these shoes because they are not expensive. They are _____.\"",
+    "options": [
+      "heavy",
+      "old",
+      "cheap",
+      "large"
+    ],
+    "correctAnswer": "cheap",
+    "explanation": "\"Cheap\" is the opposite of \"expensive\".",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Relationships",
+      "targetLevel": "A1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "EASY",
+    "questionText": "Choose the word that best completes the sentence: \"I need to _____ a book from the library for two weeks.\"",
+    "options": [
+      "lend",
+      "sell",
+      "buy",
+      "borrow"
+    ],
+    "correctAnswer": "borrow",
+    "explanation": "You \"borrow\" something from someone; the owner \"lends\" it.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Choice",
+      "targetLevel": "A2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "EASY",
+    "questionText": "Choose the word that best completes the sentence: \"The bus was late, so I _____ the beginning of the class.\"",
+    "options": [
+      "lost",
+      "forgot",
+      "left",
+      "missed"
+    ],
+    "correctAnswer": "missed",
+    "explanation": "To \"miss\" an event means not to be there for it.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Choice",
+      "targetLevel": "A2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "EASY",
+    "questionText": "Choose the word that best completes the sentence: \"Please _____ off your phone before the exam starts.\"",
+    "options": [
+      "turn",
+      "take",
+      "get",
+      "put"
+    ],
+    "correctAnswer": "turn",
+    "explanation": "\"Turn off\" means to stop a device from working.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Phrasal Verbs",
+      "targetLevel": "A2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "EASY",
+    "questionText": "Choose the word that best completes the sentence: \"There are only ten seats left, so you should _____ a ticket today.\"",
+    "options": [
+      "book",
+      "lose",
+      "cancel",
+      "return"
+    ],
+    "correctAnswer": "book",
+    "explanation": "To \"book\" a ticket means to reserve it.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Context Clues",
+      "targetLevel": "A2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "EASY",
+    "questionText": "Choose the word that best completes the sentence: \"This bag is too _____. I cannot lift it.\"",
+    "options": [
+      "light",
+      "empty",
+      "heavy",
+      "cheap"
+    ],
+    "correctAnswer": "heavy",
+    "explanation": "Something \"heavy\" is difficult to lift.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Context Clues",
+      "targetLevel": "A2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "EASY",
+    "questionText": "Choose the word that best completes the sentence: \"My roommate is very _____. She never cleans the kitchen or washes her plates.\"",
+    "options": [
+      "shy",
+      "lazy",
+      "careful",
+      "polite"
+    ],
+    "correctAnswer": "lazy",
+    "explanation": "A \"lazy\" person does not want to work or make an effort.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Context Clues",
+      "targetLevel": "A2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "EASY",
+    "questionText": "Choose the word that best completes the sentence: \"How much did you _____ on food last month?\"",
+    "options": [
+      "pay",
+      "cost",
+      "buy",
+      "spend"
+    ],
+    "correctAnswer": "spend",
+    "explanation": "We \"spend\" money \"on\" something.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Collocation",
+      "targetLevel": "A2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "EASY",
+    "questionText": "Choose the word that best completes the sentence: \"The city is full of _____ in July because many people visit it on holiday.\"",
+    "options": [
+      "neighbours",
+      "farmers",
+      "tourists",
+      "guards"
+    ],
+    "correctAnswer": "tourists",
+    "explanation": "\"Tourists\" are people who visit a place on holiday.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Context Clues",
+      "targetLevel": "A2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "EASY",
+    "questionText": "Choose the word that best completes the sentence: \"The shop is closed now, but it will open _____ at 9 a.m. tomorrow.\"",
+    "options": [
+      "again",
+      "yet",
+      "ever",
+      "already"
+    ],
+    "correctAnswer": "again",
+    "explanation": "\"Again\" means one more time.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Choice",
+      "targetLevel": "A2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "EASY",
+    "questionText": "Choose the word that best completes the sentence: \"I have a terrible _____, so I need to see a dentist.\"",
+    "options": [
+      "toothache",
+      "cough",
+      "backache",
+      "headache"
+    ],
+    "correctAnswer": "toothache",
+    "explanation": "A dentist treats a \"toothache\".",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Context Clues",
+      "targetLevel": "A2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "MEDIUM",
+    "questionText": "Choose the word that best completes the sentence: \"The deadline is Friday, so we must _____ the assignment by then.\"",
+    "options": [
+      "hand in",
+      "turn down",
+      "look after",
+      "hand out"
+    ],
+    "correctAnswer": "hand in",
+    "explanation": "\"Hand in\" means to submit work to a teacher.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Phrasal Verbs",
+      "targetLevel": "B1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "MEDIUM",
+    "questionText": "Choose the word that best completes the sentence: \"She has a lot of teaching _____ because she has worked at three schools.\"",
+    "options": [
+      "expense",
+      "excuse",
+      "experiment",
+      "experience"
+    ],
+    "correctAnswer": "experience",
+    "explanation": "\"Experience\" is knowledge or skill gained from doing a job.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Choice",
+      "targetLevel": "B1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "MEDIUM",
+    "questionText": "Choose the word that best completes the sentence: \"The weather was awful, so they decided to _____ the outdoor concert until next week.\"",
+    "options": [
+      "postpone",
+      "refuse",
+      "cancel",
+      "prevent"
+    ],
+    "correctAnswer": "postpone",
+    "explanation": "To \"postpone\" means to move an event to a later time; \"cancel\" does not fit with \"until next week\".",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Choice",
+      "targetLevel": "B1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "MEDIUM",
+    "questionText": "Choose the option closest in meaning to \"reliable\": \"He is a reliable member of our team.\"",
+    "options": [
+      "dependable",
+      "ambitious",
+      "talkative",
+      "flexible"
+    ],
+    "correctAnswer": "dependable",
+    "explanation": "A \"reliable\" or \"dependable\" person can be trusted to do what is expected.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Relationships",
+      "targetLevel": "B1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "MEDIUM",
+    "questionText": "Choose the word that best completes the sentence: \"I could not _____ to buy a new laptop, so I repaired my old one.\"",
+    "options": [
+      "allow",
+      "spend",
+      "afford",
+      "accept"
+    ],
+    "correctAnswer": "afford",
+    "explanation": "To \"afford\" something means to have enough money for it.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Choice",
+      "targetLevel": "B1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "MEDIUM",
+    "questionText": "Choose the word that best completes the sentence: \"The two proposals are quite _____; only the budget is different.\"",
+    "options": [
+      "familiar",
+      "regular",
+      "separate",
+      "similar"
+    ],
+    "correctAnswer": "similar",
+    "explanation": "\"Similar\" things are almost the same.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Choice",
+      "targetLevel": "B1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "MEDIUM",
+    "questionText": "Choose the word that best completes the sentence: \"She was _____ from class on Monday because she was ill.\"",
+    "options": [
+      "distant",
+      "careless",
+      "silent",
+      "absent"
+    ],
+    "correctAnswer": "absent",
+    "explanation": "\"Absent from\" means not present at.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Collocation",
+      "targetLevel": "B1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "MEDIUM",
+    "questionText": "Choose the word that best completes the sentence: \"Read all the evidence first, so that you avoid _____ to conclusions.\"",
+    "options": [
+      "running",
+      "falling",
+      "jumping",
+      "flying"
+    ],
+    "correctAnswer": "jumping",
+    "explanation": "\"Jump to conclusions\" means to decide too quickly.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Collocation",
+      "targetLevel": "B2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "MEDIUM",
+    "questionText": "Choose the word that best completes the sentence: \"The university has _____ a new policy that limits the use of plastic on campus.\"",
+    "options": [
+      "produced",
+      "introduced",
+      "discovered",
+      "invented"
+    ],
+    "correctAnswer": "introduced",
+    "explanation": "We \"introduce\" a policy when we bring it into use.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Collocation",
+      "targetLevel": "B2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "MEDIUM",
+    "questionText": "Choose the word that best completes the sentence: \"The results were _____ with those of earlier studies: all of them showed the same pattern.\"",
+    "options": [
+      "constant",
+      "consistent",
+      "confident",
+      "continuous"
+    ],
+    "correctAnswer": "consistent",
+    "explanation": "\"Consistent with\" means in agreement with.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Choice",
+      "targetLevel": "B2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "MEDIUM",
+    "questionText": "Choose the word that best completes the sentence: \"The lecturer _____ out that the survey was already ten years old.\"",
+    "options": [
+      "ran",
+      "pointed",
+      "carried",
+      "handed"
+    ],
+    "correctAnswer": "pointed",
+    "explanation": "\"Point out\" means to draw attention to a fact.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Phrasal Verbs",
+      "targetLevel": "B2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "MEDIUM",
+    "questionText": "Choose the option closest in meaning to \"reluctant\": \"Many students were reluctant to speak in front of the class.\"",
+    "options": [
+      "unwilling",
+      "expected",
+      "eager",
+      "unable"
+    ],
+    "correctAnswer": "unwilling",
+    "explanation": "A \"reluctant\" person does not want to do something.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Relationships",
+      "targetLevel": "B2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "MEDIUM",
+    "questionText": "Choose the word that best completes the sentence: \"Online courses are convenient, but they also have some _____, such as limited contact with lecturers.\"",
+    "options": [
+      "advantages",
+      "requests",
+      "remedies",
+      "drawbacks"
+    ],
+    "correctAnswer": "drawbacks",
+    "explanation": "A \"drawback\" is a disadvantage.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Context Clues",
+      "targetLevel": "B2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "MEDIUM",
+    "questionText": "Choose the word that best completes the sentence: \"The research was _____ by a grant from the Ministry of Education.\"",
+    "options": [
+      "charged",
+      "earned",
+      "funded",
+      "purchased"
+    ],
+    "correctAnswer": "funded",
+    "explanation": "To \"fund\" research means to provide the money for it.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Collocation",
+      "targetLevel": "B2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "MEDIUM",
+    "questionText": "Choose the word that best completes the sentence: \"There has been a _____ increase in applications: the number has doubled in one year.\"",
+    "options": [
+      "slight",
+      "gradual",
+      "sharp",
+      "narrow"
+    ],
+    "correctAnswer": "sharp",
+    "explanation": "A \"sharp\" increase is large and sudden.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Collocation",
+      "targetLevel": "B2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "HARD",
+    "questionText": "Choose the word that best completes the sentence: \"The evidence is far from _____; further research is needed before any claim can be made.\"",
+    "options": [
+      "elusive",
+      "conclusive",
+      "inclusive",
+      "exclusive"
+    ],
+    "correctAnswer": "conclusive",
+    "explanation": "\"Conclusive\" evidence proves that something is true.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Choice",
+      "targetLevel": "C1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "HARD",
+    "questionText": "Choose the word that best completes the sentence: \"The new regulations are intended to _____ the risk of data theft, although they cannot remove it entirely.\"",
+    "options": [
+      "navigate",
+      "mitigate",
+      "aggravate",
+      "instigate"
+    ],
+    "correctAnswer": "mitigate",
+    "explanation": "To \"mitigate\" a risk means to make it less serious.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Academic Vocabulary",
+      "targetLevel": "C1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "HARD",
+    "questionText": "Choose the word that best completes the sentence: \"Her whole argument _____ on the assumption that all participants answered honestly.\"",
+    "options": [
+      "clings",
+      "delves",
+      "hinges",
+      "embarks"
+    ],
+    "correctAnswer": "hinges",
+    "explanation": "\"Hinge on\" means to depend completely on.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Collocation",
+      "targetLevel": "C1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "HARD",
+    "questionText": "Choose the option closest in meaning to \"ubiquitous\": \"Smartphones have become ubiquitous on campus.\"",
+    "options": [
+      "easily damaged",
+      "found everywhere",
+      "strictly forbidden",
+      "increasingly costly"
+    ],
+    "correctAnswer": "found everywhere",
+    "explanation": "\"Ubiquitous\" means seeming to be everywhere.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Relationships",
+      "targetLevel": "C1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "HARD",
+    "questionText": "Choose the word that best completes the sentence: \"The committee reached a _____ agreement; the final details still have to be confirmed.\"",
+    "options": [
+      "tentative",
+      "lucrative",
+      "binding",
+      "definitive"
+    ],
+    "correctAnswer": "tentative",
+    "explanation": "A \"tentative\" agreement is not yet certain or final.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Context Clues",
+      "targetLevel": "C1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "HARD",
+    "questionText": "Choose the word that best completes the sentence: \"The two issues are so closely _____ that it is difficult to study them separately.\"",
+    "options": [
+      "intertwined",
+      "interpreted",
+      "intercepted",
+      "interrupted"
+    ],
+    "correctAnswer": "intertwined",
+    "explanation": "\"Intertwined\" things are closely connected.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Choice",
+      "targetLevel": "C1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "HARD",
+    "questionText": "Choose the word that best completes the sentence: \"The author _____ over the negative findings, mentioning them only briefly in a footnote.\"",
+    "options": [
+      "mulls",
+      "hovers",
+      "presides",
+      "glosses"
+    ],
+    "correctAnswer": "glosses",
+    "explanation": "\"Gloss over\" means to avoid discussing something properly.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Phrasal Verbs",
+      "targetLevel": "C1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "HARD",
+    "questionText": "Choose the word that best completes the sentence: \"The minister's speech was deliberately _____, leaving listeners unsure what she actually supported.\"",
+    "options": [
+      "autonomous",
+      "unanimous",
+      "ambiguous",
+      "meticulous"
+    ],
+    "correctAnswer": "ambiguous",
+    "explanation": "An \"ambiguous\" statement can be understood in more than one way.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Choice",
+      "targetLevel": "C1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "HARD",
+    "questionText": "Choose the word that best completes the sentence: \"The court's decision set a _____ for later cases involving student privacy.\"",
+    "options": [
+      "premise",
+      "prejudice",
+      "precedent",
+      "preference"
+    ],
+    "correctAnswer": "precedent",
+    "explanation": "To \"set a precedent\" means to create an example that later decisions follow.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Collocation",
+      "targetLevel": "C1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "HARD",
+    "questionText": "Choose the word that best completes the sentence: \"Funding was cut, which severely _____ the team's ability to complete the project.\"",
+    "options": [
+      "hampered",
+      "hastened",
+      "harnessed",
+      "bolstered"
+    ],
+    "correctAnswer": "hampered",
+    "explanation": "To \"hamper\" means to make something difficult to do.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Academic Vocabulary",
+      "targetLevel": "C1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "HARD",
+    "questionText": "Choose the word that best completes the sentence: \"His _____ knowledge of the subject became obvious when he could not answer a basic question.\"",
+    "options": [
+      "meticulous",
+      "comprehensive",
+      "profound",
+      "superficial"
+    ],
+    "correctAnswer": "superficial",
+    "explanation": "\"Superficial\" knowledge is not deep or thorough.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Context Clues",
+      "targetLevel": "C1"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "HARD",
+    "questionText": "Choose the option closest in meaning to \"spurious\": \"The report was criticised for making spurious claims.\"",
+    "options": [
+      "very detailed",
+      "not genuine",
+      "widely accepted",
+      "highly technical"
+    ],
+    "correctAnswer": "not genuine",
+    "explanation": "A \"spurious\" claim is false or not based on sound reasoning.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Word Relationships",
+      "targetLevel": "C2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "HARD",
+    "questionText": "Choose the word that best completes the sentence: \"The critic's review was _____: she found nothing at all to praise in the novel.\"",
+    "options": [
+      "soothing",
+      "scathing",
+      "glowing",
+      "sparing"
+    ],
+    "correctAnswer": "scathing",
+    "explanation": "A \"scathing\" review is severely critical.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Context Clues",
+      "targetLevel": "C2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "HARD",
+    "questionText": "Choose the word that best completes the sentence: \"The new evidence _____ a theory that had been accepted for decades, forcing researchers to abandon it.\"",
+    "options": [
+      "reiterated",
+      "refuted",
+      "epitomised",
+      "corroborated"
+    ],
+    "correctAnswer": "refuted",
+    "explanation": "To \"refute\" a theory means to prove that it is wrong.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Academic Vocabulary",
+      "targetLevel": "C2"
+    }
+  },
+  {
+    "sectionType": "VOCABULARY",
+    "difficulty": "HARD",
+    "questionText": "Choose the word that best completes the sentence: \"Rather than taking a firm position, the spokesperson continued to _____ when asked about the budget.\"",
+    "options": [
+      "equivocate",
+      "elucidate",
+      "exonerate",
+      "extrapolate"
+    ],
+    "correctAnswer": "equivocate",
+    "explanation": "To \"equivocate\" means to speak vaguely in order to avoid a clear answer.",
+    "metadata": {
+      "topic": "General and Campus Life",
+      "skill": "Academic Vocabulary",
+      "targetLevel": "C2"
+    }
+  }
+]
