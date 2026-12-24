@@ -179,35 +179,33 @@ export default function StudentDashboardPage() {
 
   const levelNameFormatted = result ? result.level.charAt(0) + result.level.slice(1).toLowerCase() : "";
 
-  const levelColor = result?.level === "ADVANCED" ? "text-green-600 dark:text-green-400" : 
-                     result?.level === "INTERMEDIATE" ? "text-yellow-600 dark:text-yellow-400" : 
-                     "text-red-600 dark:text-red-400";
+  const levelColor = result?.level === "ADVANCED" ? "text-teal-800 dark:text-teal-300" : 
+                     result?.level === "INTERMEDIATE" ? "text-amber-900 dark:text-amber-300" : 
+                     "text-red-800 dark:text-red-300";
 
-  const levelBg = result?.level === "ADVANCED" ? "bg-green-50 dark:bg-green-500/10 border-green-200/50" : 
-                  result?.level === "INTERMEDIATE" ? "bg-yellow-50 dark:bg-yellow-500/10 border-yellow-200/50" : 
-                  "bg-red-50 dark:bg-red-500/10 border-red-200/50";
+  const levelBg = result?.level === "ADVANCED" ? "bg-teal-100 dark:bg-teal-500/10" : 
+                  result?.level === "INTERMEDIATE" ? "bg-[#ffe3ad] dark:bg-amber-500/10" : 
+                  "bg-red-100 dark:bg-red-500/10";
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 flex flex-col font-inter">
+    <div className="min-h-screen bg-white bg-[radial-gradient(ellipse_52%_420px_at_86%_0%,#d8f3f0_0%,transparent_70%),radial-gradient(ellipse_46%_360px_at_14%_0%,#ebf2fa_0%,transparent_72%)] dark:bg-gray-950 dark:bg-none text-gray-900 dark:text-gray-100 flex flex-col font-inter">
       {/* Header Navigation */}
-      <header className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 px-6 py-4">
+      <header className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-primary/10 dark:border-gray-800 px-4 sm:px-6 py-3">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <Link href="/" className="flex items-center">
             <Logo className="h-11 w-36" />
           </Link>
           
           <div className="flex items-center gap-6">
-            <div className="hidden md:flex items-center gap-3 bg-gray-50 dark:bg-gray-800 px-4 py-2 rounded-xl border border-gray-100 dark:border-gray-700">
-              <span className="material-symbols-outlined text-gray-400 text-xl">account_circle</span>
-              <div className="text-left">
-                <p className="font-hanken text-sm font-bold text-gray-800 dark:text-white">{user?.fullName}</p>
-                <p className="font-inter text-[10px] text-gray-400 dark:text-gray-300 uppercase tracking-wider">{user?.cohort} • {user?.major}</p>
-              </div>
+            <div className="hidden md:block text-right">
+              <p className="font-inter text-sm font-semibold text-primary dark:text-white">{user?.fullName}</p>
+              <p className="font-inter text-xs text-gray-600 dark:text-gray-300">{user?.cohort} · {user?.major}</p>
             </div>
             
             <button 
               onClick={() => void handleLogout()}
-              className="flex items-center gap-2 text-gray-500 hover:text-red-600 transition-colors font-inter text-sm font-semibold cursor-pointer"
+              aria-label="Keluar"
+              className="flex min-h-11 items-center gap-2 text-gray-600 hover:text-red-700 transition-colors font-inter text-sm font-semibold cursor-pointer"
             >
               <span className="material-symbols-outlined text-lg">logout</span>
               <span className="hidden sm:inline">Keluar</span>
@@ -216,14 +214,14 @@ export default function StudentDashboardPage() {
         </div>
       </header>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-6 py-10 space-y-10">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
         {/* Welcome Section */}
-        <div className="space-y-1">
-          <h1 className="font-hanken text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white">
-            Selamat Datang Kembali, {user?.fullName?.split(' ')[0]}!
+        <div className="space-y-2">
+          <h1 className="font-hanken text-4xl md:text-5xl font-bold tracking-tight text-primary dark:text-white">
+            Selamat datang, {user?.fullName?.split(' ')[0]}!
           </h1>
-          <p className="font-inter text-sm text-gray-500 dark:text-gray-400">
-            Lanjutkan perjalanan akademik dan peningkatan kompetensi bahasa Inggris Anda hari ini.
+          <p className="font-inter text-base text-gray-600 dark:text-gray-400">
+            {result ? "Lihat hasil Anda dan lanjutkan latihan hari ini." : "Mulai dari tes, lalu lanjutkan dengan latihan yang sesuai."}
           </p>
         </div>
         {/* 1. KONDISI BELUM TES: Tampilkan Banner Placement Test Saja */}
@@ -233,49 +231,41 @@ export default function StudentDashboardPage() {
 
         {/* 2. KONDISI SUDAH TES: Tampilkan Hasil Ujian */}
         {result && (
-          <div className="bg-white dark:bg-gray-855 rounded-3xl border border-gray-150 dark:border-gray-700 shadow-sm p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-fadeIn">
+          <div className="bg-white dark:bg-gray-850 rounded-3xl border border-primary/10 dark:border-gray-700 p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-fadeIn">
             {/* Left Result Details */}
             <div className="lg:col-span-7 space-y-6 w-full">
-              {/* Restored Clean Score Header */}
               <div className="space-y-2 text-left">
-                <span className="text-[10px] uppercase font-bold text-gray-400 dark:text-gray-550 tracking-widest block">
-                  Hasil Ujian Placement Test Anda
+                <span className="text-sm font-semibold text-gray-600 dark:text-gray-400 block">
+                  Hasil placement test Anda
                 </span>
                 <div className="flex items-baseline gap-2">
-                  <h2 className="font-hanken text-6xl font-black text-gray-900 dark:text-white leading-none">
+                  <h2 className="font-hanken text-7xl font-bold tracking-tight text-primary dark:text-white leading-none">
                     {Math.round(result.overallScore)}
                   </h2>
-                  <span className="text-sm font-bold text-gray-400">/ 100</span>
+                  <span className="text-base text-gray-600 dark:text-gray-400">/ 100</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[10px] font-bold uppercase tracking-wider ${levelBg} ${levelColor}`}>
-                    <span className="material-symbols-outlined text-sm">verified</span>
+                  <div className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold ${levelBg} ${levelColor}`}>
                     {levelNameFormatted}
                   </div>
-                  <span className="text-xs text-gray-450 dark:text-gray-500 font-medium">
+                  <span className="text-sm text-gray-600 dark:text-gray-400">
                     Diuji pada {new Date(result.completedAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
                   </span>
                 </div>
               </div>
 
-              {/* Insights Card */}
-              <div className="flex gap-3 bg-gray-50 dark:bg-gray-900/30 p-5 rounded-2xl border border-gray-100 dark:border-gray-800 text-left">
-                <span className="material-symbols-outlined text-teal-650 dark:text-teal-400 text-xl flex-shrink-0 mt-0.5">insights</span>
-                <div className="space-y-1">
-                  <h5 className="font-hanken font-bold text-xs text-gray-800 dark:text-gray-200">Rangkuman Hasil Ujian</h5>
-                  <p className="font-inter text-xs text-gray-555 dark:text-gray-400 leading-relaxed">
-                    {result.levelDescription}
-                  </p>
-                </div>
-              </div>
+              {/* Level summary */}
+              <p className="max-w-prose font-inter text-base leading-relaxed text-gray-700 dark:text-gray-300">
+                {result.levelDescription}
+              </p>
 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-4">
                 <Link 
                   href="/student/result"
-                  className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-750 text-white font-hanken font-bold text-xs px-6 py-3.5 rounded-xl hover:shadow-lg transition-all group shadow-sm shadow-blue-500/10"
+                  className="inline-flex items-center gap-2 min-h-12 bg-blue-600 hover:bg-blue-700 text-white font-inter font-semibold text-sm px-6 rounded-full transition-colors group"
                 >
-                  Lihat Detail Hasil & Rekomendasi
+                  Lihat detail hasil
                   <span className="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
                 </Link>
 
@@ -284,7 +274,7 @@ export default function StudentDashboardPage() {
                     type="button"
                     onClick={handleRetakeTest}
                     disabled={isStartingRetake}
-                    className="inline-flex items-center gap-2 border border-gray-250 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-205 font-hanken font-bold text-xs px-6 py-3.5 rounded-xl hover:shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-2 min-h-12 border border-primary/20 dark:border-gray-700 bg-white dark:bg-gray-800 text-primary dark:text-gray-200 font-inter font-semibold text-sm px-6 rounded-full hover:bg-blue-50 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <span className="material-symbols-outlined text-base">replay</span>
                     {isStartingRetake ? "Mempersiapkan Ujian..." : "Ambil Tes Ulang"}

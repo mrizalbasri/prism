@@ -1,4 +1,4 @@
-const SKILLS = [
+export const SKILLS = [
   { name: "Vocabulary", color: "#f5821f" },
   { name: "Grammar", color: "#ffbf5e" },
   { name: "Listening", color: "#ffe3ad" },
@@ -27,16 +27,21 @@ const RAYS = SKILLS.map((skill, index) => {
   };
 });
 
-export default function HeroPrism() {
+type HeroPrismProps = {
+  className?: string;
+  onDark?: boolean;
+};
+
+export default function HeroPrism({ className = "hero-prism", onDark = false }: HeroPrismProps) {
   return (
     <svg
-      className="hero-prism"
+      className={className}
       viewBox="0 0 1440 640"
       preserveAspectRatio="xMaxYMid slice"
       role="img"
       aria-label="Satu cahaya masuk ke prisma dan terurai menjadi enam skill: Vocabulary, Grammar, Listening, Reading, Writing, dan Speaking"
     >
-      <path className="hero-prism-beam" d="M0 590 760 440V453L0 614Z" fill="#173454" />
+      <path className="hero-prism-beam" d="M-253 640 760 440V453L-123 640Z" fill={onDark ? "#dce7f3" : "#173454"} />
       <g className="hero-prism-rays">
         {RAYS.map((ray) => (
           <path key={ray.name} d={ray.path} fill={ray.color} />
@@ -56,7 +61,7 @@ export default function HeroPrism() {
       </g>
       <path d="M840 190 868 420 690 570Z" fill="#2b6aa3" />
       <path d="M840 190 1000 570 868 420Z" fill="#17b3a5" />
-      <path d="M690 570 868 420 1000 570Z" fill="#173454" />
+      <path d="M690 570 868 420 1000 570Z" fill={onDark ? "#0e2034" : "#173454"} />
     </svg>
   );
 }
