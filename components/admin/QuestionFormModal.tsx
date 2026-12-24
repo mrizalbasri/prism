@@ -207,7 +207,7 @@ export default function QuestionFormModal({
       <div className="flex min-h-full items-center justify-center py-8 px-4 relative pointer-events-none animate-fadeIn">
         <div
           onClick={(e) => e.stopPropagation()}
-          className="bg-white dark:bg-gray-850 rounded-3xl shadow-xl border border-gray-150 dark:border-gray-700 max-w-2xl w-full pointer-events-auto relative"
+          className="bg-white dark:bg-gray-850 rounded-3xl shadow-xl border border-gray-150 dark:border-gray-700 max-w-2xl w-full overflow-hidden pointer-events-auto relative"
         >
           <div className="p-6 border-b border-gray-150 dark:border-gray-700 flex justify-between items-center bg-gray-50/50 dark:bg-gray-900/20">
             <h2 className="font-hanken text-lg font-bold text-gray-900 dark:text-white">

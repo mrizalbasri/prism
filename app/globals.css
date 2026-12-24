@@ -108,8 +108,9 @@
   --animate-float-slow: float 7s ease-in-out infinite;
   --animate-float-medium: float-reverse 6s ease-in-out infinite;
   --animate-float-fast: float 5s ease-in-out infinite;
-  --animate-fade-in: fade-in 0.5s ease-out forwards;
-  --animate-fadeIn: fade-in 0.5s ease-out forwards;
+  /* Not "forwards": a transform that stays would trap the fixed modals inside the animated element. */
+  --animate-fade-in: fade-in 0.5s ease-out;
+  --animate-fadeIn: fade-in 0.5s ease-out;
 
   @keyframes float {
     0%, 100% { transform: translateY(0px); }
