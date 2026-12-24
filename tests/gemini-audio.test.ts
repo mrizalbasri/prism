@@ -5,7 +5,7 @@ vi.mock("@/lib/scoring-audio", () => ({
   readScoringAudio: vi.fn(async () => ({ data: "YQ==", mimeType: audio.mimeType })),
 }));
 
-import { DEFAULT_GEMINI_MODEL } from "@/lib/gemini";
+import { DEFAULT_GEMINI_MODEL } from "@/lib/ai-client";
 import { scoreSpeakingWithAI } from "@/lib/scoring";
 
 const scoreAudio = (transcript = "(Audio recording submitted)") =>
