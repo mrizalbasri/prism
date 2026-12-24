@@ -1,0 +1,146 @@
+/* Landing motion. Everything here is decoration: without it the page is complete and readable. */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .prism-landing {
+    --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Hero: the copy rises while the light travels to the prism, then the skills fan out one by one. */
+  .prism-landing .hero-copy > * {
+    animation: landing-rise 700ms var(--motion-ease) backwards;
+  }
+
+  .prism-landing .hero-copy > :nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  .prism-landing .hero-copy > :nth-child(3) {
+    animation-delay: 180ms;
+  }
+
+  .prism-landing .hero-prism-beam {
+    animation: light-travel 520ms cubic-bezier(0.5, 0, 0.75, 0) backwards;
+  }
+
+  .prism-landing .hero-prism-rays path {
+    transform-origin: 880px 400px;
+    animation: light-travel 800ms calc(480ms + var(--ray) * 75ms) var(--motion-ease) backwards;
+  }
+
+  .prism-landing .hero-prism-labels text {
+    animation: landing-fade 320ms calc(900ms + var(--ray) * 75ms) ease-out backwards;
+  }
+
+  .prism-landing .hero-prism-glint {
+    opacity: 0.4;
+    animation: light-glint 6s 2.4s linear infinite backwards;
+  }
+
+  /* Sections: LandingMotion switches data-motion from "wait" to "in" once. */
+  .prism-landing [data-motion="wait"] {
+    opacity: 0;
+  }
+
+  .prism-landing [data-motion="wait"] :is(.hero-prism-beam, .hero-prism-rays path, .hero-prism-labels text) {
+    animation: none;
+  }
+
+  .prism-landing [data-motion="in"] {
+    animation: landing-rise 700ms var(--motion-delay, 0ms) var(--motion-ease) backwards;
+  }
+
+  /* Module colours sweep in from the left, like the rays in the hero. */
+  .prism-landing [data-motion="in"] .module-top {
+    animation: module-sweep 750ms calc(var(--motion-delay, 0ms) + 120ms) var(--motion-ease) backwards;
+  }
+
+  .prism-landing [data-motion="in"] .module-top img {
+    animation: module-pop 600ms calc(var(--motion-delay, 0ms) + 420ms) cubic-bezier(0.34, 1.4, 0.64, 1)
+      backwards;
+  }
+
+  .prism-landing .module-top img {
+    transition: rotate 260ms var(--motion-ease), scale 260ms var(--motion-ease);
+  }
+
+  .prism-landing .learning-module:hover .module-top img {
+    rotate: -7deg;
+    scale: 1.12;
+  }
+
+  .prism-landing .landing-button svg {
+    transition: transform 200ms var(--motion-ease);
+  }
+
+  .prism-landing .landing-button:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* Widgets: answers and corrections respond to the click. */
+  .prism-landing .option-status {
+    animation: module-pop 360ms cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  }
+
+  .prism-landing .demo-corrected-box,
+  .prism-landing .demo-correction-list li {
+    animation: landing-rise 480ms var(--motion-ease) backwards;
+  }
+
+  .prism-landing .demo-correction-list li:nth-child(1) {
+    animation-delay: 90ms;
+  }
+
+  .prism-landing .demo-correction-list li:nth-child(2) {
+    animation-delay: 170ms;
+  }
+
+  .prism-landing .demo-correction-list li:nth-child(n + 3) {
+    animation-delay: 250ms;
+  }
+}
+
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+@keyframes landing-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes light-travel {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes light-glint {
+  from {
+    transform: translateX(-420px) skewX(-18deg);
+  }
+  30%,
+  to {
+    transform: translateX(1700px) skewX(-18deg);
+  }
+}
+
+@keyframes module-sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes module-pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+    rotate: -14deg;
+  }
+}
