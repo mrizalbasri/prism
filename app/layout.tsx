@@ -23,6 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: process.env.APP_URL ? new URL(process.env.APP_URL) : undefined,
   title: 'PRISM — President Readiness in English Skill Measurement',
   description: 'Platform placement test Bahasa Inggris + modul pembelajaran mandiri berbasis AI untuk mahasiswa.',
   keywords: [

@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Source of app/opengraph-image.png. Open at 1200x630 and take a screenshot to regenerate it. -->
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&display=block" rel="stylesheet" />
+<style>
+  @font-face {
+    font-family: Afacad;
+    src: url("../../app/fonts/AfacadFlux-latin.woff2");
+    font-weight: 100 1000;
+    size-adjust: 118.5%;
+  }
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    color: #173454;
+    background:
+      radial-gradient(ellipse 52% 420px at 86% 0%, #d8f3f0 0%, transparent 70%),
+      radial-gradient(ellipse 46% 360px at 14% 0%, #ebf2fa 0%, transparent 72%),
+      #fff;
+    font-family: Lexend, sans-serif;
+  }
+  svg { position: absolute; left: 0; bottom: 0; width: 1200px; }
+  svg text { fill: #0e2034; font-size: 34px; font-weight: 700; }
+  .logo { position: absolute; left: 30px; top: -28px; height: 208px; } /* the file has wide transparent padding */
+  h1 {
+    position: absolute;
+    left: 56px;
+    top: 144px;
+    margin: 0;
+    font: 700 72px/1.04 Afacad;
+    letter-spacing: -0.025em;
+  }
+  p { position: absolute; left: 58px; top: 312px; margin: 0; color: #465b73; font-size: 26px; line-height: 1.5; }
+</style>
+<svg viewBox="0 0 1440 640" id="art"></svg>
+<img class="logo" src="../../public/logo.webp" alt="" />
+<h1>Lihat enam sisi<br />bahasa Inggrismu.</h1>
+<p>Placement test dan latihan<br />berbasis AI untuk mahasiswa.</p>
+<script>
+  // Same geometry as components/landing/HeroPrism.tsx.
+  const skills = [
+    ["Vocabulary", "#f5821f"], ["Grammar", "#ffbf5e"], ["Listening", "#ffe3ad"],
+    ["Reading", "#8fe3da"], ["Writing", "#19b9ab"], ["Speaking", "#5b9be0"],
+  ];
+  let rays = "", labels = "";
+  skills.forEach(([name, color], i) => {
+    const top = 345 + i * 17, end = 20 + i * 100;
+    const slope = (end + 50 - top - 8.5) / 560;
+    rays += `<path d="M880 ${top} 1440 ${end}V${end + 100}L880 ${top + 17}Z" fill="${color}"/>`;
+    labels += `<text transform="translate(1408 ${top + 8.5 + slope * 528}) rotate(${(Math.atan(slope) * 180) / Math.PI})" dy="12" text-anchor="end">${name}</text>`;
+  });
+  document.getElementById("art").innerHTML =
+    `<path d="M0 590 760 440V453L0 614Z" fill="#173454"/>${rays}${labels}
+    <path d="M840 190 868 420 690 570Z" fill="#2b6aa3"/>
+    <path d="M840 190 1000 570 868 420Z" fill="#17b3a5"/>
+    <path d="M690 570 868 420 1000 570Z" fill="#173454"/>`;
+</script>
