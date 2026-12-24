@@ -334,6 +334,7 @@ pnpm exec tsx --env-file=.env workers/ai-evaluation.worker.ts
 | `pnpm exec tsc --noEmit` | Memeriksa integritas tipe TypeScript di seluruh berkas proyek. |
 | `pnpm seed` | Mereset dan mengisi ulang bank soal placement test. |
 | `pnpm seed:phase2` | Mereset dan mengisi ulang materi latihan (Vocabulary, Writing, Speaking). |
+| `pnpm seed:bank` | Menambah soal bawaan yang belum ada ke bank soal placement test, tanpa mengubah soal lain. |
 
 ---
 

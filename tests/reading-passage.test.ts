@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { attachPassages, splitReadingQuestion } from "@/lib/reading-passage";
-import { getRandomQuestions } from "@/lib/questions";
+import { readingQuestions } from "@/lib/questions";
 import { groupReadingQuestions } from "@/components/student/test/testSummary";
 
 const climate = "Climate change is one of the most pressing issues facing humanity in our time.";
@@ -41,9 +41,8 @@ it("gives a follow-up question the passage of the question before it", () => {
 });
 
 it("gives every built-in reading question a passage", () => {
-  const questions = getRandomQuestions("READING", Infinity);
-  expect(questions.length).toBeGreaterThan(0);
-  expect(questions.every((q) => q.metadata?.passage)).toBe(true);
+  expect(readingQuestions.length).toBeGreaterThan(0);
+  expect(attachPassages(readingQuestions).every((q) => q.metadata?.passage)).toBe(true);
 });
 
 it("shows each question next to its own passage", () => {
