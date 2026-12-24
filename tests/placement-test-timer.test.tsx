@@ -114,3 +114,50 @@ it.each([
   expect(result.current.isLoading).toBe(false);
   expect(fetcher).toHaveBeenCalledTimes(1);
 });
+
+it("sends the answers of a section that was finished offline once the connection is back", async () => {
+  const online = fetcher.getMockImplementation() as (url: string) => Promise<Response>;
+  const result = await start();
+  fetcher.mockImplementation(async (url: string) => {
+    if (url === "/api/test/save") throw new TypeError("Failed to fetch");
+    return online(url);
+  });
+  act(() => result.current.setWritingResponse("offline essay"));
+  await act(() => result.current.moveNext());
+  expect(result.current.sectionIndex).toBe(1);
+  expect(localStorage.getItem("prism_test_backup")).toContain("offline essay");
+
+  fetcher.mockClear();
+  fetcher.mockImplementation(online);
+  act(() => result.current.setSpeakingResponse("back online"));
+  await advance(1_200);
+
+  expect(completedSaves()).toHaveLength(1);
+  expect(completedSaves()[0]).toMatchObject({ currentSection: "writing", writingResponse: "offline essay" });
+  expect(localStorage.getItem("prism_test_backup")).toBeNull();
+
+  act(() => result.current.setSpeakingResponse("still online"));
+  await advance(1_200);
+  expect(completedSaves()).toHaveLength(1);
+});
+
+it("stops resending an offline section once the server has closed it", async () => {
+  const online = fetcher.getMockImplementation() as (url: string) => Promise<Response>;
+  const result = await start();
+  fetcher.mockRejectedValue(new TypeError("Failed to fetch"));
+  await act(() => result.current.moveNext());
+
+  fetcher.mockClear();
+  fetcher.mockImplementation(async (url: string, init?: RequestInit) =>
+    url === "/api/test/save" && JSON.parse(String(init?.body)).currentSection === "writing"
+      ? Response.json({ code: "TIMED_OUT" }, { status: 403 })
+      : online(url),
+  );
+  for (const text of ["first", "second"]) {
+    act(() => result.current.setSpeakingResponse(text));
+    await advance(1_200);
+  }
+
+  expect(completedSaves()).toHaveLength(1);
+  expect(result.current.saveStatus).toBe("saved");
+});

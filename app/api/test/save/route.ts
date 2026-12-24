@@ -155,6 +155,12 @@ export async function POST(request: NextRequest) {
           { status: 403 }
         );
       }
+    } else {
+      // Answers can arrive before the previous section was closed, for example after working offline.
+      await prisma.sectionAttempt.update({
+        where: { id: sectionAttempt.id },
+        data: { status: SectionStatus.IN_PROGRESS, startTime: new Date() },
+      });
     }
 
     // ponytail: Parse feedback once outside loop and batch upsert in a single transaction to eliminate N+1 queries
