@@ -3,6 +3,31 @@ import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { getCurrentUserFromRequest } from '@/lib/auth';
 
+interface SnapshotQuestion {
+  id: string;
+  questionText?: string;
+  options?: string[];
+  correctAnswer?: string;
+}
+
+/** Questions as they were shown in the test, stored on the section when the test started. */
+function getSnapshotQuestions(feedback: string | null): SnapshotQuestion[] {
+  if (!feedback) return [];
+  try {
+    const parsed = JSON.parse(feedback);
+    return Array.isArray(parsed.questions) ? parsed.questions : [];
+  } catch {
+    return [];
+  }
+}
+
+/** The test prefixes question ids with their section (LISTENING_abc); the question bank does not. */
+function toBankId(questionId: string, sectionType: string) {
+  return questionId.startsWith(`${sectionType}_`)
+    ? questionId.slice(sectionType.length + 1)
+    : questionId;
+}
+
 /**
  * GET /api/student/review?attemptId=<optional>
  *
@@ -29,6 +54,7 @@ export async function GET(request: NextRequest) {
       orderBy: { completedAt: 'desc' },
       include: {
         sectionAttempts: {
+          orderBy: { sectionType: 'asc' },
           include: {
             objectiveAnswers: true,
             writingResponse: {
@@ -57,9 +83,15 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Collect all question IDs from objective answers
-    const questionIds = testAttempt.sectionAttempts.flatMap((sa) =>
-      sa.objectiveAnswers.map((a) => a.questionId)
+    // Every question shown in each section, including the unanswered ones
+    const sectionQuestions = testAttempt.sectionAttempts.map((sa) => {
+      const snapshot = getSnapshotQuestions(sa.feedback);
+      return snapshot.length > 0
+        ? snapshot
+        : sa.objectiveAnswers.map((a): SnapshotQuestion => ({ id: a.questionId }));
+    });
+    const questionIds = testAttempt.sectionAttempts.flatMap((sa, i) =>
+      sectionQuestions[i].map((q) => toBankId(q.id, sa.sectionType))
     );
 
     // Batch-fetch questions with explanations
@@ -79,17 +111,18 @@ export async function GET(request: NextRequest) {
     const questionMap = new Map(questions.map((q) => [q.id, q]));
 
     // Build per-section review data
-    const sections = testAttempt.sectionAttempts.map((sa) => {
+    const sections = testAttempt.sectionAttempts.map((sa, i) => {
       // Objective sections: vocab, grammar, listening, reading
-      const objectiveReview = sa.objectiveAnswers.map((answer) => {
-        const question = questionMap.get(answer.questionId);
+      const objectiveReview = sectionQuestions[i].map((shown) => {
+        const question = questionMap.get(toBankId(shown.id, sa.sectionType));
+        const answer = sa.objectiveAnswers.find((a) => a.questionId === shown.id);
         return {
-          questionId: answer.questionId,
-          questionText: question?.questionText ?? '',
-          options: question?.options ?? [],
-          correctAnswer: question?.correctAnswer ?? '',
-          selectedAnswer: answer.selectedOption,
-          isCorrect: answer.isCorrect,
+          questionId: shown.id,
+          questionText: shown.questionText ?? question?.questionText ?? '',
+          options: shown.options ?? question?.options ?? [],
+          correctAnswer: shown.correctAnswer ?? question?.correctAnswer ?? '',
+          selectedAnswer: answer?.selectedOption ?? '',
+          isCorrect: answer?.isCorrect ?? false,
           explanation: question?.explanation ?? null,
           metadata: question?.metadata ?? null,
         };
