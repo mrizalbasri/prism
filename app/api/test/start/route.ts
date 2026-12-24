@@ -111,17 +111,24 @@ export async function POST(request: NextRequest) {
     if (activeAttempt) {
       testAttemptId = activeAttempt.id;
     } else {
-      // Check if student has completed attempts
-      const hasCompletedAttempt = await prisma.testAttempt.findFirst({
+      // A submitted test may only be repeated with permission, also when its scoring failed:
+      // the answers are kept and an admin can score them again.
+      const finishedAttempt = await prisma.testAttempt.findFirst({
         where: {
           userId: user.id,
-          status: TestAttemptStatus.COMPLETED,
+          status: { in: [TestAttemptStatus.COMPLETED, TestAttemptStatus.FAILED] },
         },
+        orderBy: { createdAt: 'desc' },
       });
 
-      if (hasCompletedAttempt && !user.allowRetake) {
+      if (finishedAttempt && !user.allowRetake) {
         return NextResponse.json(
-          { error: 'Anda tidak memiliki izin untuk mengulang ujian. Silakan hubungi administrator.' },
+          {
+            error:
+              finishedAttempt.status === TestAttemptStatus.FAILED
+                ? 'Jawaban tes Anda sudah tersimpan, tetapi penilaiannya gagal. Hubungi admin untuk mengulang penilaian.'
+                : 'Anda tidak memiliki izin untuk mengulang ujian. Silakan hubungi administrator.',
+          },
           { status: 403 }
         );
       }

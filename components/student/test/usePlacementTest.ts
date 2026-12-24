@@ -109,14 +109,15 @@ export function usePlacementTest() {
         const startRes = await fetch("/api/test/start", { method: "POST" });
         if (!startRes.ok) {
           if (startRes.status === 401) router.push("/login");
-          setError("Unauthorized or failed to start test");
+          const payload = (await startRes.json().catch(() => ({}))) as { error?: string };
+          setError(payload.error || "Gagal memulai tes. Coba muat ulang halaman.");
           setIsLoading(false);
           return;
         }
 
         const stateRes = await fetch("/api/test/state");
         if (!stateRes.ok) {
-          setError("Failed to load test state");
+          setError("Gagal memuat soal tes. Coba muat ulang halaman.");
           setIsLoading(false);
           return;
         }
