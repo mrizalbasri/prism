@@ -1,3 +1,5 @@
+import { useId, type CSSProperties } from "react";
+
 export const SKILLS = [
   { name: "Vocabulary", color: "#f5821f" },
   { name: "Grammar", color: "#ffbf5e" },
@@ -12,6 +14,8 @@ const START_X = 880;
 const END_X = 1440;
 const LABEL_X = 1408;
 
+const BEAM_PATH = "M-253 640 760 440V453L-123 640Z";
+
 const RAYS = SKILLS.map((skill, index) => {
   const startTop = 345 + index * 17;
   const endTop = 20 + index * 100;
@@ -21,6 +25,7 @@ const RAYS = SKILLS.map((skill, index) => {
 
   return {
     ...skill,
+    order: { "--ray": index } as CSSProperties,
     path: `M${START_X} ${startTop} ${END_X} ${endTop}V${endTop + 100}L${START_X} ${startTop + 17}Z`,
     labelY: (startMid + slope * (LABEL_X - START_X)).toFixed(1),
     angle: ((Math.atan(slope) * 180) / Math.PI).toFixed(1),
@@ -33,6 +38,8 @@ type HeroPrismProps = {
 };
 
 export default function HeroPrism({ className = "hero-prism", onDark = false }: HeroPrismProps) {
+  const lightId = useId();
+
   return (
     <svg
       className={className}
@@ -41,16 +48,26 @@ export default function HeroPrism({ className = "hero-prism", onDark = false }: 
       role="img"
       aria-label="Satu cahaya masuk ke prisma dan terurai menjadi enam skill: Vocabulary, Grammar, Listening, Reading, Writing, dan Speaking"
     >
-      <path className="hero-prism-beam" d="M-253 640 760 440V453L-123 640Z" fill={onDark ? "#dce7f3" : "#173454"} />
+      <path className="hero-prism-beam" d={BEAM_PATH} fill={onDark ? "#dce7f3" : "#173454"} />
       <g className="hero-prism-rays">
         {RAYS.map((ray) => (
-          <path key={ray.name} d={ray.path} fill={ray.color} />
+          <path key={ray.name} d={ray.path} fill={ray.color} style={ray.order} />
         ))}
+      </g>
+      <clipPath id={lightId}>
+        <path d={BEAM_PATH} />
+        {RAYS.map((ray) => (
+          <path key={ray.name} d={ray.path} />
+        ))}
+      </clipPath>
+      <g clipPath={`url(#${lightId})`}>
+        <rect className="hero-prism-glint" width="110" height="640" fill="#fff" opacity="0" />
       </g>
       <g className="hero-prism-labels">
         {RAYS.map((ray) => (
           <text
             key={ray.name}
+            style={ray.order}
             transform={`translate(${LABEL_X} ${ray.labelY}) rotate(${ray.angle})`}
             dy="9"
             textAnchor="end"

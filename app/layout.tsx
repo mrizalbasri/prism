@@ -24,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: process.env.APP_URL ? new URL(process.env.APP_URL) : undefined,
-  title: 'PRISM — President Readiness in English Skill Measurement',
+  title: 'PRISM | Tes Penempatan Bahasa Inggris',
   description: 'Platform placement test Bahasa Inggris + modul pembelajaran mandiri berbasis AI untuk mahasiswa.',
   keywords: [
     "PRISM",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   authors: [{ name: "PRISM Team" }],
   applicationName: "PRISM",
   openGraph: {
-    title: "PRISM — AI-Powered English Placement Test & Learning Platform",
+    title: "PRISM | Tes Penempatan Bahasa Inggris",
     description: "Platform placement test Bahasa Inggris dan modul pembelajaran mandiri berbasis AI untuk mahasiswa.",
     siteName: "PRISM",
     locale: "id_ID",

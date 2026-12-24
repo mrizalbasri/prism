@@ -11,6 +11,7 @@ import DemoSection from "@/components/landing/DemoSection";
 import FaqSection from "@/components/landing/FaqSection";
 import FinalCtaSection from "@/components/landing/FinalCtaSection";
 import LandingFooter from "@/components/landing/LandingFooter";
+import LandingMotion from "@/components/landing/LandingMotion";
 
 export default async function HomePage() {
   const user = await getCurrentUser();
@@ -37,6 +38,7 @@ export default async function HomePage() {
         <FinalCtaSection isAuthenticated={isAuthenticated} destination={destination} />
       </main>
       <LandingFooter isAuthenticated={isAuthenticated} destination={destination} />
+      <LandingMotion />
     </div>
   );
 }

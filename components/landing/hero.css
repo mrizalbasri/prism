@@ -14,17 +14,17 @@
   color: var(--landing-ink);
   font-size: clamp(2.5rem, 1.6rem + 3.6vw, 3.75rem);
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.1;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 .prism-landing .hero-description {
   max-inline-size: 46ch;
-  margin: 1.1rem 0 0;
+  margin: 1.6rem 0 0;
   color: var(--landing-muted);
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .prism-landing .hero-actions {
@@ -32,19 +32,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 1.5rem;
+  margin-top: 2.25rem;
 }
 
 .prism-landing .landing-button.hero-primary-cta {
   padding-inline: 1.55rem;
-}
-
-.prism-landing .landing-button.hero-primary-cta svg {
-  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.prism-landing .landing-button.hero-primary-cta:hover svg {
-  transform: translateX(3px);
 }
 
 .prism-landing .hero-prism {
@@ -79,32 +71,5 @@
     inset: 0;
     z-index: -1;
     block-size: 100%;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .prism-landing .hero-prism-beam {
-    animation: hero-light 420ms cubic-bezier(0.5, 0, 0.75, 0) both;
-  }
-
-  .prism-landing .hero-prism-rays {
-    transform-origin: 880px 400px;
-    animation: hero-light 720ms 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .prism-landing .hero-prism-labels {
-    animation: hero-label 320ms 900ms ease-out both;
-  }
-}
-
-@keyframes hero-light {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes hero-label {
-  from {
-    opacity: 0;
   }
 }

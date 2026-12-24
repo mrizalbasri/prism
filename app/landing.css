@@ -20,6 +20,7 @@
   --landing-rose: #b83344;
   --landing-rose-soft: #fdf0f1;
   --landing-shadow: 0 28px 64px -40px rgb(23 52 84 / 0.34);
+  --section-space: clamp(5.5rem, 10.5vw, 9rem);
 
   min-height: 100dvh;
   color: var(--landing-ink);
@@ -67,8 +68,9 @@
 }
 
 .prism-landing .landing-section {
-  padding-block: clamp(4rem, 7vw, 6rem);
-  scroll-margin-top: 1rem;
+  padding-block: var(--section-space);
+  /* Anchored sections stop with their heading just below the sticky header. */
+  scroll-margin-top: calc(7.75rem - var(--section-space));
 }
 
 .prism-landing .heading-accent {
@@ -78,17 +80,17 @@
 .prism-landing .section-copy h2,
 .prism-landing .section-heading h2 {
   font-size: clamp(2.05rem, 1.3rem + 2.3vw, 3.15rem);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
   font-weight: 700;
   text-wrap: balance;
-  margin-block: 0 1.25rem;
+  margin-block: 0 1.75rem;
   color: var(--landing-ink);
 }
 
 .prism-landing .section-lead {
   font-size: clamp(0.96rem, 0.92rem + 0.2vw, 1.04rem);
-  line-height: 1.72;
+  line-height: 1.8;
   color: var(--landing-muted);
   max-inline-size: 46ch;
 }
