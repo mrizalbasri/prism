@@ -60,20 +60,21 @@ export default function SpeakingPracticePanel({
               {scenario.title}
             </h2>
             <p className="font-inter text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-              {scenario.scenario}
+              {scenario.description}
             </p>
+            <ul className="font-inter text-sm text-gray-500 dark:text-gray-400 leading-relaxed list-disc pl-5">
+              {scenario.prompts.map((prompt) => (
+                <li key={prompt}>{prompt}</li>
+              ))}
+            </ul>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-4 text-xs text-gray-450 dark:text-gray-400 pt-3 border-t border-red-200/30">
-          <span className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-base text-gray-400">timer</span>
-            Waktu Skenario: {scenario.duration} detik
-          </span>
           <span
             className={`px-2 py-0.5 rounded font-bold uppercase tracking-wider ${
-              scenario.level === "Advanced"
+              scenario.level === "ADVANCED"
                 ? "bg-green-50 text-green-600 dark:bg-green-500/10"
-                : scenario.level === "Intermediate"
+                : scenario.level === "INTERMEDIATE"
                   ? "bg-yellow-50 text-yellow-600 dark:bg-yellow-500/10"
                   : "bg-red-50 text-red-600 dark:bg-red-500/10"
             }`}

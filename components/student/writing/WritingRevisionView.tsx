@@ -27,7 +27,7 @@ export default function WritingRevisionView({
   const [activeTextTab, setActiveTextTab] = useState<"revised" | "original">("revised");
 
   const wordCount = revisedEssay.trim().split(/\s+/).filter((w) => w.length > 0).length;
-  const isReadyToSubmit = wordCount >= prompt.minWords && revisedEssay.trim() !== "";
+  const isReadyToSubmit = wordCount >= prompt.wordCountMin && revisedEssay.trim() !== "";
 
   async function handleRevisionSubmit() {
     if (!isReadyToSubmit || isSubmitting) return;
@@ -345,12 +345,12 @@ export default function WritingRevisionView({
               <div className="flex items-center gap-2">
                 <span
                   className={`font-mono text-xs font-bold ${
-                    wordCount >= prompt.minWords ? "text-emerald-600" : "text-slate-400"
+                    wordCount >= prompt.wordCountMin ? "text-emerald-600" : "text-slate-400"
                   }`}
                 >
-                  {wordCount} / {prompt.minWords} kata
+                  {wordCount} / {prompt.wordCountMin} kata
                 </span>
-                {wordCount >= prompt.minWords && (
+                {wordCount >= prompt.wordCountMin && (
                   <span className="material-symbols-outlined text-emerald-600 text-sm">
                     check_circle
                   </span>

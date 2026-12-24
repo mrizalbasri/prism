@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { PracticeIcon } from '@/components/student/PracticeIcon';
 import { sessionReward } from '@/components/student/sessionReward';
 import { currentStreak } from '@/components/student/grammar/grammarRewards';
@@ -98,6 +99,13 @@ export default function GrammarPracticePage() {
       <div className="max-w-2xl mx-auto space-y-6">
         {/* Page Header */}
         <div className="space-y-1">
+          <Link
+            href="/student"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-blue-600 transition-colors"
+          >
+            <span className="material-symbols-outlined text-base">arrow_back</span>
+            Kembali ke Dashboard
+          </Link>
           <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
             <PracticeIcon name="grammar" size={32} />
             <span className="font-hanken font-bold text-sm uppercase tracking-widest">Grammar Practice</span>

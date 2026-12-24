@@ -78,7 +78,7 @@ export default function WritingPage() {
   }, [router]);
 
   async function handleSubmit() {
-    if (!selectedPrompt || wordCount < selectedPrompt.minWords) return;
+    if (!selectedPrompt || wordCount < selectedPrompt.wordCountMin) return;
 
     setActionError(null);
     setIsSubmitting(true);
@@ -277,17 +277,17 @@ export default function WritingPage() {
                 <span className="material-symbols-outlined text-orange-600 text-3xl p-2 rounded-xl bg-orange-500/10">assignment</span>
                 <div className="flex-1 space-y-1">
                   <h2 className="font-hanken text-xl font-bold text-gray-900 dark:text-white">{selectedPrompt.title}</h2>
-                  <p className="font-inter text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{selectedPrompt.prompt}</p>
+                  <p className="font-inter text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{selectedPrompt.promptText}</p>
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-4 text-xs text-gray-450 dark:text-gray-400 pt-3 border-t border-orange-200/30">
                 <span className="flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-base text-gray-400">straighten</span>
-                  Target: Min. {selectedPrompt.minWords} kata
+                  Target: Min. {selectedPrompt.wordCountMin} kata
                 </span>
                 <span className={`px-2 py-0.5 rounded font-bold uppercase tracking-wider ${
-                  selectedPrompt.level === "Advanced" ? "bg-green-50 text-green-600 dark:bg-green-500/10" :
-                  selectedPrompt.level === "Intermediate" ? "bg-yellow-50 text-yellow-600 dark:bg-yellow-500/10" :
+                  selectedPrompt.level === "ADVANCED" ? "bg-green-50 text-green-600 dark:bg-green-500/10" :
+                  selectedPrompt.level === "INTERMEDIATE" ? "bg-yellow-50 text-yellow-600 dark:bg-yellow-500/10" :
                   "bg-red-50 text-red-600 dark:bg-red-500/10"
                 }`}>
                   {selectedPrompt.level}
@@ -318,11 +318,11 @@ export default function WritingPage() {
                     <h3 className="font-hanken text-base font-bold text-gray-900 dark:text-white">Workspace Penulisan</h3>
                     <div className="flex items-center gap-2">
                       <span className={`font-mono text-sm font-bold ${
-                        wordCount >= selectedPrompt.minWords ? "text-green-600" : "text-gray-500"
+                        wordCount >= selectedPrompt.wordCountMin ? "text-green-600" : "text-gray-500"
                       }`}>
-                        {wordCount} / {selectedPrompt.minWords} kata
+                        {wordCount} / {selectedPrompt.wordCountMin} kata
                       </span>
-                      {wordCount >= selectedPrompt.minWords && (
+                      {wordCount >= selectedPrompt.wordCountMin && (
                         <span className="material-symbols-outlined text-green-600 text-lg">check_circle</span>
                       )}
                     </div>
@@ -339,7 +339,7 @@ export default function WritingPage() {
                 <div className="flex justify-end pt-2">
                   <button
                     onClick={() => void handleSubmit()}
-                    disabled={isSubmitting || wordCount < selectedPrompt.minWords}
+                    disabled={isSubmitting || wordCount < selectedPrompt.wordCountMin}
                     className="inline-flex items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-hanken font-bold px-8 py-4 rounded-xl hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed group cursor-pointer border-0"
                   >
                     <span className="material-symbols-outlined">send</span>

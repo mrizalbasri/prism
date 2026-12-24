@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Logo from "@/components/ui/Logo";
-import FeedbackBanner from "@/components/student/FeedbackBanner";
+import FeedbackBanner from "@/components/student/FeedbackBanner";
+import { READ_ALONG_LIMIT_SEC } from "@/components/student/speaking/types";
 import ReadAlongPlayer from "@/components/student/speaking/ReadAlongPlayer";
 import SpeakingHistory from "@/components/student/speaking/SpeakingHistory";
 import SpeakingPracticePanel from "@/components/student/speaking/SpeakingPracticePanel";
@@ -185,9 +186,9 @@ export default function SpeakingPage() {
                 scenario={{
                   id: selectedScenario.id,
                   title: selectedScenario.title,
-                  description: selectedScenario.description || selectedScenario.scenario || "",
-                  targetText: selectedScenario.targetText || selectedScenario.scenario || "",
-                  duration: selectedScenario.duration,
+                  description: selectedScenario.description || "",
+                  targetText: selectedScenario.targetText || "",
+                  duration: READ_ALONG_LIMIT_SEC,
                   level: selectedScenario.level,
                 }}
                 onBack={() => leavePracticeTo("scenarios")}

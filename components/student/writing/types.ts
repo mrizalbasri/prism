@@ -1,9 +1,9 @@
 export type WritingPrompt = {
   id: string;
   title: string;
-  prompt: string;
-  level: "Beginner" | "Intermediate" | "Advanced";
-  minWords: number;
+  promptText: string;
+  level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
+  wordCountMin: number;
 };
 
 export type FeedbackObject = {

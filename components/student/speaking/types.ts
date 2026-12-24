@@ -29,9 +29,8 @@ export type FeedbackObject = {
 export type SpeakingScenario = {
   id: string;
   title: string;
-  scenario: string;
-  level: "Beginner" | "Intermediate" | "Advanced";
-  duration: number;
+  prompts: string[];
+  level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
   description?: string;
   isReadAlong?: boolean;
   targetText?: string;
@@ -57,3 +56,6 @@ export type Session = {
 export type SessionApi = Partial<Session> & {
   overallScore?: number;
 };
+
+// Read-along recordings stop by themselves after this many seconds
+export const READ_ALONG_LIMIT_SEC = 120;
