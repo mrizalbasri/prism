@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { LANDING_ONLY } from "./lib/landing-only";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -6,6 +7,16 @@ const nextConfig: NextConfig = {
   experimental: {
     // Limit workers to 1 to prevent OOM errors on page collection phase
     cpus: 1,
+  },
+  async redirects() {
+    if (!LANDING_ONLY) return [];
+    return [
+      {
+        source: "/:section(login|register|student|admin|demo|api)/:rest*",
+        destination: "/",
+        permanent: false,
+      },
+    ];
   },
   async headers() {
     return [

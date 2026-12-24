@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
+import { LANDING_ONLY } from "@/lib/landing-only";
 import HeroPrism from "./HeroPrism";
 import "./hero.css";
 
@@ -19,11 +20,16 @@ export default function HeroSection({ isAuthenticated, destination }: HeroSectio
             mandiri berbasis AI.
           </p>
           <div className="hero-actions">
-            <Link href={destination} className="landing-button primary hero-primary-cta">
-              {isAuthenticated ? "Buka Dashboard" : "Mulai Tes"}
-              <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-            <a href="#demo-section" className="landing-button secondary">
+            {!LANDING_ONLY && (
+              <Link href={destination} className="landing-button primary hero-primary-cta">
+                {isAuthenticated ? "Buka Dashboard" : "Mulai Tes"}
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            )}
+            <a
+              href="#demo-section"
+              className={`landing-button ${LANDING_ONLY ? "primary hero-primary-cta" : "secondary"}`}
+            >
               <Play size={14} aria-hidden="true" />
               Lihat Demo
             </a>

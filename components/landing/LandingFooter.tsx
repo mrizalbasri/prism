@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/ui/Logo";
+import { LANDING_ONLY } from "@/lib/landing-only";
 import "./closing.css";
 
 type LandingFooterProps = {
@@ -27,9 +28,11 @@ export default function LandingFooter({ isAuthenticated, destination }: LandingF
             <a href="#ai-learning">Modul Belajar</a>
             <a href="#demo-section">Demo</a>
             <a href="#faq">FAQ</a>
-            <Link href={isAuthenticated ? destination : "/login"}>
-              {isAuthenticated ? "Dashboard" : "Masuk"}
-            </Link>
+            {!LANDING_ONLY && (
+              <Link href={isAuthenticated ? destination : "/login"}>
+                {isAuthenticated ? "Dashboard" : "Masuk"}
+              </Link>
+            )}
           </nav>
         </div>
         <div className="footer-bottom">
