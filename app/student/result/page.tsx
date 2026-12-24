@@ -8,8 +8,7 @@ import AIProcessingLoader from "@/components/student/AIProcessingLoader";
 
 // Import modular components
 import ResultHero from "@/components/student/result/ResultHero";
-import CompetencyChart from "@/components/student/result/CompetencyChart";
-import RecommendationGrid from "@/components/student/result/RecommendationGrid";
+import SkillPlan from "@/components/student/result/SkillPlan";
 import StudyGuidance from "@/components/student/result/StudyGuidance";
 import AnswerReviewSection, { SectionReview } from "@/components/student/result/AnswerReviewSection";
 
@@ -40,82 +39,17 @@ type ResultPayload = {
   message?: string;
 };
 
-function getLevelMeta(level: Result["level"]) {
-  if (level === "BEGINNER")
-    return {
-      label: "Beginner",
-      bg: "bg-red-50 dark:bg-red-500/10",
-      border: "border-red-200/50 dark:border-red-800/30",
-      text: "text-red-600 dark:text-red-400",
-      gradientFrom: "from-red-500",
-      gradientTo: "to-rose-600",
-      icon: "trending_up",
-    };
-  if (level === "INTERMEDIATE")
-    return {
-      label: "Intermediate",
-      bg: "bg-yellow-50 dark:bg-yellow-500/10",
-      border: "border-yellow-200/50 dark:border-yellow-800/30",
-      text: "text-yellow-600 dark:text-yellow-400",
-      gradientFrom: "from-yellow-500",
-      gradientTo: "to-amber-600",
-      icon: "star_half",
-    };
-  return {
-    label: "Advanced",
-    bg: "bg-green-50 dark:bg-green-500/10",
-    border: "border-green-200/50 dark:border-green-800/30",
-    text: "text-green-600 dark:text-green-400",
-    gradientFrom: "from-green-500",
-    gradientTo: "to-emerald-600",
-    icon: "workspace_premium",
-  };
-}
-
-function getGuidance(level: Result["level"]) {
-  if (level === "BEGINNER")
-    return {
-      title: "Membangun Fondasi yang Kuat",
-      description:
-        "Kemampuan bahasa Inggris Anda berada di tahap awal. Fokus utama adalah membangun dasar kosakata dan tata bahasa dasar secara konsisten.",
-      tips: [
-        "Pelajari tata bahasa dasar dan pola kalimat sederhana setiap hari.",
-        "Latih kosakata akademik menggunakan flashcard modul Vocabulary PRISM.",
-        "Biasakan mendengarkan audio bahasa Inggris dengan bantuan subtitle.",
-        "Praktikkan menulis kalimat sederhana dan minta koreksi feedback AI.",
-      ],
-    };
-  if (level === "INTERMEDIATE")
-    return {
-      title: "Tingkatkan Konsistensi & Kepercayaan Diri",
-      description:
-        "Anda memiliki pemahaman yang cukup baik. Saatnya meningkatkan keterampilan ekspresi formal dan komunikasi akademik.",
-      tips: [
-        "Latih menulis esai terstruktur secara mingguan melalui modul Writing.",
-        "Ikuti diskusi akademik dan presentasikan topik dalam bahasa Inggris.",
-        "Perkaya bacaan dengan artikel jurnal ilmiah dan berita internasional.",
-        "Gunakan modul Speaking PRISM untuk memperlancar intonasi lisan Anda.",
-      ],
-    };
-  return {
-    title: "Kuasai Ketepatan & Ekspresi Akademik Tingkat Lanjut",
-    description:
-      "Luar biasa! Kemampuan Anda sangat baik. Fokus sekarang adalah memoles kefasihan dan memperkaya kosakata spesifik bidang studi.",
-    tips: [
-      "Banyak membaca publikasi riset, jurnal internasional, dan literatur kompleks.",
-      "Latih menulis paper akademis formal dengan diksi tingkat tinggi.",
-      "Ikuti webinar internasional dan coba berbicara aktif tanpa teks bantu.",
-      "Gunakan kemampuan Anda untuk membimbing rekan yang memerlukan bantuan.",
-    ],
-  };
-}
+const LEVEL_LABELS = {
+  BEGINNER: "Beginner",
+  INTERMEDIATE: "Intermediate",
+  ADVANCED: "Advanced",
+};
 
 export default function StudentResultPage() {
   const router = useRouter();
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [barsVisible, setBarsVisible] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
   const [progressPercent, setProgressPercent] = useState(0);
   const [activeTab, setActiveTab] = useState<"summary" | "review">("summary");
@@ -150,7 +84,6 @@ export default function StudentResultPage() {
           pollingRef.current = null;
         }
         setResult(data.result);
-        setTimeout(() => setBarsVisible(true), 150);
       } else {
         if (!isPolling && !pollingRef.current) {
           pollingRef.current = setInterval(() => {
@@ -283,99 +216,71 @@ export default function StudentResultPage() {
     );
   }
 
-  const meta = getLevelMeta(result.level);
-  const guidance = getGuidance(result.level);
-  const totalScore = Math.round(result.overallScore);
   const completedDate = new Date(result.completedAt).toLocaleDateString(
     "id-ID",
     { day: "numeric", month: "long", year: "numeric" }
   );
+  const wrongCount = reviewSections
+    .flatMap((s) => s.questions ?? [])
+    .filter((q) => !q.isCorrect).length;
+  const tabs = [
+    { id: "summary", label: "Ringkasan" },
+    { id: "review", label: wrongCount > 0 ? `Pembahasan (${wrongCount} salah)` : "Pembahasan" },
+  ] as const;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] text-slate-800 dark:text-slate-200 flex flex-col font-inter transition-colors duration-500">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-white/80 dark:bg-[#0B0F19]/80 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/80 px-6 py-4 transition-colors duration-500">
+    <div className="min-h-screen bg-blue-50 text-primary flex flex-col font-inter">
+      <header className="sticky top-0 z-50 bg-white border-b border-primary/10 px-4 sm:px-6 py-3">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <Link href="/" className="flex items-center">
-            <Logo className="h-10 w-32" />
+            <Logo className="h-11 w-36" />
           </Link>
           <Link
             href="/student"
-            className="flex items-center gap-2 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors font-inter text-sm font-semibold"
+            className="inline-flex min-h-11 items-center font-inter text-sm font-semibold text-gray-600 hover:text-primary transition-colors"
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-              <line x1="19" y1="12" x2="5" y2="12" />
-              <polyline points="12 19 5 12 12 5" />
-            </svg>
-            <span className="hidden sm:inline">Kembali ke Dashboard</span>
+            Kembali ke dashboard
           </Link>
         </div>
       </header>
 
-      <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
-        {/* Hero Score Banner */}
+      <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
         <ResultHero
-          totalScore={totalScore}
-          level={result.level}
+          totalScore={Math.round(result.overallScore)}
+          levelLabel={LEVEL_LABELS[result.level]}
+          levelDescription={result.levelDescription}
           cefrLevel={result.cefrLevel}
           completedDate={completedDate}
-          meta={meta}
+          scores={result.scores}
         />
 
-        {/* Navigation Tabs */}
-        <div className="flex border-b border-slate-200/80 dark:border-slate-800 gap-2">
-          <button
-            onClick={() => setActiveTab("summary")}
-            className={`pb-3 px-4 font-hanken text-sm font-bold flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
-              activeTab === "summary"
-                ? "border-blue-600 text-blue-600 dark:text-blue-400"
-                : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
-            }`}
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-              <path d="M4 6h16M4 12h16M4 18h7" />
-            </svg>
-            Ringkasan & Analisis
-          </button>
-          <button
-            onClick={() => setActiveTab("review")}
-            className={`pb-3 px-4 font-hanken text-sm font-bold flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
-              activeTab === "review"
-                ? "border-blue-600 text-blue-600 dark:text-blue-400"
-                : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
-            }`}
-          >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            Review Jawaban & Penjelasan
-            {reviewSections.some((s) => s.questions?.some((q) => !q.isCorrect)) && (
-              <span className="w-2 h-2 rounded-full bg-rose-500" />
-            )}
-          </button>
+        <div className="mt-10 flex gap-6 sm:gap-8 border-b border-primary/15">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              aria-current={activeTab === tab.id ? "true" : undefined}
+              className={`-mb-px min-h-12 border-b-3 font-inter text-base font-semibold transition-colors cursor-pointer ${
+                activeTab === tab.id
+                  ? "border-teal-700 text-primary"
+                  : "border-transparent text-gray-600 hover:text-primary"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
 
-        {/* Tab Content */}
-        {activeTab === "summary" ? (
-          /* 2-Column Dashboard Layout */
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-            {/* Left Column (2/3 width) */}
-            <div className="lg:col-span-2 space-y-8">
-              {/* Competency breakdown with 6-axis Radar Chart */}
-              <CompetencyChart scores={result.scores} barsVisible={barsVisible} />
-
-              {/* Action Recommendations */}
-              <RecommendationGrid scores={result.scores} />
+        <div className="mt-10">
+          {activeTab === "summary" ? (
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] gap-10 lg:gap-12 items-start">
+              <SkillPlan scores={result.scores} />
+              <StudyGuidance level={result.level} />
             </div>
-
-            {/* Right Column (1/3 width) */}
-            <StudyGuidance level={result.level} guidance={guidance} />
-          </div>
-        ) : (
-          <div className="space-y-6">
+          ) : (
             <AnswerReviewSection sections={reviewSections} isLoading={isLoadingReview} />
-          </div>
-        )}
+          )}
+        </div>
       </main>
     </div>
   );

@@ -44,13 +44,22 @@ export interface AnswerReviewSectionProps {
 
 // ── Section metadata ───────────────────────────────────────────────
 
-const SECTION_META: Record<string, { label: string; color: string; bg: string; icon: string }> = {
-  VOCABULARY: { label: "Vocabulary", color: "text-blue-600 dark:text-blue-400", bg: "bg-blue-50 dark:bg-blue-500/10", icon: "style" },
-  GRAMMAR:    { label: "Grammar",    color: "text-purple-600 dark:text-purple-400", bg: "bg-purple-50 dark:bg-purple-500/10", icon: "spellcheck" },
-  LISTENING:  { label: "Listening",  color: "text-teal-600 dark:text-teal-400", bg: "bg-teal-50 dark:bg-teal-500/10", icon: "headphones" },
-  READING:    { label: "Reading",    color: "text-green-600 dark:text-green-400", bg: "bg-green-50 dark:bg-green-500/10", icon: "menu_book" },
-  WRITING:    { label: "Writing",    color: "text-orange-600 dark:text-orange-400", bg: "bg-orange-50 dark:bg-orange-500/10", icon: "edit_document" },
-  SPEAKING:   { label: "Speaking",   color: "text-red-600 dark:text-red-400", bg: "bg-red-50 dark:bg-red-500/10", icon: "record_voice_over" },
+const SECTION_LABELS: Record<string, string> = {
+  VOCABULARY: "Vocabulary",
+  GRAMMAR: "Grammar",
+  LISTENING: "Listening",
+  READING: "Reading",
+  WRITING: "Writing",
+  SPEAKING: "Speaking",
+};
+
+const FEEDBACK_LABELS: Record<string, string> = {
+  grammar: "Tata bahasa",
+  vocabulary: "Kosakata",
+  content: "Isi",
+  organization: "Susunan",
+  fluency: "Kelancaran",
+  pronunciation: "Pengucapan",
 };
 
 const OPTION_LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"];
@@ -77,14 +86,15 @@ export default function AnswerReviewSection({ sections, isLoading }: AnswerRevie
 
   if (isLoading) {
     return (
-      <div className="bg-white dark:bg-[#151D30] rounded-3xl border border-slate-200/60 dark:border-slate-800/80 p-8 text-center space-y-3">
-        <div className="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="font-inter text-xs text-slate-500 dark:text-slate-400">Memuat rincian soal dan pembahasan...</p>
-      </div>
+      <p role="status" className="font-inter text-base text-gray-600">
+        Memuat soal dan pembahasan...
+      </p>
     );
   }
 
-  if (allTabs.length === 0) return null;
+  if (allTabs.length === 0) {
+    return <p className="font-inter text-base text-gray-600">Pembahasan belum tersedia untuk tes ini.</p>;
+  }
 
   const currentObjective = objectiveSections.find((s) => s.sectionType === effectiveSection);
 
@@ -98,37 +108,23 @@ export default function AnswerReviewSection({ sections, isLoading }: AnswerRevie
 
   return (
     <div className="space-y-5">
-      {/* Header */}
-      <div className="flex items-center gap-2.5 text-slate-700 dark:text-slate-350">
-        <span className="material-symbols-outlined text-xl">fact_check</span>
-        <h2 className="font-hanken text-lg font-bold text-slate-900 dark:text-white">
-          Review Jawaban Tes
-        </h2>
-      </div>
-
       {/* Section tabs */}
       <div className="flex flex-wrap gap-2">
         {allTabs.map((type) => {
-          const meta = SECTION_META[type] ?? { label: type, color: "", bg: "", icon: "help" };
           const isActive = type === effectiveSection;
-          const sec = objectiveSections.find((s) => s.sectionType === type);
-          const hasWrong = sec ? sec.questions?.some((q) => !q.isCorrect) : false;
 
           return (
             <button
               key={type}
               onClick={() => { setActiveSection(type); setShowOnlyWrong(false); }}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+              aria-pressed={isActive}
+              className={`min-h-11 px-5 rounded-full border font-inter text-sm font-semibold transition-colors cursor-pointer ${
                 isActive
-                  ? `${meta.bg} ${meta.color} border-current/20 shadow-sm`
-                  : "bg-white dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 border-slate-200/60 dark:border-slate-700/60 hover:border-slate-300 dark:hover:border-slate-600"
+                  ? "bg-primary border-primary text-white"
+                  : "bg-white border-primary/15 text-gray-700 hover:border-primary/40"
               }`}
             >
-              <span className="material-symbols-outlined text-sm">{meta.icon}</span>
-              {meta.label}
-              {hasWrong && !isActive && (
-                <span className="w-1.5 h-1.5 rounded-full bg-rose-500 ml-0.5" />
-              )}
+              {SECTION_LABELS[type] ?? type}
             </button>
           );
         })}
@@ -138,44 +134,30 @@ export default function AnswerReviewSection({ sections, isLoading }: AnswerRevie
       {currentObjective && (
         <div className="space-y-4">
           {/* Stats bar */}
-          <div className="flex items-center justify-between bg-white dark:bg-[#151D30] rounded-2xl border border-slate-200/60 dark:border-slate-800/80 p-4">
-            <div className="flex items-center gap-4 text-xs font-bold">
-              <span className="text-slate-500 dark:text-slate-400">
-                {totalQ} soal
-              </span>
-              <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-                <span className="material-symbols-outlined text-sm">check_circle</span>
-                {correctQ} benar
-              </span>
-              <span className="flex items-center gap-1 text-rose-600 dark:text-rose-400">
-                <span className="material-symbols-outlined text-sm">cancel</span>
-                {wrongQ} salah
-              </span>
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="font-inter text-base text-gray-700">
+              <strong className="text-primary">{correctQ} benar</strong> dan{" "}
+              <strong className="text-primary">{wrongQ} salah</strong> dari {totalQ} soal
+            </p>
             {wrongQ > 0 && (
               <button
                 onClick={() => setShowOnlyWrong((v) => !v)}
-                className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
-                  showOnlyWrong
-                    ? "bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-200/50 dark:border-rose-800/30"
-                    : "bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 border-slate-200/60 dark:border-slate-700/60"
-                }`}
+                aria-pressed={showOnlyWrong}
+                className="min-h-11 font-inter text-sm font-semibold text-teal-800 underline underline-offset-4 hover:text-primary cursor-pointer"
               >
-                {showOnlyWrong ? "Tampilkan Semua" : "Hanya Salah"}
+                {showOnlyWrong ? "Tampilkan semua soal" : "Hanya yang salah"}
               </button>
             )}
           </div>
 
           {/* Question list */}
           <div className="space-y-3">
-            {displayQuestions.length === 0 && showOnlyWrong && (
-              <div className="text-center py-8 text-sm text-slate-400 dark:text-slate-500">
-                <span className="material-symbols-outlined text-3xl mb-2 block">celebration</span>
-                Semua jawaban Anda benar di seksi ini!
-              </div>
-            )}
-            {displayQuestions.map((q, idx) => (
-              <QuestionCard key={q.questionId} question={q} index={idx + 1} />
+            {displayQuestions.map((q) => (
+              <QuestionCard
+                key={q.questionId}
+                question={q}
+                number={(currentObjective.questions ?? []).indexOf(q) + 1}
+              />
             ))}
           </div>
         </div>
@@ -207,99 +189,71 @@ export default function AnswerReviewSection({ sections, isLoading }: AnswerRevie
 
 // ── QuestionCard ────────────────────────────────────────────────────
 
-function QuestionCard({ question, index }: { question: QuestionReview; index: number }) {
+function QuestionCard({ question, number }: { question: QuestionReview; number: number }) {
   const [expanded, setExpanded] = useState(!question.isCorrect);
 
   return (
-    <div
-      className={`bg-white dark:bg-[#151D30] rounded-2xl border p-5 transition-all ${
-        question.isCorrect
-          ? "border-slate-200/60 dark:border-slate-800/80"
-          : "border-rose-200/60 dark:border-rose-900/40"
-      }`}
-    >
-      {/* Question header */}
+    <div className="bg-white rounded-2xl border border-primary/10 p-5 sm:p-6">
       <button
         onClick={() => setExpanded((v) => !v)}
-        className="w-full flex items-start gap-3 text-left cursor-pointer"
+        aria-expanded={expanded}
+        className="w-full flex items-start gap-4 text-left cursor-pointer"
       >
-        <span
-          className={`flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold ${
-            question.isCorrect
-              ? "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-              : "bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400"
-          }`}
-        >
-          {question.isCorrect ? "✓" : "✗"}
-        </span>
-        <div className="flex-grow min-w-0">
-          <p className="font-inter text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
-            <span className="font-bold text-slate-400 dark:text-slate-500 mr-1.5">#{index}</span>
+        <span className="flex-grow min-w-0">
+          <span className="flex items-center gap-2 font-inter text-sm font-semibold">
+            <span className="text-gray-600">Soal {number}</span>
+            <span className={question.isCorrect ? "text-teal-800" : "text-red-700"}>
+              {question.isCorrect ? "Benar" : "Salah"}
+            </span>
+          </span>
+          <span className="mt-1.5 block font-inter text-base leading-relaxed text-primary">
             {question.questionText}
-          </p>
-        </div>
-        <span className={`material-symbols-outlined text-slate-400 transition-transform flex-shrink-0 ${expanded ? "rotate-180" : ""}`}>
+          </span>
+        </span>
+        <span
+          aria-hidden="true"
+          className={`material-symbols-outlined text-gray-600 transition-transform flex-shrink-0 ${expanded ? "rotate-180" : ""}`}
+        >
           expand_more
         </span>
       </button>
 
-      {/* Expanded details */}
       {expanded && (
-        <div className="mt-4 ml-10 space-y-3">
-          {/* Options */}
-          <div className="space-y-1.5">
+        <div className="mt-5 space-y-5">
+          <ul className="space-y-2">
             {question.options.map((opt, i) => {
-              const letter = OPTION_LETTERS[i] ?? String(i + 1);
               const isCorrectOption = opt === question.correctAnswer;
-              const isSelectedOption = opt === question.selectedAnswer;
-              const isWrongSelection = isSelectedOption && !question.isCorrect;
+              const isWrongSelection = opt === question.selectedAnswer && !question.isCorrect;
 
               return (
-                <div
+                <li
                   key={`${question.questionId}-opt-${i}`}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-inter transition-all ${
+                  className={`flex items-start gap-3 rounded-xl px-4 py-2.5 font-inter text-base leading-relaxed ${
                     isCorrectOption
-                      ? "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/30"
+                      ? "bg-teal-100 text-teal-950"
                       : isWrongSelection
-                      ? "bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-200/50 dark:border-rose-800/30 line-through"
-                      : "text-slate-600 dark:text-slate-400"
+                      ? "bg-red-50 text-red-900"
+                      : "text-gray-700"
                   }`}
                 >
-                  <span className={`w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-bold ${
-                    isCorrectOption
-                      ? "bg-emerald-500 text-white"
-                      : isWrongSelection
-                      ? "bg-rose-500 text-white"
-                      : "bg-slate-100 dark:bg-slate-800 text-slate-500"
-                  }`}>
-                    {letter}
-                  </span>
-                  <span className="leading-relaxed">{opt}</span>
-                  {isCorrectOption && (
-                    <span className="material-symbols-outlined text-emerald-500 text-sm ml-auto">check_circle</span>
+                  <span className="font-semibold">{OPTION_LETTERS[i] ?? String(i + 1)}</span>
+                  <span className="flex-grow">{opt}</span>
+                  {(isCorrectOption || isWrongSelection) && (
+                    <span className="shrink-0 text-sm font-semibold leading-[inherit]">
+                      {isCorrectOption ? "Jawaban benar" : "Jawaban Anda"}
+                    </span>
                   )}
-                  {isWrongSelection && (
-                    <span className="material-symbols-outlined text-rose-500 text-sm ml-auto">cancel</span>
-                  )}
-                </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
 
-          {/* Explanation */}
           {question.explanation && (
-            <div className="bg-amber-50/50 dark:bg-amber-500/5 border border-amber-200/50 dark:border-amber-900/30 rounded-xl p-4">
-              <div className="flex items-start gap-2">
-                <span className="material-symbols-outlined text-amber-500 text-sm mt-0.5 flex-shrink-0">lightbulb</span>
-                <div>
-                  <span className="text-[10px] font-extrabold text-amber-600 dark:text-amber-400 uppercase tracking-widest block mb-1">
-                    Penjelasan
-                  </span>
-                  <p className="font-inter text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                    {question.explanation}
-                  </p>
-                </div>
-              </div>
+            <div className="border-t border-primary/10 pt-5">
+              <h3 className="font-inter text-sm font-semibold text-primary">Penjelasan</h3>
+              <p className="mt-1.5 max-w-prose font-inter text-base leading-relaxed text-gray-700">
+                {question.explanation}
+              </p>
             </div>
           )}
         </div>
@@ -331,7 +285,6 @@ interface FeedbackFields {
 }
 
 function SubjectiveFeedbackCard({ type, content, wordCount, feedback, rawScore }: SubjectiveFeedbackCardProps) {
-  const meta = SECTION_META[type.toUpperCase()];
   const fb = (typeof feedback === "object" && feedback !== null ? feedback : {}) as FeedbackFields;
 
   const feedbackEntries = Object.entries(fb).filter(
@@ -339,79 +292,57 @@ function SubjectiveFeedbackCard({ type, content, wordCount, feedback, rawScore }
   );
 
   return (
-    <div className="bg-white dark:bg-[#151D30] rounded-2xl border border-slate-200/60 dark:border-slate-800/80 p-6 space-y-5">
-      {/* Score header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className={`w-10 h-10 rounded-xl ${meta?.bg} ${meta?.color} flex items-center justify-center border border-current/10`}>
-            <span className="material-symbols-outlined">{meta?.icon}</span>
-          </div>
-          <div>
-            <h3 className="font-hanken text-sm font-bold text-slate-900 dark:text-white">
-              {type === "writing" ? "Esai Anda" : "Transkrip Rekaman Anda"}
-            </h3>
-            {wordCount !== undefined && (
-              <p className="text-xs text-slate-400">{wordCount} kata</p>
-            )}
-          </div>
+    <div className="bg-white rounded-2xl border border-primary/10 p-5 sm:p-8 space-y-8">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h2 className="font-hanken text-2xl font-bold text-primary">
+            {type === "writing" ? "Esai Anda" : "Transkrip rekaman Anda"}
+          </h2>
+          {wordCount !== undefined && (
+            <p className="mt-1 font-inter text-sm text-gray-600">{wordCount} kata</p>
+          )}
         </div>
-        <div className="text-right">
-          <p className="font-mono text-2xl font-black text-slate-900 dark:text-white">
-            {Math.round(rawScore)}
-            <span className="text-xs font-semibold text-slate-400 ml-0.5">%</span>
-          </p>
-        </div>
+        <p className="font-hanken text-4xl font-bold leading-none text-primary">
+          <span className="sr-only">Skor </span>
+          {Math.round(rawScore)}
+        </p>
       </div>
 
-      {/* Student's response */}
       {content && (
-        <div className="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-4 border border-slate-200/40 dark:border-slate-700/40">
-          <p className="font-inter text-xs text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
-            {content}
-          </p>
-        </div>
+        <p className="max-w-prose font-inter text-base leading-relaxed text-gray-700 whitespace-pre-line">
+          {content}
+        </p>
       )}
 
-      {/* AI feedback breakdown */}
       {feedbackEntries.length > 0 && (
-        <div className="space-y-3">
-          <span className="text-[10px] font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-widest">
-            Umpan Balik AI
-          </span>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {feedbackEntries.map(([key, value]) => {
-              if (key === "suggestions") return null;
-              return (
-                <div key={key} className="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-4 border border-slate-200/30 dark:border-slate-700/30 space-y-1">
-                  <span className="text-[10px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
-                    {key.replace(/([A-Z])/g, " $1").trim()}
-                  </span>
-                  <p className="font-inter text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                    {String(value)}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <section className="border-t border-primary/10 pt-8">
+          <h3 className="font-hanken text-xl font-bold text-primary">Umpan balik AI</h3>
+          <dl className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
+            {feedbackEntries.map(([key, value]) => (
+              <div key={key}>
+                <dt className="font-inter text-sm font-semibold text-primary first-letter:uppercase">
+                  {FEEDBACK_LABELS[key] ?? key}
+                </dt>
+                <dd className="mt-1.5 font-inter text-base leading-relaxed text-gray-700">
+                  {String(value)}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       )}
 
-      {/* Suggestions */}
       {fb.suggestions && fb.suggestions.length > 0 && (
-        <div className="bg-amber-50/50 dark:bg-amber-500/5 border border-amber-200/50 dark:border-amber-900/30 rounded-xl p-4 space-y-2">
-          <span className="text-[10px] font-extrabold text-amber-600 dark:text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-sm">lightbulb</span>
-            Rekomendasi Perbaikan
-          </span>
-          <ul className="space-y-1.5">
+        <section className="border-t border-primary/10 pt-8">
+          <h3 className="font-hanken text-xl font-bold text-primary">Yang bisa diperbaiki</h3>
+          <ul className="mt-4 max-w-prose space-y-3 list-disc pl-5 marker:text-teal-700">
             {fb.suggestions.map((s: string, i: number) => (
-              <li key={`${s.slice(0, 20)}-${i}`} className="flex gap-2 items-start font-inter text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                <span className="material-symbols-outlined text-amber-500 text-sm mt-0.5 flex-shrink-0">check_circle</span>
+              <li key={`${s.slice(0, 20)}-${i}`} className="pl-1 font-inter text-base leading-relaxed text-gray-700">
                 {s}
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       )}
     </div>
   );

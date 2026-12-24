@@ -1,0 +1,55 @@
+.score-prism {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+}
+
+.score-prism svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+
+/* Rows follow the viewBox (20 + 6 × 100 + 20), so each name sits at the end of its own ray. */
+.score-prism dl {
+  display: grid;
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  block-size: calc(100% * 600 / 640);
+  margin-block: auto;
+}
+
+.score-prism dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.score-prism dt {
+  color: #dce7f3;
+  font-size: clamp(0.85rem, 0.75rem + 0.4vw, 1rem);
+}
+
+.score-prism dd {
+  min-inline-size: 2ch;
+  text-align: end;
+  color: #fff;
+  font-family: var(--font-hanken);
+  font-size: clamp(1.2rem, 1rem + 1vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .score-prism-ray {
+    transform-origin: 880px 400px;
+    animation: score-ray 1200ms calc(250ms + var(--ray) * 100ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+@keyframes score-ray {
+  from {
+    transform: scaleX(0);
+  }
+}
