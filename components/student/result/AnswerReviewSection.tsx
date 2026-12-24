@@ -203,7 +203,7 @@ function QuestionCard({ question, number }: { question: QuestionReview; number: 
           <span className="flex items-center gap-2 font-inter text-sm font-semibold">
             <span className="text-gray-600">Soal {number}</span>
             <span className={question.isCorrect ? "text-teal-800" : "text-red-700"}>
-              {question.isCorrect ? "Benar" : "Salah"}
+              {question.isCorrect ? "Benar" : question.selectedAnswer ? "Salah" : "Tidak dijawab"}
             </span>
           </span>
           <span className="mt-1.5 block font-inter text-base leading-relaxed text-primary">

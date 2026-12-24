@@ -123,4 +123,38 @@ describe("GET /api/student/review", () => {
     expect(writingSec).toBeDefined();
     expect(writingSec.writingFeedback.wordCount).toBe(150);
   });
+
+  it("matches the section-prefixed ids used by the test and keeps unanswered questions", async () => {
+    mocks.user.mockResolvedValue({ id: "user-1", role: "STUDENT" });
+    const shown = [
+      { id: "READING_q-1", questionText: "Main idea?", options: ["A", "B"], correctAnswer: "A" },
+      { id: "READING_q-2", questionText: "Tone?", options: ["C", "D"], correctAnswer: "D" },
+    ];
+    mocks.testAttempt.mockResolvedValue({
+      id: "attempt-1",
+      completedAt: new Date("2026-06-01T10:00:00Z"),
+      sectionAttempts: [
+        {
+          sectionType: "READING",
+          rawScore: 50,
+          feedback: JSON.stringify({ questions: shown }),
+          objectiveAnswers: [{ questionId: "READING_q-1", selectedOption: "A", isCorrect: true }],
+        },
+      ],
+    });
+    mocks.question.mockResolvedValue([{ id: "q-1", explanation: "See the first sentence." }]);
+
+    const res = await GET(new NextRequest("http://localhost:3000/api/student/review"));
+    const [reading] = (await res.json()).sections;
+
+    expect(mocks.question.mock.lastCall![0].where.id.in).toEqual(["q-1", "q-2"]);
+    expect(reading).toMatchObject({ totalQuestions: 2, correctCount: 1 });
+    expect(reading.questions[0]).toMatchObject({
+      questionText: "Main idea?",
+      correctAnswer: "A",
+      selectedAnswer: "A",
+      explanation: "See the first sentence.",
+    });
+    expect(reading.questions[1]).toMatchObject({ questionText: "Tone?", selectedAnswer: "", isCorrect: false });
+  });
 });
