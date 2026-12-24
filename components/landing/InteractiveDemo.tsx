@@ -2,7 +2,7 @@
 
 import { Fragment, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowRight, Check, RotateCcw } from "lucide-react";
 import { LANDING_ONLY } from "@/lib/landing-only";
 
 type CorrectionType = "grammar" | "tense" | "article" | "preposition" | "other";
@@ -165,13 +165,7 @@ export default function InteractiveDemo() {
     <div className="writing-demo-stage">
       <div className="writing-demo">
         <div className="demo-heading">
-          <div className="demo-title-group">
-            <strong>Writing Practice</strong>
-            <span className="demo-pill">
-              <Sparkles size={12} aria-hidden="true" />
-              Simulasi AI
-            </span>
-          </div>
+          <strong>Writing Practice</strong>
           <div className="demo-sample-rail" role="group" aria-label="Pilih contoh kalimat">
             {SAMPLES.map((item) => (
               <button
@@ -188,7 +182,7 @@ export default function InteractiveDemo() {
 
         <div className="demo-draft-card" key={sample.id}>
           <div className="demo-draft-meta">
-            <span>KALIMAT DRAF</span>
+            <span>Kalimat draf</span>
             <span className={`demo-draft-status${revealed ? " is-checked" : ""}`}>
               {revealed ? `${sample.corrections.length} catatan ditemukan` : "Siap diperiksa"}
             </span>

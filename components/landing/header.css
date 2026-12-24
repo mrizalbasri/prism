@@ -2,8 +2,14 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  padding-block: 0.75rem 0.25rem;
-  pointer-events: none;
+  border-bottom: 1px solid transparent;
+  transition: background-color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.prism-landing .landing-header.is-scrolled,
+.prism-landing .landing-header.is-menu-open {
+  background: var(--landing-surface);
+  border-color: var(--landing-line);
 }
 
 .prism-landing .header-container {
@@ -11,28 +17,7 @@
 }
 
 .prism-landing .header-shell {
-  pointer-events: auto;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background: transparent;
-  padding: 0.3rem 0;
-  transition:
-    background-color 220ms ease-out,
-    border-color 220ms ease-out,
-    box-shadow 220ms ease-out,
-    padding 220ms cubic-bezier(0.23, 1, 0.32, 1),
-    backdrop-filter 220ms ease-out;
-}
-
-.prism-landing .landing-header.is-scrolled .header-shell,
-.prism-landing .landing-header.is-menu-open .header-shell {
-  padding: 0.42rem 0.65rem 0.42rem 1.15rem;
-  background: rgb(255 255 255 / 0.88);
-  backdrop-filter: blur(18px) saturate(160%);
-  border-color: rgb(23 52 84 / 0.11);
-  box-shadow:
-    0 18px 42px -24px rgb(23 52 84 / 0.26),
-    inset 0 1px 0 rgb(255 255 255 / 0.92);
+  padding-block: 0.6rem;
 }
 
 .prism-landing .header-row {
@@ -43,41 +28,39 @@
   min-height: 48px;
 }
 
+/* logo.webp has transparent padding on its left side */
 .prism-landing .header-brand {
   justify-self: start;
   display: inline-flex;
   align-items: center;
   border-radius: 0.75rem;
+  margin-inline-start: -17px;
 }
 
 .prism-landing .desktop-navigation {
   justify-self: center;
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 2rem;
 }
 
 .prism-landing .desktop-navigation a {
-  border-radius: 999px;
-  padding: 0.48rem 0.92rem;
-  font-size: 0.86rem;
+  padding-block: 0.4rem;
+  border-bottom: 2px solid transparent;
+  font-size: 0.92rem;
   font-weight: 550;
-  letter-spacing: -0.01em;
   white-space: nowrap;
   color: var(--landing-muted);
-  transition: background-color 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out;
+  transition: color 150ms ease-out, border-color 150ms ease-out;
 }
 
 .prism-landing .desktop-navigation a:hover {
-  background: var(--landing-navy-soft);
   color: var(--landing-ink);
 }
 
 .prism-landing .desktop-navigation a[aria-current="location"] {
-  background: var(--landing-soft);
+  border-color: var(--landing-ink);
   color: var(--landing-ink);
-  font-weight: 650;
-  box-shadow: inset 0 0 0 1px rgb(0 132 117 / 0.2);
 }
 
 .prism-landing .desktop-auth {
@@ -122,15 +105,6 @@
 }
 
 @media (max-width: 1023px) {
-  .prism-landing .header-shell {
-    border-radius: 1.25rem;
-  }
-
-  .prism-landing .landing-header.is-scrolled .header-shell,
-  .prism-landing .landing-header.is-menu-open .header-shell {
-    padding: 0.42rem 0.55rem 0.42rem 0.85rem;
-  }
-
   .prism-landing .header-row {
     grid-template-columns: 1fr auto;
     min-height: 46px;
@@ -149,7 +123,7 @@
     height: 42px;
     border: 1px solid var(--landing-line-strong);
     border-radius: 999px;
-    background: rgb(255 255 255 / 0.88);
+    background: var(--landing-surface);
     color: var(--landing-ink);
     transition: background-color 150ms ease-out, border-color 150ms ease-out, scale 140ms ease-out;
   }
@@ -173,8 +147,7 @@
     grid-template-rows: 0fr;
     border-radius: 1.25rem;
     border: 1px solid transparent;
-    background: rgb(255 255 255 / 0.96);
-    backdrop-filter: blur(18px);
+    background: var(--landing-surface);
     overflow: hidden;
     opacity: 0;
     transition:
@@ -238,10 +211,6 @@
 }
 
 @media (max-width: 767px) {
-  .prism-landing .landing-header {
-    padding-block: 0.6rem 0.2rem;
-  }
-
   .prism-landing .mobile-navigation {
     inset-inline: 20px;
   }
