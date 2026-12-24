@@ -29,12 +29,12 @@ export function RadarChart({ scores, borderless = false }: RadarChartProps) {
   }
 
   const labelMap: Record<string, string> = {
-    vocabulary: 'VOC',
-    grammar: 'GRM',
-    listening: 'LST',
-    reading: 'RDG',
-    writing: 'WRT',
-    speaking: 'SPK',
+    vocabulary: 'Vocabulary',
+    grammar: 'Grammar',
+    listening: 'Listening',
+    reading: 'Reading',
+    writing: 'Writing',
+    speaking: 'Speaking',
   };
 
   // Helper to calculate coordinate for a specific axis and score
@@ -102,24 +102,15 @@ export function RadarChart({ scores, borderless = false }: RadarChartProps) {
       ? "w-full flex flex-col items-center justify-center bg-transparent"
       : "w-full flex flex-col items-center justify-center p-6 bg-white dark:bg-[#151D30] rounded-3xl border border-slate-200/60 dark:border-slate-800/80 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.01)] dark:shadow-none transition-all duration-300"
     }>
-      <span className="font-hanken text-[10px] font-extrabold text-slate-400 dark:text-slate-500 tracking-widest mb-6 uppercase">
-        GRAFIK DISTRIBUSI SKILL
-      </span>
-
-      <div className="w-56 h-56 sm:w-64 sm:h-64 relative">
+      <div className="w-full max-w-sm relative">
         <svg
-          viewBox="-10 -8 120 116"
-          className="w-full h-full text-slate-800 dark:text-slate-100"
+          viewBox="-22 -2 144 104"
+          role="img"
+          aria-label={axisKeys.map((key) => `${labelMap[key]} ${Math.round(scores[key as keyof Scores] ?? 0)}`).join(', ')}
+          className="w-full h-auto text-slate-800 dark:text-slate-100"
           fill="none"
           stroke="currentColor"
         >
-          <defs>
-            <radialGradient id="radarAreaGradient" cx="50%" cy="50%" r="60%">
-              <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.15" />
-              <stop offset="100%" stopColor="#0d9488" stopOpacity="0.4" />
-            </radialGradient>
-          </defs>
-
           {/* Alternating filled polygons for premium grid depth */}
           <polygon points={gridPolygons[3]} className="fill-slate-50/20 dark:fill-slate-900/10 stroke-none" />
           <polygon points={gridPolygons[1]} className="fill-slate-100/35 dark:fill-slate-900/25 stroke-none" />
@@ -129,7 +120,7 @@ export function RadarChart({ scores, borderless = false }: RadarChartProps) {
             <polygon
               key={idx}
               points={points}
-              className="stroke-slate-200/70 dark:stroke-slate-800/75"
+              className="stroke-slate-300 dark:stroke-slate-700"
               strokeWidth="0.4"
               strokeDasharray={idx < 3 ? '2 2' : '0'}
             />
@@ -143,7 +134,7 @@ export function RadarChart({ scores, borderless = false }: RadarChartProps) {
               y1="50"
               x2={line.x}
               y2={line.y}
-              className="stroke-slate-200/70 dark:stroke-slate-800/75"
+              className="stroke-slate-300 dark:stroke-slate-700"
               strokeWidth="0.4"
             />
           ))}
@@ -151,9 +142,9 @@ export function RadarChart({ scores, borderless = false }: RadarChartProps) {
           {/* Score Area Polygon */}
           <polygon
             points={scorePointsStr}
-            fill="url(#radarAreaGradient)"
-            className="stroke-blue-600 dark:stroke-blue-400"
-            strokeWidth="1.5"
+            className="fill-teal-500/25 stroke-teal-700 dark:stroke-teal-300"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
           />
 
           {/* Labels */}
@@ -165,8 +156,8 @@ export function RadarChart({ scores, borderless = false }: RadarChartProps) {
               textAnchor={lbl.anchor}
               fill="currentColor"
               stroke="none"
-              className="text-slate-700 dark:text-slate-200 font-bold font-inter"
-              fontSize="6"
+              className="text-primary dark:text-slate-200 font-semibold font-inter"
+              fontSize="5.2"
             >
               {lbl.label}
             </text>
