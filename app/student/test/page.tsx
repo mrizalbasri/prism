@@ -40,8 +40,7 @@ export default function StudentTestPage() {
     warningCount,
     showViolationModal,
     setShowViolationModal,
-    readingPassage,
-    getCleanPrompt,
+    readingGroups,
     listeningGroups,
     scrollToQuestion,
     progress,
@@ -93,7 +92,7 @@ export default function StudentTestPage() {
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-10 pb-32">
         {error && (
-          <div className="mb-6 flex items-center gap-3 rounded-xl border border-red-250 bg-red-50 p-4 text-red-600 dark:border-red-900/30 dark:bg-red-900/20 dark:text-red-400">
+          <div className="mb-6 flex items-center gap-3 rounded-xl border border-red-300 bg-red-50 p-4 text-red-600 dark:border-red-900/30 dark:bg-red-900/20 dark:text-red-400">
             <span className="material-symbols-outlined">error</span>
             <p className="text-sm font-medium">{error}</p>
           </div>
@@ -127,8 +126,7 @@ export default function StudentTestPage() {
 
         <TestSectionContent
           currentSection={currentSection}
-          readingPassage={readingPassage}
-          getCleanPrompt={getCleanPrompt}
+          readingGroups={readingGroups}
           answers={answers}
           onAnswerChange={handleAnswerChange}
           writingResponse={writingResponse}

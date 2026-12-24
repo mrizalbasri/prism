@@ -27,7 +27,7 @@ export default function SubmitReviewModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-gray-950/70 px-4 py-6 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-labelledby="submit-review-title">
-      <div className="w-full max-w-2xl overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-2xl dark:border-gray-800 dark:bg-gray-950">
+      <div className="max-h-full w-full max-w-2xl overflow-y-auto rounded-3xl border border-gray-200 bg-white shadow-2xl dark:border-gray-800 dark:bg-gray-950">
         <div className="border-b border-gray-100 bg-gradient-to-br from-white to-blue-50/80 p-6 dark:border-gray-850 dark:from-gray-950 dark:to-blue-950/30">
           <div className="flex items-start gap-4">
             <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl ${isComplete ? "bg-teal-500 text-white" : "bg-amber-500 text-white"}`}>

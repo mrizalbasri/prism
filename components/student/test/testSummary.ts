@@ -1,4 +1,5 @@
-import type { TestQuestion as FullQuestion, TestSection as FullSection } from "./types";
+import { groupByPassage, splitReadingQuestion } from "@/lib/reading-passage";
+import type { ReadingGroup, TestQuestion as FullQuestion, TestSection as FullSection } from "./types";
 
 export type TestSection = {
   section: "vocabulary" | "grammar" | "listening" | "reading" | "writing" | "speaking";
@@ -20,42 +21,18 @@ export function formatExamClock(seconds: number): string {
   return `${mins}:${secs}`;
 }
 
-export function extractReadingPassage(
-  currentSection: FullSection | undefined
-): string | null {
-  if (!currentSection || currentSection.section !== "reading") return null;
+export function groupReadingQuestions(currentSection: FullSection | undefined): ReadingGroup[] {
+  if (currentSection?.section !== "reading") return [];
 
-  for (const question of currentSection.questions) {
-    if (question.metadata?.passage) {
-      return question.metadata.passage;
-    }
-  }
-
-  for (const question of currentSection.questions) {
-    const matches = [...question.prompt.matchAll(/"([^"]{50,})"/g)];
-    if (matches.length > 0) return matches[0][1];
-  }
-
-  const firstQuestion = currentSection.questions[0];
-  if (firstQuestion?.prompt.includes('"')) {
-    const parts = firstQuestion.prompt.split('"');
-    if (parts.length > 2) return parts[1];
-  }
-
-  return null;
-}
-
-export function cleanReadingPrompt(
-  prompt: string,
-  sectionType: FullSection["section"]
-): string {
-  if (sectionType !== "reading") return prompt;
-  const lastQuoteIndex = prompt.lastIndexOf('"');
-  if (lastQuoteIndex !== -1 && lastQuoteIndex < prompt.length - 1) {
-    const cleaned = prompt.slice(lastQuoteIndex + 1).trim();
-    return cleaned.replace(/^[\s\r\n\-\:\?]+/, "");
-  }
-  return prompt;
+  const questions = currentSection.questions.map((question, index) => {
+    const { passage, question: prompt } = splitReadingQuestion(question.prompt, question.metadata?.passage);
+    return { ...question, prompt, passage, index };
+  });
+  // Tests started before every question carried its passage only have one to show.
+  const fallback = questions.find((question) => question.passage)?.passage ?? null;
+  return groupByPassage(questions, (question) => question.passage ?? fallback).map(
+    ({ passage, items }) => ({ passage, questions: items })
+  );
 }
 
 export function groupListeningQuestions(

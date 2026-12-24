@@ -24,5 +24,10 @@ export type ListeningGroup = {
   questions: TestQuestion[];
 };
 
+export type ReadingGroup = {
+  passage: string | null;
+  questions: (TestQuestion & { index: number })[];
+};
+
 export type SaveStatus = "idle" | "saving" | "saved" | "error";
 
