@@ -173,7 +173,7 @@ export default function ResultDetailDrawer({
               <span className="material-symbols-outlined text-5xl text-red-400 select-none">
                 error_outline
               </span>
-              <h4 className="font-hanken font-bold text-red-650 dark:text-red-400">
+              <h4 className="font-hanken font-bold text-red-600 dark:text-red-400">
                 Gagal Memuat Data
               </h4>
               <p className="font-inter text-xs text-gray-400 max-w-xs">
@@ -191,7 +191,7 @@ export default function ResultDetailDrawer({
                     .catch((err) => setError(err.message))
                     .finally(() => setIsLoading(false));
                 }}
-                className="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold shadow hover:bg-blue-750 transition-colors"
+                className="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold shadow hover:bg-blue-800 transition-colors"
               >
                 Coba Lagi
               </button>
@@ -234,7 +234,7 @@ export default function ResultDetailDrawer({
                         </span>
                       )}
                       {data.status === "GAGAL" && (
-                        <span className="px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-red-150/20 text-red-650 dark:text-red-400">
+                        <span className="px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-red-200/20 text-red-600 dark:text-red-400">
                           Gagal
                         </span>
                       )}
@@ -275,8 +275,8 @@ export default function ResultDetailDrawer({
                     disabled={isTogglingRetake}
                     className={`px-3 py-1.5 rounded-xl font-hanken font-bold text-xs shadow-xs transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50 ${
                       data.student.allowRetake
-                        ? "bg-red-50 dark:bg-red-500/10 border border-red-200/50 dark:border-red-900/30 text-red-650 dark:text-red-400 hover:bg-red-100/50 dark:hover:bg-red-950/20"
-                        : "bg-blue-600 hover:bg-blue-750 text-white"
+                        ? "bg-red-50 dark:bg-red-500/10 border border-red-200/50 dark:border-red-900/30 text-red-600 dark:text-red-400 hover:bg-red-100/50 dark:hover:bg-red-950/20"
+                        : "bg-blue-600 hover:bg-blue-800 text-white"
                     }`}
                   >
                     <span className="material-symbols-outlined text-base">
@@ -297,7 +297,7 @@ export default function ResultDetailDrawer({
                   onClick={() => setActiveTab("scores")}
                   className={`flex-1 pb-3 text-sm font-hanken font-bold transition-all border-b-2 text-center cursor-pointer ${
                     activeTab === "scores"
-                      ? "border-blue-650 text-blue-650 dark:text-blue-400 dark:border-blue-400"
+                      ? "border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-400"
                       : "border-transparent text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
                   }`}
                 >
@@ -307,7 +307,7 @@ export default function ResultDetailDrawer({
                   onClick={() => setActiveTab("writing")}
                   className={`flex-1 pb-3 text-sm font-hanken font-bold transition-all border-b-2 text-center cursor-pointer ${
                     activeTab === "writing"
-                      ? "border-blue-650 text-blue-650 dark:text-blue-400 dark:border-blue-400"
+                      ? "border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-400"
                       : "border-transparent text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
                   }`}
                 >
@@ -317,7 +317,7 @@ export default function ResultDetailDrawer({
                   onClick={() => setActiveTab("speaking")}
                   className={`flex-1 pb-3 text-sm font-hanken font-bold transition-all border-b-2 text-center cursor-pointer ${
                     activeTab === "speaking"
-                      ? "border-blue-650 text-blue-650 dark:text-blue-400 dark:border-blue-400"
+                      ? "border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-400"
                       : "border-transparent text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
                   }`}
                 >
@@ -336,7 +336,7 @@ export default function ResultDetailDrawer({
                           <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block">
                             Evaluasi CEFR Level
                           </span>
-                          <span className="font-hanken font-black text-2xl text-blue-700 dark:text-blue-450">
+                          <span className="font-hanken font-black text-2xl text-blue-700 dark:text-blue-500">
                             {data.level || "UNKNOWN"}
                           </span>
                         </div>
@@ -401,7 +401,7 @@ export default function ResultDetailDrawer({
                               {/* Dot on timeline */}
                               <div className={`absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full border-2 transition-colors ${
                                 isActive 
-                                  ? "bg-blue-600 border-blue-650 dark:bg-blue-500 dark:border-blue-450 scale-125" 
+                                  ? "bg-blue-600 border-blue-600 dark:bg-blue-500 dark:border-blue-500 scale-125" 
                                   : "bg-white border-gray-300 dark:bg-gray-900 dark:border-gray-700 group-hover:border-gray-400"
                               }`} />
                               
@@ -426,15 +426,15 @@ export default function ResultDetailDrawer({
                                         Tes Ke-{attemptNum}
                                       </span>
                                       {isActive && (
-                                        <span className="px-1.5 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider bg-blue-100 dark:bg-blue-900/40 text-blue-650 dark:text-blue-400">
+                                        <span className="px-1.5 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400">
                                           Sedang Dilihat
                                         </span>
                                       )}
                                       {attempt.status !== "COMPLETED" && (
                                         <span className={`px-1.5 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider ${
                                           attempt.status === "FAILED"
-                                            ? "bg-red-100 dark:bg-red-950/40 text-red-650 dark:text-red-400"
-                                            : "bg-amber-100 dark:bg-amber-950/40 text-amber-650 dark:text-amber-400"
+                                            ? "bg-red-100 dark:bg-red-950/40 text-red-600 dark:text-red-400"
+                                            : "bg-amber-100 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400"
                                         }`}>
                                           {attempt.status === "FAILED" ? "Gagal" : "Proses"}
                                         </span>
@@ -453,7 +453,7 @@ export default function ResultDetailDrawer({
                                   
                                   {attempt.status === "COMPLETED" && (
                                     <div className="text-right font-hanken">
-                                      <span className="font-extrabold text-sm text-blue-650 dark:text-blue-400 block">
+                                      <span className="font-extrabold text-sm text-blue-600 dark:text-blue-400 block">
                                         {attempt.level || "UNKNOWN"}
                                       </span>
                                       <span className="font-mono text-[10px] font-bold text-gray-400">

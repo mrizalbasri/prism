@@ -62,13 +62,13 @@ export default function ResultSpeakingTab({ data }: ResultSpeakingTabProps) {
                     )}
                     {data.speaking.feedback.pronunciation && (
                       <p className="leading-relaxed">
-                        <strong className="text-teal-850 dark:text-teal-350 font-bold block mb-0.5">Pengucapan (Pronunciation):</strong>
+                        <strong className="text-teal-800 dark:text-teal-400 font-bold block mb-0.5">Pengucapan (Pronunciation):</strong>
                         {data.speaking.feedback.pronunciation}
                       </p>
                     )}
                     {data.speaking.feedback.fluency && (
                       <p className="leading-relaxed">
-                        <strong className="text-teal-850 dark:text-teal-350 font-bold block mb-0.5">Kelancaran (Fluency):</strong>
+                        <strong className="text-teal-800 dark:text-teal-400 font-bold block mb-0.5">Kelancaran (Fluency):</strong>
                         {data.speaking.feedback.fluency}
                       </p>
                     )}

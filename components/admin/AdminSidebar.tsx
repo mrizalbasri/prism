@@ -63,7 +63,7 @@ export default function AdminSidebar({
           {/* Section 1: Placement Test */}
           <div className="space-y-1">
             <div className="px-4 mb-2">
-              <span className="text-[9px] font-bold text-gray-400 dark:text-gray-555 uppercase tracking-widest block">Placement Test</span>
+              <span className="text-[9px] font-bold text-gray-400 dark:text-gray-550 uppercase tracking-widest block">Placement Test</span>
               <div className="h-0.5 w-6 bg-blue-500 dark:bg-blue-400 rounded mt-1"></div>
             </div>
 
@@ -88,7 +88,7 @@ export default function AdminSidebar({
             <button
               onClick={() => setIsPlacementOpen(!isPlacementOpen)}
               className={`w-full text-left px-4 py-2.5 rounded-xl flex items-center justify-between transition-all border-0 cursor-pointer text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 ${
-                activeTab.startsWith("questions-") ? "font-semibold text-blue-600 dark:text-blue-405" : ""
+                activeTab.startsWith("questions-") ? "font-semibold text-blue-600 dark:text-blue-400" : ""
               }`}
             >
               <div className="flex items-center gap-3">

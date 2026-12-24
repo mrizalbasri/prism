@@ -240,7 +240,7 @@ export default function SpeakingTestRecorder({
             <button
               type="button"
               onClick={() => setError(null)}
-              className="absolute top-3.5 right-3.5 text-red-550 hover:text-red-700 dark:hover:text-red-200 cursor-pointer"
+              className="absolute top-3.5 right-3.5 text-red-500 hover:text-red-700 dark:hover:text-red-200 cursor-pointer"
             >
               <span className="material-symbols-outlined text-base">close</span>
             </button>
@@ -306,7 +306,7 @@ export default function SpeakingTestRecorder({
           </p>
         )}
 
-        <p className="font-inter text-xs text-gray-400 dark:text-gray-555 text-center max-w-xs leading-relaxed">
+        <p className="font-inter text-xs text-gray-400 dark:text-gray-550 text-center max-w-xs leading-relaxed">
           Gunakan mikrofon yang berfungsi dengan baik. Ucapkan kalimat di atas dengan lantang dan jelas dalam bahasa Inggris.
         </p>
         

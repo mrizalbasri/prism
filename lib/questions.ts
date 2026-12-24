@@ -1,4 +1,5 @@
 import { SectionType, QuestionDifficulty } from '@prisma/client';
+import { attachPassages } from './reading-passage';
 
 /**
  * Question bank structure for objective sections
@@ -14,6 +15,7 @@ export interface QuestionData {
     audioUrl?: string;
     topic?: string;
     skill?: string;
+    passage?: string;
   };
 }
 
@@ -525,7 +527,7 @@ export function getRandomQuestions(
       pool = grammarQuestions;
       break;
     case SectionType.READING:
-      pool = readingQuestions;
+      pool = attachPassages(readingQuestions);
       break;
     case SectionType.LISTENING:
       pool = listeningQuestions;

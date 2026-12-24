@@ -4,10 +4,9 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { useRouter } from "next/navigation";
 import {
   buildCompletionSummary,
-  cleanReadingPrompt,
-  extractReadingPassage,
   formatExamClock,
   groupListeningQuestions,
+  groupReadingQuestions,
   SECTION_LABELS,
 } from "./testSummary";
 import { saveSection, type PersistResult } from "./saveSection";
@@ -64,8 +63,8 @@ export function usePlacementTest() {
     setCurrentListeningGroupIdx(0);
   }
 
-  const readingPassage = useMemo(
-    () => extractReadingPassage(currentSection),
+  const readingGroups = useMemo(
+    () => groupReadingQuestions(currentSection),
     [currentSection]
   );
 
@@ -489,8 +488,7 @@ export function usePlacementTest() {
     warningCount,
     showViolationModal,
     setShowViolationModal,
-    readingPassage,
-    getCleanPrompt: cleanReadingPrompt,
+    readingGroups,
     listeningGroups,
     scrollToQuestion,
     progress,

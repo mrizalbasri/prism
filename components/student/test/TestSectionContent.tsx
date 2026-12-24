@@ -2,12 +2,11 @@
 
 import type { Dispatch, SetStateAction } from "react";
 import QuestionPanel from "./QuestionPanel";
-import type { ListeningGroup, TestSection } from "./types";
+import type { ListeningGroup, ReadingGroup, TestSection } from "./types";
 
 type TestSectionContentProps = {
   currentSection: TestSection;
-  readingPassage: string | null;
-  getCleanPrompt: (prompt: string, sectionType: TestSection["section"]) => string;
+  readingGroups: ReadingGroup[];
   answers: Record<string, string>;
   onAnswerChange: (questionId: string, value: string) => void;
   writingResponse: string;
@@ -27,8 +26,7 @@ type TestSectionContentProps = {
 
 export default function TestSectionContent({
   currentSection,
-  readingPassage,
-  getCleanPrompt,
+  readingGroups,
   answers,
   onAnswerChange,
   writingResponse,
@@ -49,8 +47,7 @@ export default function TestSectionContent({
     <div className="w-full">
       <QuestionPanel
         currentSection={currentSection}
-        readingPassage={readingPassage}
-        getCleanPrompt={getCleanPrompt}
+        readingGroups={readingGroups}
         answers={answers}
         onAnswerChange={onAnswerChange}
         writingResponse={writingResponse}

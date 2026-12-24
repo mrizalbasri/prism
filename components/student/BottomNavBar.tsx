@@ -89,7 +89,7 @@ export default function BottomNavBar({
                   isUploadingAudio
                     ? "opacity-40 cursor-not-allowed border-gray-100 dark:border-gray-850 text-gray-400"
                     : answered
-                      ? "bg-teal-600 border-teal-700 text-white shadow-sm hover:bg-teal-750 hover:scale-105 cursor-pointer"
+                      ? "bg-teal-600 border-teal-700 text-white shadow-sm hover:bg-teal-800 hover:scale-105 cursor-pointer"
                       : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-450 hover:border-teal-500 hover:text-teal-600 cursor-pointer"
                 }`}
                 title={isUploadingAudio ? "Sedang mengunggah audio..." : `Lompat ke soal ${idx + 1}`}

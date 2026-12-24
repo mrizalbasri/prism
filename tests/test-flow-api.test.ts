@@ -140,6 +140,16 @@ describe("starting a test", () => {
     expect(new Set(chosen.map((q) => q.metadata.audioUrl)).size).toBe(1);
   });
 
+  it("stores the passage with every reading question", async () => {
+    const passage = "Climate change is one of the most pressing issues facing humanity in our time.";
+    db.questions = [
+      question("READING", "r2"),
+      { ...question("READING", "r1"), questionText: `Read the passage:\n"${passage}"\n\nMain idea?` },
+    ];
+    await start();
+    expect(questionsOf("READING").map((q) => q.metadata.passage)).toEqual([passage, passage]);
+  });
+
   it("continues a running test with the same questions", async () => {
     await start();
     const before = db.sections.map((s) => s.feedback);

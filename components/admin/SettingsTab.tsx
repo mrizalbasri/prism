@@ -124,7 +124,7 @@ export default function SettingsTab() {
         <div className="space-y-1">
           <div className="flex items-center gap-3">
             <div className="h-6 w-px bg-blue-600 dark:bg-blue-400"></div>
-            <h1 className="font-hanken text-3xl font-extrabold text-gray-955 dark:text-white">
+            <h1 className="font-hanken text-3xl font-extrabold text-gray-950 dark:text-white">
               Pengaturan Sistem & Ujian
             </h1>
           </div>
@@ -136,14 +136,14 @@ export default function SettingsTab() {
 
       {/* Alert Status */}
       {successMessage && (
-        <div className="p-4 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-250 dark:border-emerald-900/35 rounded-2xl flex items-center gap-3 text-emerald-600 dark:text-emerald-400 text-xs font-semibold animate-fadeIn">
+        <div className="p-4 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-300 dark:border-emerald-900/35 rounded-2xl flex items-center gap-3 text-emerald-600 dark:text-emerald-400 text-xs font-semibold animate-fadeIn">
           <span className="material-symbols-outlined text-lg">check_circle</span>
           <span>{successMessage}</span>
         </div>
       )}
 
       {errorMessage && (
-        <div className="p-4 bg-rose-50 dark:bg-rose-950/20 border border-rose-250 dark:border-rose-900/35 rounded-2xl flex items-center gap-3 text-rose-600 dark:text-rose-400 text-xs font-semibold animate-fadeIn">
+        <div className="p-4 bg-rose-50 dark:bg-rose-950/20 border border-rose-300 dark:border-rose-900/35 rounded-2xl flex items-center gap-3 text-rose-600 dark:text-rose-400 text-xs font-semibold animate-fadeIn">
           <span className="material-symbols-outlined text-lg">error</span>
           <span>{errorMessage}</span>
         </div>
@@ -298,7 +298,7 @@ export default function SettingsTab() {
           <button
             type="submit"
             disabled={isSaving}
-            className="bg-blue-600 hover:bg-blue-750 text-white font-hanken font-bold px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center gap-2 border-0"
+            className="bg-blue-600 hover:bg-blue-800 text-white font-hanken font-bold px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center gap-2 border-0"
           >
             {isSaving ? (
               <>

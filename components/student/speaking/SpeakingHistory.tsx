@@ -55,7 +55,7 @@ export default function SpeakingHistory({
                   <h3 className="font-hanken text-lg font-bold text-gray-900 dark:text-white">
                     {session.scenario.title}
                   </h3>
-                  <p className="font-inter text-xs text-gray-450 dark:text-gray-555">
+                  <p className="font-inter text-xs text-gray-450 dark:text-gray-550">
                     {session.status && session.status !== "COMPLETED" ? "Dimulai pada" : "Diselesaikan pada"}{" "}
                     {new Date(session.submittedAt).toLocaleDateString("id-ID", {
                       day: "numeric",

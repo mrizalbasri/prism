@@ -98,7 +98,7 @@ export default function SpeakingPracticePanel({
             <h3 className="font-hanken text-lg font-bold text-gray-900 dark:text-white">
               AI Sedang Mengevaluasi Suara Anda
             </h3>
-            <p className="font-inter text-xs text-gray-450 dark:text-gray-555 max-w-xs mx-auto leading-relaxed">
+            <p className="font-inter text-xs text-gray-450 dark:text-gray-550 max-w-xs mx-auto leading-relaxed">
               Sistem sedang menganalisis kefasihan lisan, pengucapan, tata bahasa, dan konteks jawaban Anda. Proses ini memerlukan beberapa saat.
             </p>
           </div>
@@ -144,7 +144,7 @@ export default function SpeakingPracticePanel({
                 </p>
               ) : (
                 <div className="space-y-2 text-center">
-                  <p className="font-inter text-sm text-gray-400 dark:text-gray-555 max-w-sm mx-auto leading-relaxed">
+                  <p className="font-inter text-sm text-gray-400 dark:text-gray-550 max-w-sm mx-auto leading-relaxed">
                     Klik tombol mikrofon di atas untuk berbicara. Setelah selesai berbicara, tekan kembali untuk berhenti.
                   </p>
                   {isUploadingAudio && (
@@ -183,7 +183,7 @@ export default function SpeakingPracticePanel({
             <button
               onClick={onSubmit}
               disabled={isSubmitting || isUploadingAudio || (!transcript.trim() && !audioUrl)}
-              className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-750 text-white font-hanken font-bold px-8 py-4 rounded-xl hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed group cursor-pointer border-0"
+              className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-800 text-white font-hanken font-bold px-8 py-4 rounded-xl hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed group cursor-pointer border-0"
             >
               <span className="material-symbols-outlined">send</span>
               {isUploadingAudio ? "Mengunggah rekaman..." : "Kirim Jawaban Speaking"}

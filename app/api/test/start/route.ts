@@ -5,6 +5,7 @@ import prisma from '@/lib/prisma';
 import { getCurrentUserFromRequest, createAuditLog } from '@/lib/auth';
 import { getRandomQuestions, getRandomPrompt } from '@/lib/questions';
 import { selectBalancedGroups } from '@/lib/question-selection';
+import { attachPassages, groupByPassage } from '@/lib/reading-passage';
 import { getTestSettings } from '@/lib/settings';
 
 const SECTION_ORDER = [
@@ -218,7 +219,11 @@ export async function POST(request: NextRequest) {
 
             selectedQuestions = selectBalancedGroups(groups, count);
           } else {
-            selectedQuestions = selectBalancedGroups(dbQuestions.map((q) => [q]), count);
+            const bank =
+              sectionAttempt.sectionType === SectionType.READING
+                ? attachPassages([...dbQuestions].sort((a, b) => a.id.localeCompare(b.id)))
+                : dbQuestions;
+            selectedQuestions = selectBalancedGroups(bank.map((q) => [q]), count);
           }
         } else {
           // Fallback to static questions
@@ -226,6 +231,14 @@ export async function POST(request: NextRequest) {
             getRandomQuestions(sectionAttempt.sectionType, Infinity).map((q) => [q]),
             count,
           );
+        }
+
+        if (sectionAttempt.sectionType === SectionType.READING) {
+          // Questions about one passage follow each other
+          selectedQuestions = groupByPassage<(typeof selectedQuestions)[number]>(
+            selectedQuestions,
+            (q) => (q.metadata as { passage?: string } | null)?.passage ?? null,
+          ).flatMap((group) => group.items);
         }
 
         feedbackJson = {

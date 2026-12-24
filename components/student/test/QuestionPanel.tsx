@@ -4,12 +4,11 @@ import type { Dispatch, SetStateAction } from "react";
 import HighlightableText from "@/components/student/HighlightableText";
 import ListeningPlayer from "@/components/student/ListeningPlayer";
 import SpeakingTestRecorder from "@/components/student/SpeakingTestRecorder";
-import type { ListeningGroup, TestSection } from "./types";
+import type { ListeningGroup, ReadingGroup, TestSection } from "./types";
 
 type QuestionPanelProps = {
   currentSection: TestSection;
-  readingPassage: string | null;
-  getCleanPrompt: (prompt: string, sectionType: TestSection["section"]) => string;
+  readingGroups: ReadingGroup[];
   answers: Record<string, string>;
   onAnswerChange: (questionId: string, value: string) => void;
   writingResponse: string;
@@ -44,7 +43,7 @@ function OptionList({ questionId, options, selectedAnswer, onAnswerChange }: Opt
         return (
           <label
             key={option}
-            className={`group relative flex cursor-pointer items-center rounded-xl border-2 p-4 transition-all ${
+            className={`group relative flex cursor-pointer items-center rounded-xl border-2 p-4 transition-all has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-teal-600 ${
               isSelected
                 ? "border-teal-500 bg-teal-50/70 dark:bg-teal-500/10"
                 : "border-gray-100 hover:border-teal-500/50 hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-gray-800"
@@ -53,7 +52,7 @@ function OptionList({ questionId, options, selectedAnswer, onAnswerChange }: Opt
             <input
               type="radio"
               name={questionId}
-              className="peer hidden"
+              className="peer sr-only"
               checked={isSelected}
               onChange={() => onAnswerChange(questionId, option)}
             />
@@ -78,8 +77,7 @@ function OptionList({ questionId, options, selectedAnswer, onAnswerChange }: Opt
 
 export default function QuestionPanel({
   currentSection,
-  readingPassage,
-  getCleanPrompt,
+  readingGroups,
   answers,
   onAnswerChange,
   writingResponse,
@@ -103,33 +101,37 @@ export default function QuestionPanel({
   if (currentSection.section === "reading") {
     return (
       <div 
-        className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 select-none"
+        className="space-y-12 select-none"
         onCopy={handlePreventCopy}
         onContextMenu={handlePreventCopy}
       >
-        <div className="max-h-[calc(100vh-16rem)] overflow-y-auto rounded-3xl border border-gray-150 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-850 md:p-8 lg:sticky lg:top-24">
-          <HighlightableText text={readingPassage ?? ""} key={readingPassage} />
-        </div>
-
-        <div className="max-h-[calc(100vh-16rem)] space-y-6 overflow-y-auto pr-2">
-          {currentSection.questions.map((question, index) => (
-            <div
-              key={question.id}
-              id={`q-${index}`}
-              className="scroll-mt-24 space-y-6 rounded-3xl border border-gray-150 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-850 md:p-8"
-            >
-              <div className="flex gap-4">
-                <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl bg-blue-600 font-mono text-sm font-bold text-white">
-                  {index + 1}
-                </span>
-                <h2 className="select-none pt-0.5 font-hanken text-lg font-bold leading-relaxed text-gray-900 dark:text-white md:text-xl">
-                  {getCleanPrompt(question.prompt, currentSection.section)}
-                </h2>
-              </div>
-              <OptionList questionId={question.id} options={question.options} selectedAnswer={answers[question.id]} onAnswerChange={onAnswerChange} />
+        {readingGroups.map(({ passage, questions }) => (
+          <div key={passage} className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+            <div className="max-h-[calc(100vh-16rem)] overflow-y-auto rounded-3xl border border-gray-150 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-850 md:p-8 lg:sticky lg:top-24">
+              <HighlightableText text={passage ?? ""} />
             </div>
-          ))}
-        </div>
+
+            <div className="space-y-6">
+              {questions.map((question) => (
+                <div
+                  key={question.id}
+                  id={`q-${question.index}`}
+                  className="scroll-mt-24 space-y-6 rounded-3xl border border-gray-150 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-850 md:p-8"
+                >
+                  <div className="flex gap-4">
+                    <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl bg-blue-600 font-mono text-sm font-bold text-white">
+                      {question.index + 1}
+                    </span>
+                    <h2 className="select-none pt-0.5 font-hanken text-lg font-bold leading-relaxed text-gray-900 dark:text-white md:text-xl">
+                      {question.prompt}
+                    </h2>
+                  </div>
+                  <OptionList questionId={question.id} options={question.options} selectedAnswer={answers[question.id]} onAnswerChange={onAnswerChange} />
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     );
   }

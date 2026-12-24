@@ -74,7 +74,7 @@ export default function AIProcessingLoader({
                   cy="50"
                   r="44"
                   stroke="currentColor"
-                  className="text-slate-150 dark:text-slate-800"
+                  className="text-slate-200 dark:text-slate-800"
                   strokeWidth="2.5"
                   strokeDasharray="6 4"
                   fill="none"
@@ -99,7 +99,7 @@ export default function AIProcessingLoader({
           </div>
 
           {/* Central AI Sparkling Star Icon */}
-          <div className="w-14 h-14 bg-slate-50 dark:bg-slate-800/80 rounded-full flex items-center justify-center border border-slate-150 dark:border-slate-700/60 shadow-sm text-secondary z-10">
+          <div className="w-14 h-14 bg-slate-50 dark:bg-slate-800/80 rounded-full flex items-center justify-center border border-slate-200 dark:border-slate-700/60 shadow-sm text-secondary z-10">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="animate-pulse">
               <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="currentColor" fillOpacity="0.15" />
               <circle cx="12" cy="12" r="2" fill="currentColor" />
@@ -133,8 +133,8 @@ export default function AIProcessingLoader({
             const isCompleted = activeStep > idx;
             const isActive = activeStep === idx;
             
-            let cardClass = "bg-slate-50/50 dark:bg-transparent border-slate-100 dark:border-slate-850 text-slate-400 dark:text-slate-600 opacity-60";
-            let iconColor = "text-slate-350 dark:text-slate-700";
+            let cardClass = "bg-slate-50/50 dark:bg-transparent border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-600 opacity-60";
+            let iconColor = "text-slate-400 dark:text-slate-700";
             
             if (isCompleted) {
               cardClass = "bg-slate-50/80 dark:bg-slate-800/10 border-slate-200 dark:border-slate-800 text-primary dark:text-slate-200";
@@ -180,7 +180,7 @@ export default function AIProcessingLoader({
         <div className="pt-4">
           <Link
             href="/student"
-            className="inline-flex items-center gap-2 text-slate-450 hover:text-primary dark:text-slate-500 dark:hover:text-slate-400 font-inter text-sm font-semibold transition-colors duration-300"
+            className="inline-flex items-center gap-2 text-slate-500 hover:text-primary dark:text-slate-500 dark:hover:text-slate-400 font-inter text-sm font-semibold transition-colors duration-300"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
               <line x1="19" y1="12" x2="5" y2="12" />
