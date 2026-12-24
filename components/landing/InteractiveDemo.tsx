@@ -3,6 +3,7 @@
 import { Fragment, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, RotateCcw, Sparkles } from "lucide-react";
+import { LANDING_ONLY } from "@/lib/landing-only";
 
 type CorrectionType = "grammar" | "tense" | "article" | "preposition" | "other";
 
@@ -251,13 +252,15 @@ export default function InteractiveDemo() {
           )}
         </div>
 
-        <p className="demo-signup">
-          Ingin umpan balik untuk tulisanmu sendiri?{" "}
-          <Link href="/register">
-            Mulai belajar di PRISM
-            <ArrowRight size={14} aria-hidden="true" />
-          </Link>
-        </p>
+        {!LANDING_ONLY && (
+          <p className="demo-signup">
+            Ingin umpan balik untuk tulisanmu sendiri?{" "}
+            <Link href="/register">
+              Mulai belajar di PRISM
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </p>
+        )}
       </div>
     </div>
   );

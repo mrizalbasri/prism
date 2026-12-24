@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Logo from "@/components/ui/Logo";
+import { LANDING_ONLY } from "@/lib/landing-only";
 import "./header.css";
 
 type LandingHeaderProps = {
@@ -123,7 +124,11 @@ export default function LandingHeader({ isAuthenticated, destination }: LandingH
             </nav>
 
             <div className="desktop-auth">
-              {isAuthenticated ? (
+              {LANDING_ONLY ? (
+                <a href="#demo-section" className="landing-button primary header-cta">
+                  Lihat Demo
+                </a>
+              ) : isAuthenticated ? (
                 <Link href={destination} className="landing-button primary header-cta">
                   Dashboard
                   <ArrowUpRight size={15} aria-hidden="true" />
@@ -174,7 +179,15 @@ export default function LandingHeader({ isAuthenticated, destination }: LandingH
               </a>
             ))}
             <div className="mobile-auth">
-              {isAuthenticated ? (
+              {LANDING_ONLY ? (
+                <a
+                  href="#demo-section"
+                  className="landing-button primary"
+                  onClick={() => setOpen(false)}
+                >
+                  Lihat Demo
+                </a>
+              ) : isAuthenticated ? (
                 <Link
                   href={destination}
                   className="landing-button primary"

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { LANDING_ONLY } from "@/lib/landing-only";
 import "./closing.css";
 
 type FinalCtaSectionProps = {
@@ -24,11 +25,14 @@ export default function FinalCtaSection({ isAuthenticated, destination }: FinalC
             </p>
           </div>
           <div className="final-actions">
-            <Link href={destination} className="landing-button light">
-              {isAuthenticated ? "Buka Dashboard" : "Mulai Tes"}
+            <Link
+              href={LANDING_ONLY ? "#demo-section" : destination}
+              className="landing-button light"
+            >
+              {LANDING_ONLY ? "Lihat Demo" : isAuthenticated ? "Buka Dashboard" : "Mulai Tes"}
               <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
-            {isAuthenticated ? (
+            {isAuthenticated || LANDING_ONLY ? (
               <a href="#ai-learning" className="landing-button ghost-light">
                 Lihat Modul
               </a>
