@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
     const validation = validateRegistrationData(body);
     if (!validation.valid) {
       return NextResponse.json(
-        { error: 'Validation failed', details: validation.errors },
+        { error: 'Periksa lagi nama, email, dan password (minimal 8 karakter).', details: validation.errors },
         { status: 400 }
       );
     }
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
 
     if (existingUser) {
       return NextResponse.json(
-        { error: 'Email already registered' },
+        { error: 'Email ini sudah terdaftar. Silakan masuk.' },
         { status: 409 }
       );
     }
@@ -135,7 +135,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Registration error:', error);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: 'Terjadi kesalahan pada server. Coba lagi sebentar lagi.' },
       { status: 500 }
     );
   }

@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
 
     if (!email || !password) {
       return NextResponse.json(
-        { error: 'Email and password are required' },
+        { error: 'Email dan password wajib diisi.' },
         { status: 400 }
       );
     }
@@ -64,14 +64,14 @@ export async function POST(request: NextRequest) {
     if (!user) {
       await recordFailedLogin(limitKey, accountKey);
       return NextResponse.json(
-        { error: 'Invalid email or password' },
+        { error: 'Email atau password salah.' },
         { status: 401 }
       );
     }
 
     if (user.status !== UserStatus.ACTIVE) {
       return NextResponse.json(
-        { error: 'Account is not active' },
+        { error: 'Akunmu sedang tidak aktif. Hubungi admin.' },
         { status: 403 }
       );
     }
@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
     if (!isValidPassword) {
       await recordFailedLogin(limitKey, accountKey);
       return NextResponse.json(
-        { error: 'Invalid email or password' },
+        { error: 'Email atau password salah.' },
         { status: 401 }
       );
     }
@@ -123,7 +123,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Login error:', error);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: 'Terjadi kesalahan pada server. Coba lagi sebentar lagi.' },
       { status: 500 }
     );
   }
