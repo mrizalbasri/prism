@@ -10,6 +10,7 @@ import {
   groupListeningQuestions,
   SECTION_LABELS,
 } from "./testSummary";
+import { saveSection, type PersistResult } from "./saveSection";
 import type { SaveStatus, TestSection as Section } from "./types";
 import { useSectionTimer } from "./useSectionTimer";
 
@@ -26,11 +27,6 @@ type StatePayload = {
   sections: Section[];
   activeSectionIndex?: number;
   activeRemainingSeconds?: number | null;
-};
-
-type PersistResult = {
-  ok: boolean;
-  code?: string;
 };
 
 export function usePlacementTest() {
@@ -52,6 +48,8 @@ export function usePlacementTest() {
   const [warningCount, setWarningCount] = useState(0);
   const [showViolationModal, setShowViolationModal] = useState(false);
   const hasLoadedTestRef = useRef(false);
+  // Sections the student finished while the server could not be reached.
+  const unsavedSectionsRef = useRef(new Set<Section["section"]>());
   const moveNextRef = useRef<((fromTimeout?: boolean) => Promise<void>) | null>(null);
   const { timeLeft, startTimer } = useSectionTimer(isUploadingAudio, () => {
     void moveNextRef.current?.(true);
@@ -295,40 +293,29 @@ export function usePlacementTest() {
       setSaveError(null);
 
       try {
-        const saveRes = await fetch("/api/test/save", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({
-            answers,
-            writingResponse,
-            speakingResponse,
-            speakingAudioUrl: audioUrlState,
-            currentSection: sectionOverride ?? currentSection?.section,
-            isCompleted,
-          }),
-        });
-
-        if (!saveRes.ok) {
-          const payload = (await saveRes.json().catch(() => ({}))) as {
-            code?: string;
-          };
-          // A locked or timed-out section cannot accept late edits; do not mask it as a network error.
-          if (payload.code === "TIMED_OUT" || payload.code === "COMPLETED") {
-            try {
-              localStorage.removeItem("prism_test_backup");
-            } catch {}
-            setSaveStatus("saved");
-            return { ok: false, code: payload.code };
-          }
-          throw new Error("Save request failed");
+        const data = {
+          answers,
+          writingResponse,
+          speakingResponse,
+          speakingAudioUrl: audioUrlState,
+        };
+        // Earlier sections go first: the local backup below is their only other copy.
+        for (const section of [...unsavedSectionsRef.current]) {
+          await saveSection(section, true, data);
+          unsavedSectionsRef.current.delete(section);
         }
+        const saved = await saveSection(
+          sectionOverride ?? currentSection?.section,
+          isCompleted,
+          data
+        );
 
         try {
           localStorage.removeItem("prism_test_backup");
         } catch {}
 
         setSaveStatus("saved");
-        return { ok: true };
+        return saved;
       } catch (err) {
         console.error("Auto-save error:", err);
         setSaveStatus("error");
@@ -440,6 +427,9 @@ export function usePlacementTest() {
         return;
       }
 
+      if (!saved.ok && !sectionAlreadyClosed) {
+        unsavedSectionsRef.current.add(currentSection.section);
+      }
       setSectionIndex(nextIndex);
       startTimer((nextSection.durationMinutes ?? 0) * 60);
     },

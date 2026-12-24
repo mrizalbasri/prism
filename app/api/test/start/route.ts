@@ -18,6 +18,10 @@ const SECTION_ORDER = [
 
 const startLocks = new Set<string>();
 
+/** Sections get their questions one by one, so a test is only ready when every section has them. */
+const isReady = (sections: { feedback: string | null }[]) =>
+  sections.length > 0 && sections.every((s) => s.feedback);
+
 export async function POST(request: NextRequest) {
   try {
     const user = await getCurrentUserFromRequest(request);
@@ -36,7 +40,7 @@ export async function POST(request: NextRequest) {
           },
           include: { sectionAttempts: true },
         });
-        if (activeAttempt && activeAttempt.sectionAttempts.some((s) => s.feedback)) {
+        if (activeAttempt && isReady(activeAttempt.sectionAttempts)) {
           return NextResponse.json(
             { message: 'Continuing existing test', testAttemptId: activeAttempt.id },
             { status: 200 }
@@ -94,10 +98,9 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      // If IN_PROGRESS and already has sections with feedback, allow continuation
+      // If IN_PROGRESS and every section has its questions, allow continuation
       if (activeAttempt && activeAttempt.status === TestAttemptStatus.IN_PROGRESS) {
-        const hasQuestions = activeAttempt.sectionAttempts.some((s) => s.feedback);
-        if (hasQuestions) {
+        if (isReady(activeAttempt.sectionAttempts)) {
           return NextResponse.json(
             { message: 'Continuing existing test', testAttemptId: activeAttempt.id },
             { status: 200 }
