@@ -1,4 +1,5 @@
-import { QuestionDifficulty } from "@prisma/client";
+import { QuestionDifficulty, SectionType } from "@prisma/client";
+import { attachPassages, groupByPassage } from "./reading-passage";
 
 const LEVELS = [QuestionDifficulty.MEDIUM, QuestionDifficulty.EASY, QuestionDifficulty.HARD];
 
@@ -46,4 +47,36 @@ export function selectBalancedGroups<T extends Selectable>(groups: T[][], count:
   }
 
   return selected;
+}
+
+type BankQuestion = Selectable & { questionText: string; metadata?: unknown };
+
+/** Questions about one recording or one passage stay together; other questions stand alone. */
+function groupQuestions<T extends BankQuestion>(sectionType: SectionType, questions: T[]): T[][] {
+  const metadataOf = (q: T) => (q.metadata ?? {}) as { audioUrl?: string; passage?: string };
+
+  if (sectionType === SectionType.LISTENING) {
+    return groupByPassage(questions, (q) => metadataOf(q).audioUrl ?? "").map((group) => group.items);
+  }
+  if (sectionType === SectionType.READING) {
+    return groupByPassage(attachPassages(questions), (q) => metadataOf(q).passage ?? q.questionText).map(
+      (group) => group.items,
+    );
+  }
+  return questions.map((question) => [question]);
+}
+
+/**
+ * Picks the questions for one section of a test. Questions the student has seen in an earlier test
+ * are left out while enough others remain. `questions` must be in the order in which they were written.
+ */
+export function selectSectionQuestions<T extends BankQuestion>(
+  sectionType: SectionType,
+  questions: T[],
+  count: number,
+  seen: Set<string>,
+): T[] {
+  const groups = groupQuestions(sectionType, questions);
+  const unseen = groups.filter((group) => !group.some((q) => seen.has(q.questionText)));
+  return selectBalancedGroups(unseen.flat().length >= count ? unseen : groups, count);
 }

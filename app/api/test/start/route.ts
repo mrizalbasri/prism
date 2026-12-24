@@ -3,9 +3,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { SectionType, SectionStatus, TestAttemptStatus } from '@prisma/client';
 import prisma from '@/lib/prisma';
 import { getCurrentUserFromRequest, createAuditLog } from '@/lib/auth';
-import { getRandomQuestions, getRandomPrompt } from '@/lib/questions';
-import { selectBalancedGroups } from '@/lib/question-selection';
-import { attachPassages, groupByPassage } from '@/lib/reading-passage';
+import { getRandomPrompt, getSectionQuestions, type QuestionData } from '@/lib/questions';
+import { selectSectionQuestions } from '@/lib/question-selection';
 import { getTestSettings } from '@/lib/settings';
 
 const SECTION_ORDER = [
@@ -23,6 +22,25 @@ const startLocks = new Set<string>();
 /** Sections get their questions one by one, so a test is only ready when every section has them. */
 const isReady = (sections: { feedback: string | null }[]) =>
   sections.length > 0 && sections.every((s) => s.feedback);
+
+/** The texts of the questions in the student's earlier tests. */
+async function getSeenQuestions(userId: string, sectionType: SectionType): Promise<Set<string>> {
+  const earlier = await prisma.sectionAttempt.findMany({
+    where: { testAttempt: { userId }, sectionType, feedback: { not: null } },
+    select: { feedback: true },
+  });
+  const seen = new Set<string>();
+  for (const { feedback } of earlier) {
+    try {
+      const { questions = [] } = JSON.parse(feedback ?? '{}') as { questions?: { questionText: string }[] };
+      questions.forEach((q) => seen.add(q.questionText));
+    } catch (e) {
+      // An unreadable old test must not stop the student from starting a new one
+      console.error('Error parsing section attempt feedback JSON:', e);
+    }
+  }
+  return seen;
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -198,48 +216,17 @@ export async function POST(request: NextRequest) {
           },
         });
 
-        let selectedQuestions = [];
-        if (dbQuestions.length > 0) {
-          if (sectionAttempt.sectionType === SectionType.LISTENING) {
-            // Group questions by audioUrl to avoid splitting question sets belonging to the same audio
-            const groupsMap = new Map<string, typeof dbQuestions>();
-            dbQuestions.forEach((q) => {
-              const metadata = q.metadata as Record<string, unknown> | null;
-              const audioUrl = (metadata?.audioUrl as string) || "";
-              if (!groupsMap.has(audioUrl)) {
-                groupsMap.set(audioUrl, []);
-              }
-              groupsMap.get(audioUrl)!.push(q);
-            });
-
-            // Questions inside each group keep their chronological order
-            const groups = Array.from(groupsMap.values()).map(g => {
-              return g.sort((a, b) => a.id.localeCompare(b.id));
-            });
-
-            selectedQuestions = selectBalancedGroups(groups, count);
-          } else {
-            const bank =
-              sectionAttempt.sectionType === SectionType.READING
-                ? attachPassages([...dbQuestions].sort((a, b) => a.id.localeCompare(b.id)))
-                : dbQuestions;
-            selectedQuestions = selectBalancedGroups(bank.map((q) => [q]), count);
-          }
-        } else {
-          // Fallback to static questions
-          selectedQuestions = selectBalancedGroups(
-            getRandomQuestions(sectionAttempt.sectionType, Infinity).map((q) => [q]),
-            count,
-          );
-        }
-
-        if (sectionAttempt.sectionType === SectionType.READING) {
-          // Questions about one passage follow each other
-          selectedQuestions = groupByPassage<(typeof selectedQuestions)[number]>(
-            selectedQuestions,
-            (q) => (q.metadata as { passage?: string } | null)?.passage ?? null,
-          ).flatMap((group) => group.items);
-        }
+        // Fall back to the built-in questions when the bank is empty
+        const bank: QuestionData[] =
+          dbQuestions.length > 0
+            ? (dbQuestions.sort((a, b) => a.id.localeCompare(b.id)) as QuestionData[])
+            : getSectionQuestions(sectionAttempt.sectionType);
+        const selectedQuestions = selectSectionQuestions(
+          sectionAttempt.sectionType,
+          bank,
+          count,
+          await getSeenQuestions(user.id, sectionAttempt.sectionType),
+        );
 
         feedbackJson = {
           questions: selectedQuestions.map((q, idx) => {

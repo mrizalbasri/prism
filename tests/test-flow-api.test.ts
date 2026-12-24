@@ -45,14 +45,17 @@ vi.mock("@/lib/prisma", () => {
         findMany: async ({ where }: Row) => matching(where),
         findFirst: async ({ where }: Row) => withSections(matching(where)[0]),
         create: async ({ data }: Row) => {
-          const attempt = { id: "attempt", ...data };
+          const attempt = { id: `attempt${db.attempts.length + 1}`, ...data };
           db.attempts.push(attempt);
           return attempt;
         },
       },
       sectionAttempt: {
-        create: async ({ data }: Row) => void db.sections.push({ id: data.sectionType, feedback: null, ...data }),
-        findMany: async () => [...db.sections],
+        create: async ({ data }: Row) => void db.sections.push({ id: `${data.testAttemptId}-${data.sectionType}`, feedback: null, ...data }),
+        findMany: async ({ where }: Row) =>
+          db.sections.filter((s) =>
+            where.testAttemptId ? s.testAttemptId === where.testAttemptId : s.sectionType === where.sectionType && s.feedback,
+          ),
         findFirst: async ({ where }: Row) => section(where),
         findUnique: async ({ where }: Row) => section(where.testAttemptId_sectionType),
         update: async ({ where, data }: Row) => Object.assign(db.sections.find((s) => s.id === where.id)!, data),
@@ -82,7 +85,7 @@ const start = () => startRoute(new NextRequest(`${url}/start`, { method: "POST" 
 const state = async () => (await stateRoute(new NextRequest(`${url}/state`))).json();
 const save = (body: Row) => saveRoute(new NextRequest(`${url}/save`, { method: "POST", body: JSON.stringify(body) }));
 
-const section = (type: string) => db.sections.find((s) => s.sectionType === type)!;
+const section = (type: string) => db.sections.findLast((s) => s.sectionType === type)!;
 const questionsOf = (type: string): Row[] => JSON.parse(section(type).feedback).questions;
 const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000);
 
@@ -138,6 +141,27 @@ describe("starting a test", () => {
     const chosen = questionsOf("LISTENING");
     expect(chosen).toHaveLength(3);
     expect(new Set(chosen.map((q) => q.metadata.audioUrl)).size).toBe(1);
+  });
+
+  it("gives a student who repeats the test questions they have not seen", async () => {
+    db.questions = ["v1", "v2", "v3", "v4"].map((id) => question("VOCABULARY", id));
+    await start();
+    const first = questionsOf("VOCABULARY").map((q) => q.id);
+    db.attempts[0].status = "COMPLETED";
+    user.mockResolvedValue({ id: "u", allowRetake: true });
+    await start();
+
+    const second = questionsOf("VOCABULARY").map((q) => q.id);
+    expect(db.attempts).toHaveLength(2);
+    expect([...first, ...second].sort()).toEqual(["v1", "v2", "v3", "v4"].map((id) => `VOCABULARY_${id}`));
+  });
+
+  it("starts a new test even when an earlier one cannot be read", async () => {
+    db.attempts = [{ id: "old", status: "COMPLETED" }];
+    db.sections = [{ id: "old-v", testAttemptId: "old", sectionType: "VOCABULARY", feedback: "not json" }];
+    user.mockResolvedValue({ id: "u", allowRetake: true });
+    expect((await start()).status).toBe(200);
+    expect(questionsOf("VOCABULARY")).toHaveLength(2);
   });
 
   it("stores the passage with every reading question", async () => {

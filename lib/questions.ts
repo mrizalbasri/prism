@@ -1,5 +1,7 @@
 import { SectionType, QuestionDifficulty } from '@prisma/client';
-import { attachPassages } from './reading-passage';
+import { grammarBank } from './question-bank/grammar';
+import { readingBank } from './question-bank/reading';
+import { vocabularyBank } from './question-bank/vocabulary';
 
 /**
  * Question bank structure for objective sections
@@ -16,6 +18,7 @@ export interface QuestionData {
     topic?: string;
     skill?: string;
     passage?: string;
+    level?: string;
   };
 }
 
@@ -36,6 +39,7 @@ export interface PromptData {
  * Sample Vocabulary Questions
  */
 export const vocabularyQuestions: QuestionData[] = [
+  ...vocabularyBank,
   {
     sectionType: SectionType.VOCABULARY,
     difficulty: QuestionDifficulty.EASY,
@@ -102,6 +106,7 @@ export const vocabularyQuestions: QuestionData[] = [
  * Sample Grammar Questions
  */
 export const grammarQuestions: QuestionData[] = [
+  ...grammarBank,
   {
     sectionType: SectionType.GRAMMAR,
     difficulty: QuestionDifficulty.EASY,
@@ -178,6 +183,7 @@ export const grammarQuestions: QuestionData[] = [
  * Sample Reading Questions (with passages)
  */
 export const readingQuestions: QuestionData[] = [
+  ...readingBank,
   {
     sectionType: SectionType.READING,
     difficulty: QuestionDifficulty.MEDIUM,
@@ -510,40 +516,21 @@ Please speak for 30-60 seconds:
 ];
 
 /**
- * Get random questions for a section
+ * Get the built-in questions for an objective section, in the order in which they were written
  */
-export function getRandomQuestions(
-  sectionType: SectionType,
-  count: number,
-  difficulty?: QuestionDifficulty
-): QuestionData[] {
-  let pool: QuestionData[] = [];
-
+export function getSectionQuestions(sectionType: SectionType): QuestionData[] {
   switch (sectionType) {
     case SectionType.VOCABULARY:
-      pool = vocabularyQuestions;
-      break;
+      return vocabularyQuestions;
     case SectionType.GRAMMAR:
-      pool = grammarQuestions;
-      break;
+      return grammarQuestions;
     case SectionType.READING:
-      pool = attachPassages(readingQuestions);
-      break;
+      return readingQuestions;
     case SectionType.LISTENING:
-      pool = listeningQuestions;
-      break;
+      return listeningQuestions;
     default:
       return [];
   }
-
-  // Filter by difficulty if specified
-  if (difficulty) {
-    pool = pool.filter((q) => q.difficulty === difficulty);
-  }
-
-  // Shuffle and return requested count
-  const shuffled = [...pool].sort(() => Math.random() - 0.5);
-  return shuffled.slice(0, Math.min(count, shuffled.length));
 }
 
 /**
