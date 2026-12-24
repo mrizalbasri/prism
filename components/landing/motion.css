@@ -115,9 +115,17 @@
     animation: slide-in 950ms var(--motion-delay, 0ms) var(--motion-ease) backwards;
   }
 
-  /* The closing panel opens from the middle before its prism lights up. */
-  .prism-landing .final-poster[data-motion="in"] {
-    animation: panel-open 1200ms var(--motion-ease) backwards;
+  /* The closing prism fades in, then lights up like the one in the hero. */
+  .prism-landing [data-motion="in"] .final-art {
+    animation: landing-fade 900ms ease-out backwards;
+  }
+
+  .prism-landing .footer-to-top span {
+    transition: translate 420ms var(--motion-ease), background-color 200ms ease-out;
+  }
+
+  .prism-landing .footer-to-top:hover span {
+    translate: 0 -5px;
   }
 
   .prism-landing .module-top img {
@@ -226,19 +234,6 @@
 @keyframes draw-line {
   from {
     transform: scaleX(0);
-  }
-}
-
-@keyframes panel-open {
-  from {
-    opacity: 0;
-    clip-path: inset(6% 22% round 1.5rem);
-  }
-  35% {
-    opacity: 1;
-  }
-  to {
-    clip-path: inset(0 0 round 1.5rem);
   }
 }
 
