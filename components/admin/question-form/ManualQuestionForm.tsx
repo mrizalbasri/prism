@@ -111,7 +111,7 @@ export default function ManualQuestionForm({
                       className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors border ${
                         isChecked
                           ? "border-green-600 bg-green-600 text-white"
-                          : "border-gray-300 dark:border-gray-655 hover:border-blue-550"
+                          : "border-gray-300 dark:border-gray-650 hover:border-blue-600"
                       }`}
                     >
                       {isChecked ? <span className="material-symbols-outlined text-xs">check</span> : optLabel}
@@ -130,7 +130,7 @@ export default function ManualQuestionForm({
                       }
                     }}
                     placeholder={`Pilihan Jawaban ${optLabel}`}
-                    className="flex-1 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-blue-550 text-gray-900 dark:text-white"
+                    className="flex-1 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-blue-500 text-gray-900 dark:text-white"
                   />
                 </div>
               );

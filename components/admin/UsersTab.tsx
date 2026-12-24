@@ -286,7 +286,7 @@ export default function UsersTab() {
                           className={`px-2.5 py-1 rounded-xl text-[10px] font-bold transition-all border cursor-pointer ${
                             u.status === "ACTIVE"
                               ? "bg-red-50 hover:bg-red-100 text-red-600 border-red-200"
-                              : "bg-gray-50 hover:bg-gray-100 text-gray-655 border-gray-250"
+                              : "bg-gray-50 hover:bg-gray-100 text-gray-650 border-gray-250"
                           }`}
                         >
                           {u.status === "ACTIVE" ? "Suspend" : "Aktifkan"}

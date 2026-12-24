@@ -162,7 +162,7 @@ export default function StudentResultPage() {
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="w-10 h-10 border-3 border-blue-600 border-t-transparent rounded-full animate-spin" />
-          <p className="font-hanken font-bold text-slate-700 dark:text-slate-350">
+          <p className="font-hanken font-bold text-slate-700 dark:text-slate-400">
             Memuat Hasil Tes...
           </p>
         </div>
@@ -174,7 +174,7 @@ export default function StudentResultPage() {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center px-6">
         <div className="max-w-md w-full bg-white dark:bg-slate-900/90 rounded-3xl p-8 border border-slate-200/50 shadow-xl text-center space-y-5">
-          <div className="w-16 h-16 bg-rose-50 dark:bg-rose-500/10 rounded-2xl flex items-center justify-center mx-auto border border-rose-250/50">
+          <div className="w-16 h-16 bg-rose-50 dark:bg-rose-500/10 rounded-2xl flex items-center justify-center mx-auto border border-rose-300/50">
             <svg className="w-8 h-8 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="12" r="10" />
               <line x1="12" y1="8" x2="12" y2="12" />
@@ -185,7 +185,7 @@ export default function StudentResultPage() {
             <h1 className="font-hanken text-xl font-bold text-slate-900 dark:text-white">
               Gagal Memuat Hasil
             </h1>
-            <p className="font-inter text-sm text-slate-500 dark:text-slate-450">
+            <p className="font-inter text-sm text-slate-500 dark:text-slate-500">
               {error}
             </p>
           </div>

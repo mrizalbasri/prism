@@ -56,7 +56,7 @@ export default function SpeakingResultView({
         )}
 
         <div className="space-y-4">
-          <h3 className="font-hanken text-base font-bold text-gray-955 dark:text-white flex items-center gap-2">
+          <h3 className="font-hanken text-base font-bold text-gray-950 dark:text-white flex items-center gap-2">
             <span className="material-symbols-outlined text-red-600">feedback</span>
             Umpan Balik AI (Indonesia)
           </h3>
@@ -66,7 +66,7 @@ export default function SpeakingResultView({
         <div className="flex flex-col sm:flex-row gap-4 pt-2">
           <button
             onClick={onRetry}
-            className="flex-1 inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-750 text-white font-hanken font-bold px-6 py-3.5 rounded-xl hover:shadow-lg transition-all cursor-pointer"
+            className="flex-1 inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-800 text-white font-hanken font-bold px-6 py-3.5 rounded-xl hover:shadow-lg transition-all cursor-pointer"
           >
             <span className="material-symbols-outlined">refresh</span>
             Coba Praktik Lagi

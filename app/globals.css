@@ -3,6 +3,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  /* In-between grays that Tailwind does not have. Without them a border falls back to the text color. */
+  --color-gray-150: #eceef1;
+  --color-gray-250: #dbdee3;
+  --color-gray-350: #b7bcc5;
+  --color-gray-450: #6f7683;
+  --color-gray-550: #5b6472;
+  --color-gray-650: #414b5a;
+  --color-gray-750: #2b3544;
   --color-gray-850: #242b35;
   --color-secondary-fixed-dim: #3cddc7;
   --color-on-secondary-fixed-variant: #005047;
@@ -168,10 +176,14 @@
   --color-gray-950: #1e2227;
   --color-gray-900: #21252b;
   --color-gray-800: #282c34;
+  --color-gray-750: #2b2f37;
   --color-gray-700: #2d3139;
   --color-gray-650: #353b45;
   --color-gray-600: #3e4451;
+  /* Only used for text, so it stays readable on the dark background */
+  --color-gray-550: #8b92a0;
   --color-gray-500: #5c6370;
+  --color-gray-450: #a3aab7;
   --color-gray-400: #abb2bf;
   --color-gray-300: #c8ccd4;
   --color-gray-200: #e5e9f0;

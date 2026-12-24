@@ -60,7 +60,7 @@ export default function SpeakingScenarioList({
           <h2 className="font-hanken text-lg font-bold text-gray-850 dark:text-white">
             {subTab === "read-along" ? "Belum Ada Teks Berjalan" : "Belum Ada Skenario"}
           </h2>
-          <p className="font-inter text-sm text-gray-405 dark:text-gray-500 max-w-xs mx-auto">
+          <p className="font-inter text-sm text-gray-400 dark:text-gray-500 max-w-xs mx-auto">
             {subTab === "read-along"
               ? "Teks berjalan belum dimuat dalam sistem."
               : "Skenario berbicara lisan belum dimuat dalam sistem."}
@@ -104,7 +104,7 @@ export default function SpeakingScenarioList({
                 </span>
                 <button
                   onClick={() => onStartPractice(scenario)}
-                  className="flex items-center gap-2 bg-red-600 hover:bg-red-750 text-white font-hanken text-xs font-bold px-4 py-2.5 rounded-xl hover:shadow-lg transition-all group cursor-pointer"
+                  className="flex items-center gap-2 bg-red-600 hover:bg-red-800 text-white font-hanken text-xs font-bold px-4 py-2.5 rounded-xl hover:shadow-lg transition-all group cursor-pointer"
                 >
                   Mulai Praktik
                   <span className="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">

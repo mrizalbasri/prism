@@ -28,8 +28,8 @@ export default function QuestionsTableRow({
       <td className="py-4 px-6">
         <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
           q.difficulty === "EASY" ? "bg-green-50 dark:bg-green-950/20 text-green-600 dark:text-green-400 border-green-200/20" :
-          q.difficulty === "MEDIUM" ? "bg-amber-50 dark:bg-amber-955/20 text-amber-600 dark:text-amber-400 border-amber-200/20" :
-          "bg-red-50 dark:bg-red-950/20 text-red-650 dark:text-red-400 border-red-200/20"
+          q.difficulty === "MEDIUM" ? "bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400 border-amber-200/20" :
+          "bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 border-red-200/20"
         }`}>
           {q.difficulty}
         </span>
@@ -60,14 +60,14 @@ export default function QuestionsTableRow({
         <div className="flex justify-end gap-2">
           <button
             onClick={() => onEdit(q)}
-            className="text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-955/40 p-2 rounded-xl transition-all border-0 bg-transparent cursor-pointer flex items-center"
+            className="text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 p-2 rounded-xl transition-all border-0 bg-transparent cursor-pointer flex items-center"
             title="Edit Soal"
           >
             <span className="material-symbols-outlined text-lg">edit</span>
           </button>
           <button
             onClick={() => onDelete(q.id)}
-            className="text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-955/40 p-2 rounded-xl transition-all border-0 bg-transparent cursor-pointer flex items-center"
+            className="text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 p-2 rounded-xl transition-all border-0 bg-transparent cursor-pointer flex items-center"
             title="Hapus Soal"
           >
             <span className="material-symbols-outlined text-lg">delete</span>

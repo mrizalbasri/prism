@@ -208,7 +208,7 @@ export default function WritingTab() {
         <div className="space-y-1">
           <div className="flex items-center gap-3">
             <div className="h-6 w-px bg-emerald-600 dark:bg-emerald-400"></div>
-            <h1 className="font-hanken text-3xl font-extrabold text-gray-955 dark:text-white">
+            <h1 className="font-hanken text-3xl font-extrabold text-gray-950 dark:text-white">
               Topik Menulis (Writing Prompts)
             </h1>
           </div>
@@ -228,8 +228,8 @@ export default function WritingTab() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         {[
           { label: "Total Topik Menulis", val: `${writingTotalCount} Topik`, color: "text-amber-600", icon: "edit_note" },
-          { label: "Format Penulisan", val: "4 Format", color: "text-purple-655", icon: "drafts" },
-          { label: "Koreksi Skor AI", val: "Aktif Otomatis", color: "text-emerald-650", icon: "grade" }
+          { label: "Format Penulisan", val: "4 Format", color: "text-purple-700", icon: "drafts" },
+          { label: "Koreksi Skor AI", val: "Aktif Otomatis", color: "text-emerald-600", icon: "grade" }
         ].map(item => (
           <div key={item.label} className="bg-white dark:bg-gray-850 p-6 rounded-2xl border border-gray-150 dark:border-gray-700 shadow-sm flex items-center justify-between">
             <div className="space-y-1">
@@ -264,7 +264,7 @@ export default function WritingTab() {
                 setWritingTypeFilter(e.target.value);
                 setWritingPage(1);
               }}
-              className="bg-white dark:bg-gray-900 border border-gray-255 dark:border-gray-745 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 transition-colors text-gray-900 dark:text-white"
+              className="bg-white dark:bg-gray-900 border border-gray-250 dark:border-gray-750 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 transition-colors text-gray-900 dark:text-white"
             >
               <option value="ALL">Semua Tipe</option>
               <option value="ESSAY">Essay</option>
@@ -345,13 +345,13 @@ export default function WritingTab() {
                         <div className="flex justify-end gap-2">
                           <button
                             onClick={() => handleOpenEditWritingModal(prompt)}
-                            className="p-1.5 text-gray-500 hover:text-blue-650 dark:text-gray-400 dark:hover:text-blue-400 hover:bg-gray-105 dark:hover:bg-gray-800 rounded-lg transition-colors bg-transparent border-0 cursor-pointer"
+                            className="p-1.5 text-gray-500 hover:text-blue-700 dark:text-gray-400 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors bg-transparent border-0 cursor-pointer"
                           >
                             <span className="material-symbols-outlined text-sm">edit</span>
                           </button>
                           <button
                             onClick={() => handleDeleteWriting(prompt.id)}
-                            className="p-1.5 text-gray-500 hover:text-rose-600 dark:text-gray-400 dark:hover:text-rose-450 hover:bg-gray-105 dark:hover:bg-gray-800 rounded-lg transition-colors bg-transparent border-0 cursor-pointer"
+                            className="p-1.5 text-gray-500 hover:text-rose-600 dark:text-gray-400 dark:hover:text-rose-500 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors bg-transparent border-0 cursor-pointer"
                           >
                             <span className="material-symbols-outlined text-sm">delete</span>
                           </button>
@@ -414,7 +414,7 @@ export default function WritingTab() {
                   <select
                     value={formWritingType}
                     onChange={(e) => setFormWritingType(e.target.value)}
-                    className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-205 dark:border-gray-795 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white"
+                    className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white"
                   >
                     <option value="ESSAY">Essay</option>
                     <option value="REPORT">Report</option>
@@ -431,7 +431,7 @@ export default function WritingTab() {
                     value={formWritingTitle}
                     onChange={(e) => setFormWritingTitle(e.target.value)}
                     placeholder="e.g. Technology Impact on Kids"
-                    className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-205 dark:border-gray-795 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white"
+                    className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -444,7 +444,7 @@ export default function WritingTab() {
                   value={formWritingText}
                   onChange={(e) => setFormWritingText(e.target.value)}
                   placeholder="Tulis detail instruksi atau pertanyaan yang wajib dijawab mahasiswa dalam esainya..."
-                  className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-205 dark:border-gray-795 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white resize-none"
+                  className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white resize-none"
                 />
               </div>
 
@@ -456,7 +456,7 @@ export default function WritingTab() {
                     min={10}
                     value={formWritingMinWords}
                     onChange={(e) => setFormWritingMinWords(Number(e.target.value))}
-                    className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-205 dark:border-gray-795 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white"
+                    className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white"
                   />
                 </div>
 
@@ -467,7 +467,7 @@ export default function WritingTab() {
                     min={10}
                     value={formWritingMaxWords}
                     onChange={(e) => setFormWritingMaxWords(Number(e.target.value))}
-                    className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-255 dark:border-gray-745 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white"
+                    className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-250 dark:border-gray-750 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -479,7 +479,7 @@ export default function WritingTab() {
                   value={formWritingCriteria}
                   onChange={(e) => setFormWritingCriteria(e.target.value)}
                   placeholder="e.g. Grammar accuracy, Vocabulary richness, Coherence, Formatting"
-                  className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-205 dark:border-gray-795 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white"
+                  className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white"
                 />
                 <p className="text-[10px] text-gray-450 dark:text-gray-400">Parameter ini menentukan kriteria yang dinilai dan diberi feedback tertulis secara terperinci oleh kecerdasan buatan AI.</p>
               </div>

@@ -193,7 +193,7 @@ export default function SpeakingTab() {
         <div className="space-y-1">
           <div className="flex items-center gap-3">
             <div className="h-6 w-px bg-emerald-600 dark:bg-emerald-400"></div>
-            <h1 className="font-hanken text-3xl font-extrabold text-gray-955 dark:text-white">
+            <h1 className="font-hanken text-3xl font-extrabold text-gray-950 dark:text-white">
               Skenario Bicara (Speaking)
             </h1>
           </div>
@@ -213,8 +213,8 @@ export default function SpeakingTab() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         {[
           { label: "Total Skenario Bicara", val: `${speakingTotalCount} Skenario`, color: "text-rose-600", icon: "mic" },
-          { label: "Tipe Simulasi", val: "7 Variasi", color: "text-purple-655", icon: "forum" },
-          { label: "Koreksi Kejelasan Suara", val: "Fluency & Accent AI", color: "text-emerald-650", icon: "speech_to_text" }
+          { label: "Tipe Simulasi", val: "7 Variasi", color: "text-purple-700", icon: "forum" },
+          { label: "Koreksi Kejelasan Suara", val: "Fluency & Accent AI", color: "text-emerald-600", icon: "speech_to_text" }
         ].map(item => (
           <div key={item.label} className="bg-white dark:bg-gray-850 p-6 rounded-2xl border border-gray-150 dark:border-gray-700 shadow-sm flex items-center justify-between">
             <div className="space-y-1">
@@ -249,7 +249,7 @@ export default function SpeakingTab() {
                 setSpeakingTypeFilter(e.target.value);
                 setSpeakingPage(1);
               }}
-              className="bg-white dark:bg-gray-900 border border-gray-255 dark:border-gray-745 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 transition-colors text-gray-900 dark:text-white"
+              className="bg-white dark:bg-gray-900 border border-gray-250 dark:border-gray-750 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 transition-colors text-gray-900 dark:text-white"
             >
               <option value="ALL">Semua Tipe</option>
               <option value="DAILY_CONVERSATION">Daily Conversation</option>
@@ -310,7 +310,7 @@ export default function SpeakingTab() {
                       </div>
                     </td>
                     <td className="py-5 px-6 text-xs font-bold">
-                      <span className="bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-450 border border-rose-100 dark:border-rose-900/30 px-2 py-0.5 rounded text-[10px] tracking-wide uppercase font-black">
+                      <span className="bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-500 border border-rose-100 dark:border-rose-900/30 px-2 py-0.5 rounded text-[10px] tracking-wide uppercase font-black">
                         {sc.type.replace(/_/g, " ")}
                       </span>
                     </td>
@@ -318,13 +318,13 @@ export default function SpeakingTab() {
                       <div className="flex justify-end gap-2">
                         <button
                           onClick={() => handleOpenEditSpeakingModal(sc)}
-                          className="p-1.5 text-gray-500 hover:text-blue-650 dark:text-gray-400 dark:hover:text-blue-400 hover:bg-gray-105 dark:hover:bg-gray-800 rounded-lg transition-colors bg-transparent border-0 cursor-pointer"
+                          className="p-1.5 text-gray-500 hover:text-blue-700 dark:text-gray-400 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors bg-transparent border-0 cursor-pointer"
                         >
                           <span className="material-symbols-outlined text-sm">edit</span>
                         </button>
                         <button
                           onClick={() => handleDeleteSpeaking(sc.id)}
-                          className="p-1.5 text-gray-500 hover:text-rose-600 dark:text-gray-400 dark:hover:text-rose-450 hover:bg-gray-105 dark:hover:bg-gray-800 rounded-lg transition-colors bg-transparent border-0 cursor-pointer"
+                          className="p-1.5 text-gray-500 hover:text-rose-600 dark:text-gray-400 dark:hover:text-rose-500 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors bg-transparent border-0 cursor-pointer"
                         >
                           <span className="material-symbols-outlined text-sm">delete</span>
                         </button>
@@ -386,7 +386,7 @@ export default function SpeakingTab() {
                   <select
                     value={formSpeakingType}
                     onChange={(e) => setFormSpeakingType(e.target.value)}
-                    className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-205 dark:border-gray-795 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white"
+                    className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white"
                   >
                     <option value="DAILY_CONVERSATION">Daily Conversation</option>
                     <option value="ACADEMIC_INTERVIEW">Academic Interview</option>
@@ -404,7 +404,7 @@ export default function SpeakingTab() {
                     value={formSpeakingTitle}
                     onChange={(e) => setFormSpeakingTitle(e.target.value)}
                     placeholder="e.g. Job Interview for Marketing"
-                    className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-205 dark:border-gray-795 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white"
+                    className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -417,7 +417,7 @@ export default function SpeakingTab() {
                   value={formSpeakingDescription}
                   onChange={(e) => setFormSpeakingDescription(e.target.value)}
                   placeholder="Deskripsikan konteks/situasi secara jelas agar mahasiswa memahami peran mereka..."
-                  className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-205 dark:border-gray-795 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white resize-none"
+                  className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white resize-none"
                 />
               </div>
 
@@ -428,7 +428,7 @@ export default function SpeakingTab() {
                   value={formSpeakingPromptText}
                   onChange={(e) => setFormSpeakingPromptText(e.target.value)}
                   placeholder="e.g. You are a professional HR Manager. Ask friendly but deep questions about marketing skills."
-                  className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-205 dark:border-gray-795 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white resize-none"
+                  className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white resize-none"
                 />
               </div>
 
@@ -439,7 +439,7 @@ export default function SpeakingTab() {
                   value={formSpeakingPrompts}
                   onChange={(e) => setFormSpeakingPrompts(e.target.value)}
                   placeholder="Tell me about yourself.&#10;Why do you want this job?&#10;What are your strengths?"
-                  className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-205 dark:border-gray-795 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white font-mono"
+                  className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:border-emerald-500 text-gray-900 dark:text-white font-mono"
                 />
                 <p className="text-[10px] text-gray-450 dark:text-gray-400">Pertanyaan atau respon awal AI yang akan ditampilkan kepada student saat simulasi dimulai.</p>
               </div>

@@ -340,7 +340,7 @@ export default function ReadAlongPlayer({ scenario, onBack, onSubmit, isSubmitti
         {countdown !== null && (
           <div className="absolute inset-0 bg-white/95 dark:bg-gray-900/95 z-40 flex flex-col items-center justify-center space-y-4 animate-fadeIn">
             <p className="font-hanken text-xl font-bold text-gray-400 uppercase tracking-widest">Persiapan...</p>
-            <p className="font-hanken text-7xl font-black text-red-650 animate-bounce">{countdown}</p>
+            <p className="font-hanken text-7xl font-black text-red-600 animate-bounce">{countdown}</p>
           </div>
         )}
 
@@ -490,7 +490,7 @@ export default function ReadAlongPlayer({ scenario, onBack, onSubmit, isSubmitti
               <button
                 onClick={startPractice}
                 disabled={isSubmitting || isUploading}
-                className="w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-750 text-white font-hanken font-bold py-4 rounded-xl shadow-lg shadow-red-500/15 hover:shadow-red-500/20 transition-all cursor-pointer border-0"
+                className="w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-800 text-white font-hanken font-bold py-4 rounded-xl shadow-lg shadow-red-500/15 hover:shadow-red-500/20 transition-all cursor-pointer border-0"
               >
                 <span className="material-symbols-outlined">play_arrow</span>
                 Mulai Membaca
@@ -535,7 +535,7 @@ export default function ReadAlongPlayer({ scenario, onBack, onSubmit, isSubmitti
               <button
                 onClick={() => void onSubmit(transcript, audioUrl, recordingTime)}
                 disabled={isSubmitting || isUploading || !transcript.trim()}
-                className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-750 text-white font-hanken font-bold px-8 py-4 rounded-xl hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed group cursor-pointer border-0"
+                className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-800 text-white font-hanken font-bold px-8 py-4 rounded-xl hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed group cursor-pointer border-0"
               >
                 <span className="material-symbols-outlined">send</span>
                 {isSubmitting ? "Sedang Dinilai AI..." : "Kirim untuk Penilaian AI"}

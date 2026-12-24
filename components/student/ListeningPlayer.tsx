@@ -88,7 +88,7 @@ export default function ListeningPlayer({ audioUrl }: ListeningPlayerProps) {
           <span className="material-symbols-outlined text-2xl animate-pulse">headphones</span>
         </div>
         <div className="space-y-1 overflow-hidden">
-          <h4 className="font-hanken font-bold text-sm text-slate-150 tracking-wide uppercase">
+          <h4 className="font-hanken font-bold text-sm text-slate-200 tracking-wide uppercase">
             Audio Percakapan / Monolog Akademik
           </h4>
           <p className="font-inter text-xs text-slate-400">

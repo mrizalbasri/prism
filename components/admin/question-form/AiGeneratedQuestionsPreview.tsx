@@ -27,11 +27,11 @@ export default function AiGeneratedQuestionsPreview({
           <span className="material-symbols-outlined text-sm">visibility</span>
           Preview Hasil Soal AI ({questions.length} Soal)
         </h4>
-        <p className="text-[11px] text-blue-600/80 dark:text-blue-450 leading-relaxed font-semibold">
+        <p className="text-[11px] text-blue-600/80 dark:text-blue-500 leading-relaxed font-semibold">
           Silakan tinjau draf soal di bawah. Jika sudah sesuai, klik tombol simpan untuk memasukkan seluruh soal ini ke bank soal database.
         </p>
         {generatedAudioUrl && (
-          <div className="flex items-center gap-3 bg-white dark:bg-gray-850 p-3 rounded-xl border border-blue-150 dark:border-blue-900/20 mt-2">
+          <div className="flex items-center gap-3 bg-white dark:bg-gray-850 p-3 rounded-xl border border-blue-200 dark:border-blue-900/20 mt-2">
             <span className="material-symbols-outlined text-blue-600 dark:text-blue-400">audiotrack</span>
             <div className="text-left">
               <span className="text-[10px] font-bold text-gray-450 block uppercase">Audio Ter-generate</span>
@@ -67,7 +67,7 @@ export default function AiGeneratedQuestionsPreview({
                     key={oIdx}
                     className={`p-3 rounded-xl border text-xs font-semibold text-left transition-all ${
                       isCorrect
-                        ? "bg-green-50/50 dark:bg-green-955/10 border-green-200 dark:border-green-900/30 text-green-700 dark:text-green-455 font-bold"
+                        ? "bg-green-50/50 dark:bg-green-950/10 border-green-200 dark:border-green-900/30 text-green-700 dark:text-green-500 font-bold"
                         : "bg-white dark:bg-gray-850 border-gray-150 dark:border-gray-800 text-gray-650 dark:text-gray-350"
                     }`}
                   >
@@ -78,7 +78,7 @@ export default function AiGeneratedQuestionsPreview({
             </div>
 
             {q.explanation && (
-              <div className="bg-amber-50/20 dark:bg-amber-955/5 border border-amber-100 dark:border-amber-900/20 rounded-xl p-3.5 text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed pl-10 flex gap-2">
+              <div className="bg-amber-50/20 dark:bg-amber-950/5 border border-amber-100 dark:border-amber-900/20 rounded-xl p-3.5 text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed pl-10 flex gap-2">
                 <span className="material-symbols-outlined text-sm text-amber-600 mt-0.5 select-none">lightbulb</span>
                 <div>
                   <span className="font-bold block mb-0.5">Penjelasan Kunci Jawaban:</span>

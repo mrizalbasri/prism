@@ -161,7 +161,7 @@ export default function QuestionsTab({ fixedSection }: QuestionsTabProps) {
         <div className="space-y-1">
           <div className="flex items-center gap-3">
             <div className="h-6 w-px bg-blue-600 dark:bg-blue-400"></div>
-            <h1 className="font-hanken text-3xl font-extrabold text-gray-955 dark:text-white">
+            <h1 className="font-hanken text-3xl font-extrabold text-gray-950 dark:text-white">
               {getSectionTitle(fixedSection)}
             </h1>
           </div>
@@ -171,7 +171,7 @@ export default function QuestionsTab({ fixedSection }: QuestionsTabProps) {
         </div>
         <button
           onClick={handleOpenAddModal}
-          className="bg-blue-600 hover:bg-blue-750 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all shadow-md shadow-blue-500/10 border-0 cursor-pointer self-start md:self-auto"
+          className="bg-blue-600 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all shadow-md shadow-blue-500/10 border-0 cursor-pointer self-start md:self-auto"
         >
           <span className="material-symbols-outlined text-sm font-bold">add</span> Tambah Soal Baru
         </button>
