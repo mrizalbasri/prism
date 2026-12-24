@@ -4,6 +4,7 @@ import { SectionType, SectionStatus, TestAttemptStatus } from '@prisma/client';
 import prisma from '@/lib/prisma';
 import { getCurrentUserFromRequest, createAuditLog } from '@/lib/auth';
 import { getRandomQuestions, getRandomPrompt } from '@/lib/questions';
+import { selectBalancedGroups } from '@/lib/question-selection';
 import { getTestSettings } from '@/lib/settings';
 
 const SECTION_ORDER = [
@@ -210,32 +211,21 @@ export async function POST(request: NextRequest) {
               groupsMap.get(audioUrl)!.push(q);
             });
 
-            // Convert to array of groups and sort questions inside each group by id (chronological order)
+            // Questions inside each group keep their chronological order
             const groups = Array.from(groupsMap.values()).map(g => {
               return g.sort((a, b) => a.id.localeCompare(b.id));
             });
 
-            // Shuffle the groups
-            const shuffledGroups = groups.sort(() => Math.random() - 0.5);
-
-            // Select groups until we have enough questions (target: count)
-            let totalSelected = 0;
-            for (const group of shuffledGroups) {
-              selectedQuestions.push(...group);
-              totalSelected += group.length;
-              if (totalSelected >= count) {
-                break;
-              }
-            }
+            selectedQuestions = selectBalancedGroups(groups, count);
           } else {
-            // Standard random selection for other sections
-            selectedQuestions = [...dbQuestions]
-              .sort(() => Math.random() - 0.5)
-              .slice(0, Math.min(count, dbQuestions.length));
+            selectedQuestions = selectBalancedGroups(dbQuestions.map((q) => [q]), count);
           }
         } else {
           // Fallback to static questions
-          selectedQuestions = getRandomQuestions(sectionAttempt.sectionType, count);
+          selectedQuestions = selectBalancedGroups(
+            getRandomQuestions(sectionAttempt.sectionType, Infinity).map((q) => [q]),
+            count,
+          );
         }
 
         feedbackJson = {
