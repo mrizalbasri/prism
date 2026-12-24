@@ -55,7 +55,7 @@ export default function FaqAccordion() {
               >
                 <span>{faq.question}</span>
                 <span className="faq-toggle-icon" aria-hidden="true">
-                  <Plus size={18} />
+                  <Plus size={20} />
                 </span>
               </button>
             </h3>

@@ -6,7 +6,6 @@ import { ArrowRight, Check, RotateCcw, X } from "lucide-react";
 type SampleQuestion = {
   id: "vocabulary" | "grammar" | "reading";
   label: string;
-  tag: string;
   excerpt?: string;
   prompt: string;
   options: readonly string[];
@@ -18,7 +17,6 @@ const QUESTIONS: readonly SampleQuestion[] = [
   {
     id: "vocabulary",
     label: "Vocabulary",
-    tag: "VOCABULARY",
     prompt: 'Choose the correct synonym for "abundant".',
     options: ["Scarce", "Plentiful", "Minimal"],
     answer: "Plentiful",
@@ -28,7 +26,6 @@ const QUESTIONS: readonly SampleQuestion[] = [
   {
     id: "grammar",
     label: "Grammar",
-    tag: "GRAMMAR",
     prompt: "The committee ___ reviewing the final proposal since Monday.",
     options: ["have been", "has been", "are"],
     answer: "has been",
@@ -38,7 +35,6 @@ const QUESTIONS: readonly SampleQuestion[] = [
   {
     id: "reading",
     label: "Reading",
-    tag: "READING",
     excerpt:
       "Although solar adoption expanded quickly, battery storage remained the main bottleneck for rural grids.",
     prompt: "What slowed down broader progress for rural grids?",
@@ -81,12 +77,10 @@ export default function PlacementTestPreview() {
     focusLater(() => (nextAnswered ? feedbackRef.current : firstOptionRef.current));
   };
 
-  const counterText = `${String(activeIndex + 1).padStart(2, "0")} / ${String(QUESTIONS.length).padStart(2, "0")}`;
-
   return (
     <div className="placement-stage">
       <div className="placement-stage-top">
-        <span className="preview-label">COBA CONTOH SOAL</span>
+        <span className="preview-label">Coba contoh soal</span>
         <div className="preview-skill-rail" role="group" aria-label="Pilih contoh skill tes">
           {QUESTIONS.map((item, idx) => {
             const answered = answers[item.id] !== undefined && answers[item.id] !== null;
@@ -106,10 +100,9 @@ export default function PlacementTestPreview() {
       </div>
 
       <div className="placement-preview">
-        <div className="preview-heading">
-          <span className="preview-chip">{question.tag}</span>
-          <span className="preview-counter">{counterText}</span>
-        </div>
+        <p className="preview-counter">
+          Soal {activeIndex + 1} dari {QUESTIONS.length}
+        </p>
 
         <div className="preview-question-body" key={question.id}>
           {question.excerpt && (

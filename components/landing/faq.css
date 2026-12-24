@@ -1,6 +1,5 @@
 .prism-landing .faq-section {
-  background: linear-gradient(180deg, #f3f7fb 0%, #f7fbfc 100%);
-  border-block: 1px solid var(--landing-line);
+  background: var(--landing-paper);
 }
 
 .prism-landing .faq-layout {
@@ -15,63 +14,20 @@
   top: 108px;
 }
 
-.prism-landing .faq-campus-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.9rem;
-  margin-top: 1.75rem;
-  padding: 1.1rem 1.2rem;
-  border-radius: 1.1rem;
-  background: var(--landing-surface);
-  border: 1px solid var(--landing-line);
-}
-
-.prism-landing .faq-campus-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
-  border-radius: 0.85rem;
-  background: var(--landing-soft);
-  color: var(--landing-accent);
-}
-
-.prism-landing .faq-campus-card strong {
-  display: block;
-  font-family: var(--font-hanken);
-  font-size: 0.92rem;
-  font-weight: 650;
+.prism-landing .faq-campus {
+  max-inline-size: 46ch;
+  margin-top: 1rem;
+  font-weight: 600;
+  line-height: 1.6;
   color: var(--landing-ink);
 }
 
-.prism-landing .faq-campus-card p {
-  font-size: 0.83rem;
-  line-height: 1.55;
-  color: var(--landing-muted);
-  margin-top: 0.2rem;
-}
-
 .prism-landing .landing-faq-list {
-  display: grid;
-  gap: 0.75rem;
+  border-bottom: 1px solid var(--landing-line-strong);
 }
 
 .prism-landing .landing-faq-item {
-  border-radius: 1.15rem;
-  background: rgb(255 255 255 / 0.72);
-  border: 1px solid var(--landing-line);
-  transition:
-    background-color 180ms ease-out,
-    border-color 180ms ease-out,
-    box-shadow 180ms ease-out;
-}
-
-.prism-landing .landing-faq-item.is-open {
-  background: var(--landing-surface);
-  border-color: rgb(0 132 117 / 0.26);
-  box-shadow: 0 14px 34px -26px rgb(23 52 84 / 0.28);
+  border-top: 1px solid var(--landing-line-strong);
 }
 
 .prism-landing .landing-faq-item h3 button {
@@ -80,12 +36,11 @@
   justify-content: space-between;
   gap: 1.25rem;
   width: 100%;
-  padding: 1.25rem 1.4rem;
-  border-radius: 1.15rem;
+  padding: 1.25rem 0;
   text-align: left;
   font-family: var(--font-hanken);
-  font-size: 1.02rem;
-  line-height: 1.45;
+  font-size: 1.1rem;
+  line-height: 1.4;
   font-weight: 650;
   color: var(--landing-ink);
   transition: color 150ms ease-out;
@@ -97,24 +52,13 @@
 
 .prism-landing .faq-toggle-icon {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
   flex-shrink: 0;
-  border-radius: 999px;
-  background: var(--landing-paper);
   color: var(--landing-accent);
-  transition:
-    transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 180ms ease-out,
-    color 180ms ease-out;
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .prism-landing .landing-faq-item.is-open .faq-toggle-icon {
   transform: rotate(45deg);
-  background: var(--landing-ink);
-  color: #f4fbfa;
 }
 
 .prism-landing .faq-answer-wrap {
@@ -140,9 +84,10 @@
 }
 
 .prism-landing .faq-answer-inner p {
-  padding: 0 1.4rem 1.35rem;
-  font-size: 0.92rem;
-  line-height: 1.75;
+  max-inline-size: 62ch;
+  padding: 0 0 1.4rem;
+  font-size: 0.96rem;
+  line-height: 1.7;
   color: var(--landing-muted);
 }
 
@@ -164,11 +109,8 @@
 
 @media (max-width: 767px) {
   .prism-landing .landing-faq-item h3 button {
-    padding: 1.1rem 1.15rem;
-    font-size: 0.96rem;
+    padding: 1.1rem 0;
+    font-size: 1rem;
   }
 
-  .prism-landing .faq-answer-inner p {
-    padding: 0 1.15rem 1.2rem;
-  }
 }

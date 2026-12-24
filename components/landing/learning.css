@@ -1,6 +1,5 @@
 .prism-landing .learning-section {
-  background: linear-gradient(180deg, #f3f7fb 0%, #f7fbfc 100%);
-  border-block: 1px solid var(--landing-line);
+  background: var(--landing-paper);
 }
 
 .prism-landing .section-heading {
@@ -22,140 +21,73 @@
 }
 
 .prism-landing .learning-module {
-  display: flex;
-  flex-direction: column;
-  padding: 1.65rem;
-  border-radius: 1.35rem;
+  overflow: hidden;
+  border-radius: 1.25rem;
   background: var(--landing-surface);
-  border: 1px solid var(--landing-line);
-  box-shadow: 0 12px 30px -26px rgb(23 52 84 / 0.24);
-  transition:
-    transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 200ms ease-out,
-    box-shadow 200ms ease-out;
-}
-
-.prism-landing .learning-module.is-ai {
-  background: linear-gradient(180deg, #ffffff 0%, #f3fbf9 100%);
-  border-color: rgb(0 132 117 / 0.2);
-}
-
-.prism-landing .learning-module:hover {
-  transform: translateY(-4px);
-  border-color: rgb(0 132 117 / 0.34);
-  box-shadow: var(--landing-shadow-soft);
 }
 
 .prism-landing .module-top {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 1rem;
-  margin-bottom: 1.4rem;
-}
-
-.prism-landing .module-art {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 58px;
-  height: 58px;
-  border-radius: 1rem;
-  background: var(--landing-paper);
-  border: 1px solid var(--landing-line);
-}
-
-.prism-landing .module-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.prism-landing .module-tag {
-  font-size: 0.7rem;
-  font-weight: 650;
-  padding: 0.28rem 0.65rem;
-  border-radius: 999px;
-  background: var(--landing-paper);
-  color: var(--landing-muted);
-}
-
-.prism-landing .module-tag.is-ai {
-  background: var(--landing-soft);
-  color: var(--landing-accent-deep);
-}
-
-.prism-landing .module-index {
-  font-family: var(--font-jetbrains);
-  font-size: 0.76rem;
-  font-weight: 500;
-  color: var(--landing-subtle);
+  min-height: 104px;
+  padding: 1rem 1.5rem;
 }
 
 .prism-landing .module-label {
-  font-size: 0.74rem;
+  font-family: var(--font-hanken);
+  font-size: 1.6rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--landing-accent-deep);
-  margin-bottom: 0.4rem;
+  letter-spacing: -0.025em;
+  color: var(--landing-ink-deep);
+}
+
+.prism-landing .module-body {
+  padding: 1.35rem 1.5rem 1.6rem;
 }
 
 .prism-landing .learning-module h3 {
-  font-size: 1.38rem;
-  font-weight: 650;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
   color: var(--landing-ink);
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.45rem;
 }
 
 .prism-landing .module-desc {
-  font-size: 0.89rem;
-  line-height: 1.68;
+  font-size: 0.94rem;
+  line-height: 1.62;
   color: var(--landing-muted);
 }
 
 .prism-landing .learning-flow {
   list-style: none;
-  padding: 1.15rem 1.4rem;
-  margin: 1.5rem 0 0;
+  padding: 0;
+  margin: 2.5rem 0 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  border-radius: 1.2rem;
-  background: var(--landing-surface);
-  border: 1px solid var(--landing-line);
+  gap: 1.25rem;
 }
 
 .prism-landing .learning-flow li {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.prism-landing .learning-flow li + li {
-  padding-left: 1rem;
-  border-left: 1px solid var(--landing-line);
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--landing-ink);
 }
 
 .prism-landing .learning-flow li span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
-  border-radius: 999px;
-  background: var(--landing-soft);
-  color: var(--landing-accent-deep);
-  font-family: var(--font-jetbrains);
-  font-size: 0.72rem;
+  font-family: var(--font-hanken);
+  font-size: 1.3rem;
   font-weight: 700;
+  color: var(--landing-ink);
 }
 
 .prism-landing .learning-flow li p {
-  font-size: 0.85rem;
+  font-size: 0.94rem;
   font-weight: 600;
   color: var(--landing-ink);
 }
@@ -166,10 +98,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .prism-landing .learning-flow li + li {
-    padding-left: 0;
-    border-left: 0;
-  }
 }
 
 @media (max-width: 767px) {

@@ -9,55 +9,31 @@
   list-style: none;
   padding: 0;
   margin: 2rem 0 0;
-  display: grid;
-  gap: 1.05rem;
 }
 
 .prism-landing .assessment-features li {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  padding: 1rem 1.15rem;
-  border-radius: 1.05rem;
-  background: var(--landing-paper);
-  border: 1px solid var(--landing-line);
-}
-
-.prism-landing .feature-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  border-radius: 0.85rem;
-  background: var(--landing-surface);
-  color: var(--landing-accent);
-  border: 1px solid rgb(0 132 117 / 0.16);
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--landing-line-strong);
 }
 
 .prism-landing .assessment-features h3 {
-  font-size: 0.98rem;
-  font-weight: 650;
+  font-size: 1.1rem;
+  font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--landing-ink);
 }
 
 .prism-landing .assessment-features p {
-  font-size: 0.87rem;
-  line-height: 1.62;
+  font-size: 0.94rem;
+  line-height: 1.6;
   color: var(--landing-muted);
-  margin-top: 0.22rem;
+  margin-top: 0.25rem;
 }
 
 .prism-landing .placement-stage {
-  border-radius: clamp(1.4rem, 2.6vw, 1.85rem);
-  padding: clamp(0.95rem, 2vw, 1.35rem);
-  background:
-    radial-gradient(ellipse at 90% 10%, #c8f1ea 0%, transparent 48%),
-    linear-gradient(155deg, #f3f8fc 0%, #e7f4f4 100%);
-  border: 1px solid rgb(23 52 84 / 0.11);
-  box-shadow: var(--landing-shadow);
+  border-radius: 1.5rem;
+  padding: clamp(0.9rem, 2vw, 1.35rem);
+  background: #8fe3da;
 }
 
 .prism-landing .placement-stage-top {
@@ -65,88 +41,61 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  padding: 0.25rem 0.35rem 1rem;
+  gap: 0.25rem 1.5rem;
+  padding: 0 0.35rem 0.9rem;
 }
 
 .prism-landing .preview-label {
-  font-size: 0.68rem;
+  font-family: var(--font-hanken);
+  font-size: 1.1rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--landing-muted);
+  letter-spacing: -0.015em;
 }
 
 .prism-landing .preview-skill-rail {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0 1.25rem;
 }
 
 .prism-landing .preview-skill-rail button {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  min-height: 34px;
+  gap: 0.35rem;
+  min-height: 40px;
   border: 0;
-  border-radius: 999px;
-  padding: 0.3rem 0.8rem;
-  background: rgb(255 255 255 / 0.62);
+  border-bottom: 2px solid transparent;
+  padding: 0.3rem 0;
+  background: transparent;
   color: var(--landing-ink);
-  font-size: 0.78rem;
-  font-weight: 650;
-  transition: background-color 150ms ease-out, color 150ms ease-out, scale 150ms ease-out;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: color 150ms ease-out, border-color 150ms ease-out;
 }
 
 .prism-landing .preview-skill-rail button:hover,
 .prism-landing .preview-skill-rail button[aria-pressed="true"] {
-  background: var(--landing-ink);
-  color: #f4fbfa;
-}
-
-.prism-landing .preview-skill-rail button:active {
-  scale: 0.97;
+  border-color: var(--landing-ink);
 }
 
 .prism-landing .placement-preview {
   padding: clamp(1.35rem, 2.5vw, 1.85rem);
-  border-radius: 1.2rem;
+  border-radius: 1rem;
   background: var(--landing-surface);
-  border: 1px solid rgb(23 52 84 / 0.08);
-  box-shadow: 0 12px 30px -24px rgb(23 52 84 / 0.3);
-}
-
-.prism-landing .preview-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 1.15rem;
-}
-
-.prism-landing .preview-chip {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  color: var(--landing-accent-deep);
-  background: var(--landing-soft);
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
 }
 
 .prism-landing .preview-counter {
-  font-family: var(--font-jetbrains);
-  font-size: 0.75rem;
-  font-weight: 500;
+  margin-bottom: 0.6rem;
+  font-size: 0.86rem;
   color: var(--landing-subtle);
 }
 
 .prism-landing .preview-excerpt {
   margin-bottom: 1rem;
-  padding: 0.85rem 1rem;
-  border-left: 3px solid var(--landing-accent);
-  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
   background: var(--landing-paper);
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   line-height: 1.62;
   color: var(--landing-muted);
 }
