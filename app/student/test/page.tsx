@@ -4,6 +4,7 @@ import BottomNavBar from "@/components/student/BottomNavBar";
 import SectionProgress from "@/components/student/test/SectionProgress";
 import SubmitReviewModal from "@/components/student/test/SubmitReviewModal";
 import TestHeader from "@/components/student/test/TestHeader";
+import ConnectionWaitOverlay from "@/components/student/test/ConnectionWaitOverlay";
 import TestSectionContent from "@/components/student/test/TestSectionContent";
 import {
   formatExamClock,
@@ -30,6 +31,7 @@ export default function StudentTestPage() {
     error,
     saveStatus,
     saveError,
+    isWaitingForConnection,
     audioUrlState,
     setAudioUrlState,
     isUploadingAudio,
@@ -81,6 +83,7 @@ export default function StudentTestPage() {
   return (
     <div className="flex min-h-screen flex-col bg-gray-50 font-inter text-gray-900 dark:bg-gray-950 dark:text-gray-100">
       <TestHeader
+        key={sectionIndex}
         timeLabel={formatExamClock(timeLeft)}
         progress={progress}
         isTimeUrgent={isTimeUrgent}
@@ -183,6 +186,8 @@ export default function StudentTestPage() {
           </div>
         </div>
       )}
+
+      {isWaitingForConnection && <ConnectionWaitOverlay />}
 
       <BottomNavBar
         currentSection={currentSection}
