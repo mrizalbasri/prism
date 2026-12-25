@@ -5,3 +5,8 @@ allowBuilds:
   prisma: true
   sharp: true
   unrs-resolver: true
+# Prisma 7 pins versions with known vulnerabilities. Remove these once Prisma updates them.
+overrides:
+  '@prisma/config>deepmerge-ts': ^8.0.2
+  '@prisma/config>effect': ^3.22.1
+  'prisma>mysql2': ^3.26.1
