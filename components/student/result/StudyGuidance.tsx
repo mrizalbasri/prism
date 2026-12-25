@@ -1,4 +1,4 @@
-type Level = "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
+import type { Level } from "./ResultHero";
 
 const GUIDANCE: Record<Level, { title: string; description: string; tips: string[] }> = {
   BEGINNER: {
@@ -36,24 +36,42 @@ const GUIDANCE: Record<Level, { title: string; description: string; tips: string
   },
 };
 
+const LEVEL_COLORS: Record<Level, { box: string; tile: string; accent: string }> = {
+  BEGINNER: { box: "border-red-200 bg-red-50", tile: "border-red-200 bg-red-100", accent: "text-red-700" },
+  INTERMEDIATE: { box: "border-yellow-200 bg-yellow-50", tile: "border-yellow-200 bg-yellow-100", accent: "text-yellow-800" },
+  ADVANCED: { box: "border-green-200 bg-green-50", tile: "border-green-200 bg-green-100", accent: "text-green-800" },
+};
+
 export default function StudyGuidance({ level }: { level: Level }) {
   const guidance = GUIDANCE[level];
+  const colors = LEVEL_COLORS[level];
 
   return (
-    <aside className="lg:sticky lg:top-28">
-      <h2 className="font-hanken text-2xl font-bold tracking-tight text-primary text-balance">
-        {guidance.title}
-      </h2>
-      <p className="mt-3 max-w-prose font-inter text-base leading-relaxed text-gray-600">
-        {guidance.description}
-      </p>
-      <ul className="mt-6 space-y-4 max-w-prose list-disc pl-5 marker:text-teal-700">
+    <section aria-labelledby="guidance-heading" className={`rounded-3xl border-2 p-6 sm:p-8 md:p-10 ${colors.box}`}>
+      <div className="flex items-start gap-4">
+        <span
+          aria-hidden="true"
+          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border ${colors.tile} ${colors.accent}`}
+        >
+          <span className="material-symbols-outlined text-2xl">lightbulb</span>
+        </span>
+        <div>
+          <h2 id="guidance-heading" className={`font-hanken text-2xl font-bold ${colors.accent}`}>
+            {guidance.title}
+          </h2>
+          <p className="mt-1 max-w-prose font-inter text-base leading-relaxed text-gray-700">{guidance.description}</p>
+        </div>
+      </div>
+      <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 border-t border-gray-900/10 pt-6 md:grid-cols-2">
         {guidance.tips.map((tip) => (
-          <li key={tip} className="pl-1 font-inter text-base leading-relaxed text-gray-700">
+          <li key={tip} className="flex items-start gap-3 font-inter text-base leading-relaxed text-gray-700">
+            <span aria-hidden="true" className={`material-symbols-outlined mt-0.5 shrink-0 text-lg ${colors.accent}`}>
+              check_circle
+            </span>
             {tip}
           </li>
         ))}
       </ul>
-    </aside>
+    </section>
   );
 }

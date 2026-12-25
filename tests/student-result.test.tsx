@@ -80,24 +80,38 @@ it("shows the level, score and CEFR estimate", async () => {
   render(<StudentResultPage />);
   expect(await screen.findByRole("heading", { level: 1, name: "Level Anda Intermediate" })).toBeTruthy();
   expect(screen.getByText("66")).toBeTruthy();
-  expect(screen.getByText("B2")).toBeTruthy();
+  expect(screen.getByText("CEFR B2")).toBeTruthy();
 });
 
-it("lists skills from the lowest score, each with its own practice link", async () => {
+it("shows the rounded score of all six skills", async () => {
   render(<StudentResultPage />);
-  const plan = await screen.findByRole("region", { name: "Mulai dari skor terendah" });
-  const names = within(plan).getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
-  const links = within(plan).getAllByRole("link").map((a) => a.getAttribute("href"));
-
-  expect(names).toEqual(["Writing", "Grammar", "Speaking", "Listening", "Reading", "Vocabulary"]);
-  expect(links).toEqual(names.map((name) => `/student/${name!.toLowerCase()}`));
+  const scores = await screen.findByRole("region", { name: "Analisis Kompetensi per Bidang" });
+  expect(within(scores).getAllByRole("listitem").map((item) => item.querySelector("h3")!.textContent)).toEqual([
+    "Vocabulary", "Grammar", "Listening", "Reading", "Writing", "Speaking",
+  ]);
+  expect(within(scores).getByText("74")).toBeTruthy();
 });
 
-it("uses the official level limits for suggestions", async () => {
+it("links to the practice of all six skills", async () => {
   render(<StudentResultPage />);
-  // 55 is Intermediate (50 to 74), 78 is Advanced (75 and up).
-  expect(await screen.findByText(/Dalami kalimat kompleks/)).toBeTruthy();
-  expect(screen.getByText(/jurnal ilmiah dan artikel penelitian/)).toBeTruthy();
+  const practice = await screen.findByRole("region", { name: /Siap Meningkatkan/ });
+  expect(within(practice).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(
+    ["vocabulary", "grammar", "listening", "reading", "writing", "speaking"].map((skill) => `/student/${skill}`),
+  );
+});
+
+it.each([
+  ["BEGINNER", 0, "Level Anda Beginner", "Bangun fondasi yang kuat"],
+  ["INTERMEDIATE", 66.4, "Level Anda Intermediate", "Tingkatkan konsistensi dan rasa percaya diri"],
+  ["ADVANCED", 100, "Level Anda Advanced", "Pertajam ketepatan bahasa akademik"],
+])("shows the advice for %s with a total of %s", async (level, overallScore, heading, advice) => {
+  vi.mocked(fetch).mockImplementation(async (url) =>
+    Response.json(String(url).includes("/review") ? REVIEW : { hasResult: true, result: { ...RESULT, level, overallScore } }),
+  );
+  render(<StudentResultPage />);
+  expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeTruthy();
+  expect(screen.getByRole("heading", { level: 2, name: advice })).toBeTruthy();
+  expect(screen.getByText(String(Math.round(overallScore)))).toBeTruthy();
 });
 
 it("keeps question numbers when only wrong answers are shown", async () => {

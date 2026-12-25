@@ -8,7 +8,8 @@ import AIProcessingLoader from "@/components/student/AIProcessingLoader";
 
 // Import modular components
 import ResultHero from "@/components/student/result/ResultHero";
-import SkillPlan from "@/components/student/result/SkillPlan";
+import PracticeLinks from "@/components/student/result/PracticeLinks";
+import SkillScoreCards from "@/components/student/result/SkillScoreCards";
 import StudyGuidance from "@/components/student/result/StudyGuidance";
 import AnswerReviewSection, { SectionReview } from "@/components/student/result/AnswerReviewSection";
 
@@ -37,12 +38,6 @@ type ResultPayload = {
   status?: string;
   result?: Result;
   message?: string;
-};
-
-const LEVEL_LABELS = {
-  BEGINNER: "Beginner",
-  INTERMEDIATE: "Intermediate",
-  ADVANCED: "Advanced",
 };
 
 export default function StudentResultPage() {
@@ -229,7 +224,7 @@ export default function StudentResultPage() {
   ] as const;
 
   return (
-    <div className="min-h-screen bg-blue-50 text-primary flex flex-col font-inter">
+    <div className="min-h-screen bg-gray-50 text-primary flex flex-col font-inter">
       <header className="sticky top-0 z-50 bg-white border-b border-primary/10 px-4 sm:px-6 py-3">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <Link href="/" className="flex items-center">
@@ -247,11 +242,10 @@ export default function StudentResultPage() {
       <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
         <ResultHero
           totalScore={Math.round(result.overallScore)}
-          levelLabel={LEVEL_LABELS[result.level]}
+          level={result.level}
           levelDescription={result.levelDescription}
           cefrLevel={result.cefrLevel}
           completedDate={completedDate}
-          scores={result.scores}
         />
 
         <div className="mt-10 flex gap-6 sm:gap-8 border-b border-primary/15">
@@ -273,9 +267,10 @@ export default function StudentResultPage() {
 
         <div className="mt-10">
           {activeTab === "summary" ? (
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] gap-10 lg:gap-12 items-start">
-              <SkillPlan scores={result.scores} />
+            <div className="space-y-8">
+              <SkillScoreCards scores={result.scores} />
               <StudyGuidance level={result.level} />
+              <PracticeLinks />
             </div>
           ) : (
             <AnswerReviewSection sections={reviewSections} isLoading={isLoadingReview} />
