@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic';
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUserFromRequest } from '@/lib/auth';
+import { arrangeOptions } from '@/lib/arrange-options';
 import { getExercisesByLevel, type GrammarLevel } from '@/lib/grammar-exercises';
 
 /**
@@ -24,7 +25,10 @@ export async function GET(request: NextRequest) {
 
     const data = getExercisesByLevel(level ?? undefined).map(
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      ({ correctAnswer, ...rest }) => rest,
+      ({ correctAnswer, ...rest }) => ({
+        ...rest,
+        options: rest.options && arrangeOptions(rest.options, rest.id),
+      }),
     );
 
     return NextResponse.json({ exercises: data });
