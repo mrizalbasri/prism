@@ -10,23 +10,13 @@ import {
   SECTION_LABELS,
 } from "./testSummary";
 import { saveSection, type PersistResult } from "./saveSection";
+import { fetchTestState, type TestState } from "./testState";
 import type { SaveStatus, TestSection as Section } from "./types";
 import { useSectionTimer } from "./useSectionTimer";
 
 export { formatExamClock, SECTION_LABELS };
 
-type StatePayload = {
-  attempt: {
-    status: string;
-    answers: Record<string, string>;
-    writingResponse?: string;
-    speakingResponse?: string;
-    speakingAudioUrl?: string;
-  } | null;
-  sections: Section[];
-  activeSectionIndex?: number;
-  activeRemainingSeconds?: number | null;
-};
+const NEXT_SECTION_RETRY_MS = 5_000;
 
 export function usePlacementTest() {
   const router = useRouter();
@@ -47,8 +37,8 @@ export function usePlacementTest() {
   const [warningCount, setWarningCount] = useState(0);
   const [showViolationModal, setShowViolationModal] = useState(false);
   const hasLoadedTestRef = useRef(false);
-  // Sections the student finished while the server could not be reached.
-  const unsavedSectionsRef = useRef(new Set<Section["section"]>());
+  const isMovingRef = useRef(false);
+  const [isWaitingForConnection, setIsWaitingForConnection] = useState(false);
   const moveNextRef = useRef<((fromTimeout?: boolean) => Promise<void>) | null>(null);
   const { timeLeft, startTimer } = useSectionTimer(isUploadingAudio, () => {
     void moveNextRef.current?.(true);
@@ -100,6 +90,21 @@ export function usePlacementTest() {
     [currentSection, listeningGroups]
   );
 
+  const openActiveSection = useCallback(
+    (state: TestState) => {
+      const activeIndex = state.activeSectionIndex ?? 0;
+      const activeSection = state.sections[activeIndex];
+      setSections(state.sections);
+      setSectionIndex(activeIndex);
+      startTimer(
+        state.activeRemainingSeconds ??
+          activeSection?.remainingSeconds ??
+          (activeSection?.durationMinutes ?? 0) * 60
+      );
+    },
+    [startTimer]
+  );
+
   useEffect(() => {
     async function bootstrap(): Promise<void> {
       try {
@@ -112,16 +117,12 @@ export function usePlacementTest() {
           return;
         }
 
-        const stateRes = await fetch("/api/test/state");
-        if (!stateRes.ok) {
+        const data = await fetchTestState();
+        if (!data) {
           setError("Gagal memuat soal tes. Coba muat ulang halaman.");
           setIsLoading(false);
           return;
         }
-
-        const data = (await stateRes.json()) as StatePayload;
-        const activeIndex = data.activeSectionIndex ?? 0;
-        setSections(data.sections);
 
         let dbAnswers = data.attempt?.answers ?? {};
         let dbWriting = data.attempt?.writingResponse ?? "";
@@ -147,16 +148,7 @@ export function usePlacementTest() {
         setWritingResponse(dbWriting);
         setSpeakingResponse(dbSpeaking);
         setAudioUrlState(dbAudio);
-        setSectionIndex(activeIndex);
-
-        const activeSecData = data.sections[activeIndex];
-        const serverRemaining =
-          data.activeRemainingSeconds ?? activeSecData?.remainingSeconds;
-        const initialSeconds =
-          typeof serverRemaining === "number"
-            ? serverRemaining
-            : (activeSecData?.durationMinutes ?? 0) * 60;
-        startTimer(initialSeconds);
+        openActiveSection(data);
 
         hasLoadedTestRef.current = true;
         setSaveStatus("saved");
@@ -169,7 +161,7 @@ export function usePlacementTest() {
     }
 
     void bootstrap();
-  }, [router, startTimer]);
+  }, [router, openActiveSection]);
 
   useEffect(() => {
     if (isLoading || !currentSection || isSubmitting) return;
@@ -298,11 +290,6 @@ export function usePlacementTest() {
           speakingResponse,
           speakingAudioUrl: audioUrlState,
         };
-        // Earlier sections go first: the local backup below is their only other copy.
-        for (const section of [...unsavedSectionsRef.current]) {
-          await saveSection(section, true, data);
-          unsavedSectionsRef.current.delete(section);
-        }
         const saved = await saveSection(
           sectionOverride ?? currentSection?.section,
           isCompleted,
@@ -399,46 +386,54 @@ export function usePlacementTest() {
 
   const moveNext = useCallback(
     async (fromTimeout = false): Promise<void> => {
-      if (!currentSection) return;
+      if (!currentSection || isMovingRef.current) return;
+      isMovingRef.current = true;
 
-      const nextIndex = sectionIndex + 1;
-      const nextSection = sections[nextIndex];
-      const saved = await persist(currentSection.section, true);
-      const sectionAlreadyClosed =
-        saved.code === "TIMED_OUT" || saved.code === "COMPLETED";
-
-      if (!saved.ok && !fromTimeout && !sectionAlreadyClosed) {
-        try {
-          const backup = localStorage.getItem("prism_test_backup");
-          if (!backup) return;
-        } catch {
-          return;
-        }
-      }
-
-      if (!nextSection) {
-        if (fromTimeout) {
-          await submitTest(true);
+      try {
+        if (isLastSection) {
+          if (fromTimeout) {
+            await submitTest(true);
+            return;
+          }
+          // The section stays open until the student confirms, so they can still go back and change it.
+          await persist(currentSection.section, false);
+          setIsSubmitModalOpen(true);
           return;
         }
 
-        setIsSubmitModalOpen(true);
-        return;
-      }
+        const saved = await persist(currentSection.section, true);
+        // A code means the server had already closed this section, so the next one is open.
+        const nextState = saved.ok || saved.code ? await fetchTestState() : null;
+        if (nextState) {
+          setIsWaitingForConnection(false);
+          openActiveSection(nextState);
+          return;
+        }
 
-      if (!saved.ok && !sectionAlreadyClosed) {
-        unsavedSectionsRef.current.add(currentSection.section);
+        setSaveError(
+          "Seksi berikutnya terbuka setelah koneksi kembali. Jawaban yang belum terkirim hanya diterima sampai 30 detik setelah waktu habis."
+        );
+        if (fromTimeout) setIsWaitingForConnection(true);
+      } finally {
+        isMovingRef.current = false;
       }
-      setSectionIndex(nextIndex);
-      startTimer((nextSection.durationMinutes ?? 0) * 60);
     },
-    [currentSection, sectionIndex, sections, persist, startTimer, submitTest]
+    [currentSection, isLastSection, persist, openActiveSection, submitTest]
   );
 
   // The timer is created before moveNext, which restarts it for the next section.
   useLayoutEffect(() => {
     moveNextRef.current = moveNext;
   }, [moveNext]);
+
+  useEffect(() => {
+    if (!isWaitingForConnection) return;
+    const retry = window.setInterval(
+      () => void moveNextRef.current?.(true),
+      NEXT_SECTION_RETRY_MS
+    );
+    return () => window.clearInterval(retry);
+  }, [isWaitingForConnection]);
 
   const completionSummary = useMemo(
     () =>
@@ -478,6 +473,7 @@ export function usePlacementTest() {
     error,
     saveStatus,
     saveError,
+    isWaitingForConnection,
     audioUrlState,
     setAudioUrlState,
     isUploadingAudio,

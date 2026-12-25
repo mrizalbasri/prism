@@ -67,6 +67,21 @@ async function startNextSectionIfNeeded(
   return false;
 }
 
+async function isPreviousSectionClosed(
+  testAttemptId: string,
+  sectionType: SectionType,
+): Promise<boolean> {
+  const previousSectionType = SECTION_ORDER[SECTION_ORDER.indexOf(sectionType) - 1];
+  if (!previousSectionType) return true;
+
+  const previous = await prisma.sectionAttempt.findUnique({
+    where: {
+      testAttemptId_sectionType: { testAttemptId, sectionType: previousSectionType },
+    },
+  });
+  return previous?.status === SectionStatus.COMPLETED || previous?.status === SectionStatus.TIMED_OUT;
+}
+
 export async function POST(request: NextRequest) {
   try {
     const user = await getCurrentUserFromRequest(request);
@@ -118,6 +133,8 @@ export async function POST(request: NextRequest) {
     }
 
     if (sectionAttempt.status === SectionStatus.COMPLETED || sectionAttempt.status === SectionStatus.TIMED_OUT) {
+      // Closing a section and opening the next are two writes; finish the second if it was interrupted.
+      await startNextSectionIfNeeded(testAttempt.id, sectionType);
       return NextResponse.json(
         { error: 'Seksi ini telah selesai atau habis waktunya.', code: sectionAttempt.status },
         { status: 400 }
@@ -156,7 +173,13 @@ export async function POST(request: NextRequest) {
         );
       }
     } else {
-      // Answers can arrive before the previous section was closed, for example after working offline.
+      // Opening a section reveals its questions, so it has to wait for the previous one to close.
+      if (!(await isPreviousSectionClosed(testAttempt.id, sectionType))) {
+        return NextResponse.json(
+          { error: 'Seksi ini belum dibuka.', code: 'NOT_STARTED' },
+          { status: 409 }
+        );
+      }
       await prisma.sectionAttempt.update({
         where: { id: sectionAttempt.id },
         data: { status: SectionStatus.IN_PROGRESS, startTime: new Date() },

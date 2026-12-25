@@ -87,6 +87,10 @@ const save = (body: Row) => saveRoute(new NextRequest(`${url}/save`, { method: "
 
 const section = (type: string) => db.sections.findLast((s) => s.sectionType === type)!;
 const questionsOf = (type: string): Row[] => JSON.parse(section(type).feedback).questions;
+const SECTIONS = ["vocabulary", "grammar", "listening", "reading", "writing", "speaking"];
+const finishSectionsBefore = async (name: string) => {
+  for (const currentSection of SECTIONS.slice(0, SECTIONS.indexOf(name))) await save({ currentSection, isCompleted: true });
+};
 const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000);
 
 function question(sectionType: string, id: string, metadata: Row = {}) {
@@ -213,6 +217,26 @@ describe("loading a test", () => {
     expect(JSON.stringify(loaded)).not.toContain("correctAnswer");
   });
 
+  it("sends the questions of a section only after it has been opened", async () => {
+    await start();
+    const counts = async () => (await state()).sections.map((s: { questions: unknown[] }) => s.questions.length > 0);
+    expect(await counts()).toEqual([true, false, false, false, false, false]);
+
+    await save({ currentSection: "vocabulary", isCompleted: true });
+    expect(await counts()).toEqual([true, true, false, false, false, false]);
+  });
+
+  it("opens the sections one by one up to the last", async () => {
+    await start();
+    for (const [index, currentSection] of SECTIONS.entries()) {
+      const loaded = await state();
+      expect(loaded.activeSectionIndex).toBe(index);
+      expect(loaded.sections.filter((s: { questions: unknown[] }) => s.questions.length > 0)).toHaveLength(index + 1);
+      expect((await save({ currentSection, isCompleted: true })).status).toBe(200);
+    }
+    expect(db.sections.every((s) => s.status === "COMPLETED")).toBe(true);
+  });
+
   it("restores the answers, the open section and its remaining time", async () => {
     await start();
     const [first] = questionsOf("VOCABULARY");
@@ -228,6 +252,7 @@ describe("loading a test", () => {
 
   it("restores the essay and the recording, and stays on the last section when all are closed", async () => {
     await start();
+    await finishSectionsBefore("writing");
     await save({ currentSection: "writing", writingResponse: "My essay" });
     await save({ currentSection: "speaking", speakingAudioUrl: "/mine.webm" });
     db.sections.forEach((s) => (s.status = "COMPLETED"));
@@ -274,12 +299,61 @@ describe("saving answers", () => {
     expect(section("GRAMMAR").status).toBe("IN_PROGRESS");
   });
 
-  it("starts the clock when a section receives answers before it was opened", async () => {
-    await save({ currentSection: "writing", writingResponse: "Early", isCompleted: false });
-    expect(section("WRITING")).toMatchObject({ status: "IN_PROGRESS", startTime: expect.any(Date) });
+  it.each(
+    SECTIONS.slice(1).flatMap((name) => [
+      [name, false],
+      [name, true],
+    ]),
+  )("does not open %s while an earlier section is open (completed: %s)", async (currentSection, isCompleted) => {
+    const type = String(currentSection).toUpperCase();
+    const response = await save({
+      currentSection,
+      answers: { [`${type}_x`]: "A" },
+      writingResponse: "Early",
+      speakingResponse: "Early",
+      isCompleted,
+    });
 
-    section("WRITING").startTime = minutesAgo(11);
-    expect((await save({ currentSection: "writing", writingResponse: "Late" })).status).toBe(403);
+    expect(response.status).toBe(409);
+    expect(section(type)).toMatchObject({ status: "NOT_STARTED", startTime: null });
+    expect(section(type).writingResponse ?? section(type).speakingResponse).toBeUndefined();
+    expect(db.answers).toEqual([]);
+    expect((await state()).sections[SECTIONS.indexOf(String(currentSection))].questions).toEqual([]);
+  });
+
+  it.each(["COMPLETED", "TIMED_OUT"])("opens a section that was left unopened after a %s one", async (status) => {
+    section("VOCABULARY").status = status;
+    expect((await save({ currentSection: "grammar", isCompleted: false })).status).toBe(200);
+    expect(section("GRAMMAR")).toMatchObject({ status: "IN_PROGRESS", startTime: expect.any(Date) });
+  });
+
+  it("opens the next section when a closed one is saved again after an interrupted save", async () => {
+    section("VOCABULARY").status = "COMPLETED";
+    const again = await save({ currentSection: "vocabulary", isCompleted: true });
+
+    expect((await again.json()).code).toBe("COMPLETED");
+    expect(section("GRAMMAR")).toMatchObject({ status: "IN_PROGRESS", startTime: expect.any(Date) });
+  });
+
+  it("does not restart the next section's clock when a closed section is saved again", async () => {
+    await save({ currentSection: "vocabulary", isCompleted: true });
+    const startTime = (section("GRAMMAR").startTime = minutesAgo(3));
+    await save({ currentSection: "vocabulary", isCompleted: true });
+    expect(section("GRAMMAR").startTime).toBe(startTime);
+  });
+
+  it.each([
+    [20, 200, "COMPLETED"],
+    [40, 403, "TIMED_OUT"],
+  ])("answers %i seconds after the time limit give %i", async (seconds, status, sectionStatus) => {
+    const [first] = questionsOf("VOCABULARY");
+    section("VOCABULARY").startTime = new Date(Date.now() - (8 * 60 + seconds) * 1000);
+
+    const response = await save({ currentSection: "vocabulary", answers: { [first.id]: "A" }, isCompleted: true });
+    expect(response.status).toBe(status);
+    expect(section("VOCABULARY").status).toBe(sectionStatus);
+    expect(db.answers).toHaveLength(status === 200 ? 1 : 0);
+    expect(section("GRAMMAR").status).toBe("IN_PROGRESS");
   });
 
   it.each([

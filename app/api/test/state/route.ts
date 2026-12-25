@@ -94,7 +94,8 @@ export async function GET(request: NextRequest) {
       }
 
       let questions: FrontendQuestion[] = [];
-      if (sa && sa.feedback) {
+      // A section's questions stay on the server until its clock has started
+      if (sa?.startTime && sa.feedback) {
         try {
           const parsed = JSON.parse(sa.feedback);
           if (secType === SectionType.VOCABULARY || secType === SectionType.GRAMMAR || secType === SectionType.READING || secType === SectionType.LISTENING) {
