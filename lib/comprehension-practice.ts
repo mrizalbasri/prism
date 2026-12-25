@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { arrangeOptions } from "@/lib/arrange-options";
 
 export const PRACTICE_LEVELS = ["BEGINNER", "INTERMEDIATE", "ADVANCED"] as const;
 export type PracticeLevel = (typeof PRACTICE_LEVELS)[number];
@@ -222,7 +223,7 @@ export function stripReadingQuestionAnswers(
       id: q.id,
       orderIndex: q.orderIndex,
       questionText: q.questionText,
-      options: q.options,
+      options: arrangeOptions(q.options, q.id),
       skillTag: q.skillTag ?? null,
     }));
 }
@@ -288,7 +289,7 @@ export function gradeComprehensionSubmission(
       questionId: q.id,
       orderIndex: q.orderIndex,
       questionText: q.questionText,
-      options: q.options,
+      options: arrangeOptions(q.options, q.id),
       selectedOption,
       correctAnswer: q.correctAnswer,
       isCorrect,

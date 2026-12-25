@@ -1,5 +1,6 @@
 import { PracticeIcon } from "../PracticeIcon";
 import type { SpeakingScenario } from "./types";
+import { READ_ALONG_LIMIT_SEC } from "./types";
 
 type SpeakingScenarioListProps = {
   scenarios: SpeakingScenario[];
@@ -77,9 +78,9 @@ export default function SpeakingScenarioList({
                 <div className="flex items-start justify-between">
                   <span
                     className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                      scenario.level === "Advanced"
+                      scenario.level === "ADVANCED"
                         ? "bg-green-50 text-green-600 dark:bg-green-500/10"
-                        : scenario.level === "Intermediate"
+                        : scenario.level === "INTERMEDIATE"
                           ? "bg-yellow-50 text-yellow-600 dark:bg-yellow-500/10"
                           : "bg-red-50 text-red-600 dark:bg-red-500/10"
                     }`}
@@ -93,14 +94,14 @@ export default function SpeakingScenarioList({
                   {scenario.title}
                 </h3>
                 <p className="font-inter text-sm text-gray-500 dark:text-gray-400 leading-relaxed line-clamp-3">
-                  {scenario.scenario || scenario.description}
+                  {scenario.description}
                 </p>
               </div>
 
               <div className="flex flex-wrap gap-3 items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800 mt-5">
                 <span className="font-inter text-xs text-gray-400 dark:text-gray-500 flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-sm">timer</span>
-                  Maks. {scenario.duration} detik
+                  {scenario.isReadAlong ? `Maks. ${READ_ALONG_LIMIT_SEC} detik` : `${scenario.prompts.length} pertanyaan`}
                 </span>
                 <button
                   onClick={() => onStartPractice(scenario)}
